@@ -1,0 +1,139 @@
+\documentclass[a4paper,12pt]{article}
+
+\usepackage[a4paper, top=20mm, bottom=20mm, right=15mm, left=30mm]{geometry}
+\usepackage{fontspec}
+\setmainfont{Times New Roman}
+\usepackage{ragged2e}
+\usepackage{setspace}
+\usepackage[bulgarian]{babel}
+\justifying
+\onehalfspacing
+
+\usepackage{titlesec}
+\usepackage{sectsty}
+\usepackage{tocloft}
+\usepackage{secdot}
+
+\usepackage{blindtext}
+
+\setlength{\cftbeforesecskip}{0pt}
+
+\titleformat*{\section}{16pt}
+\titlespacing*{\section}{0pt}{12pt}{3pt}
+
+\titleformat*{\subsection}{14pt}
+\titlespacing*{\subsection}{0pt}{12pt}{3pt}
+
+\addtocontents{toc}{\cftpagenumbersoff{section}}
+\addtocontents{toc}{\cftpagenumbersoff{subsection}}
+\renewcommand{\cftdot}{}
+\renewcommand{\cftsecaftersnum}{.}
+\renewcommand{\cftsubsecaftersnum}{.}
+
+\renewcommand\cftsecfont{\fontsize{14}{14}\selectfont\bf}
+\renewcommand\cftsecpagefont{\fontsize{14}{14}\selectfont\bf}
+
+\cftsetindents{section}{0em}{1.25em}
+\cftsetindents{subsection}{1em}{1.75em}
+
+\usepackage{lua-ul}
+
+\begin{document}
+
+\begin{center}
+\fontsize{14}{14}\selectfont
+\underLine[bottom=-2pt]{ЧАСТНА ПРОФЕСИОНАЛНА ГИМНАЗИЯ ЗА ДИГИТАЛНИ НАУКИ}
+\newline
+\underLine[bottom=-2pt]{„СОФТУНИ БУДИТЕЛ“, гр. София}
+\par
+\vspace{84pt}
+\fontsize{22}{22}\selectfont
+\textbf{ДИПЛОМЕН ПРОЕКТ}
+\end{center}
+
+\vspace{56pt}
+\doublespacing
+
+\fontsize{14}{14}\selectfont
+
+на........................................................................................................................
+\par
+ученик от XII ......... клас
+\par
+професия- код:  \textbf{код 4810201 „Системно програмиране“}
+\par
+специалност- код:  \textbf{код 481020 „Системен програмист“}
+
+\vspace{56pt}
+
+\textbf{Тема: Система за организиране и отчитане на ученически\\спортни турнири}
+
+\par
+
+\vspace{84pt}
+
+\textbf{Ръководител-}
+\par
+\textbf{консултант: Мариян Йорданов}
+
+\vspace{28pt}
+
+Сесия: май-юни 2026г.
+\par
+Дата:...............
+
+\newpage
+
+\renewcommand{\contentsname}{\hfill\bfseries\fontsize{14}{14} СЪДЪРЖАНИЕ\hfill}   
+\renewcommand{\cftaftertoctitle}{\hfill}
+
+\setstretch{1.2}
+\tableofcontents
+
+\onehalfspacing
+
+\newpage
+
+\section{Увод}
+
+Lorem ipsum dolor sit amet consectetur adipiscing elit. Quisque faucibus ex sapien vitae pellentesque sem placerat. In id cursus mi pretium tellus duis convallis. Tempus leo eu aenean sed diam urna tempor. Pulvinar vivamus fringilla lacus nec metus bibendum egestas. Iaculis massa nisl malesuada lacinia integer nunc posuere. Ut hendrerit semper vel class aptent taciti sociosqu. Ad litora torquent per conubia nostra inceptos himenaeos.
+
+\newpage
+
+\section{Изложение}
+
+\subsection{Глава 1 Проучвателна част}
+
+Lorem ipsum dolor sit amet consectetur adipiscing elit. Quisque faucibus ex sapien vitae pellentesque sem placerat. In id cursus mi pretium tellus duis convallis. Tempus leo eu aenean sed diam urna tempor. Pulvinar vivamus fringilla lacus nec metus bibendum egestas. Iaculis massa nisl malesuada lacinia integer nunc posuere. Ut hendrerit semper vel class aptent taciti sociosqu. Ad litora torquent per conubia nostra inceptos himenaeos.
+
+\newpage
+
+\subsection{Глава 2 Изисквания към програмния продукт}
+
+Lorem ipsum dolor sit amet consectetur adipiscing elit. Quisque faucibus ex sapien vitae pellentesque sem placerat. In id cursus mi pretium tellus duis convallis. Tempus leo eu aenean sed diam urna tempor. Pulvinar vivamus fringilla lacus nec metus bibendum egestas. Iaculis massa nisl malesuada lacinia integer nunc posuere. Ut hendrerit semper vel class aptent taciti sociosqu. Ad litora torquent per conubia nostra inceptos himenaeos.
+
+\newpage
+
+\subsection{Глава 3 Проектен цикъл на приложението}
+
+Lorem ipsum dolor sit amet consectetur adipiscing elit. Quisque faucibus ex sapien vitae pellentesque sem placerat. In id cursus mi pretium tellus duis convallis. Tempus leo eu aenean sed diam urna tempor. Pulvinar vivamus fringilla lacus nec metus bibendum egestas. Iaculis massa nisl malesuada lacinia integer nunc posuere. Ut hendrerit semper vel class aptent taciti sociosqu. Ad litora torquent per conubia nostra inceptos himenaeos.
+
+\newpage
+
+\subsection{Глава 4 Ръководство за потребителя}
+
+Lorem ipsum dolor sit amet consectetur adipiscing elit. Quisque faucibus ex sapien vitae pellentesque sem placerat. In id cursus mi pretium tellus duis convallis. Tempus leo eu aenean sed diam urna tempor. Pulvinar vivamus fringilla lacus nec metus bibendum egestas. Iaculis massa nisl malesuada lacinia integer nunc posuere. Ut hendrerit semper vel class aptent taciti sociosqu. Ad litora torquent per conubia nostra inceptos himenaeos.
+
+\newpage
+
+\section{Заключение}
+
+\newpage
+
+\section{Информационни източници}
+
+\newpage
+
+\section{Приложения}
+
+\end{document}

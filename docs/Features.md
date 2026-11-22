@@ -1,7 +1,6 @@
 - Dynamic Scoreboard
-- Analysis of teams to see how good they work together
-- Presented Odds
 - Bracket visualization
+	- Ability to move rounds around
 - Custom Pages
 	- Made out of blocks
 		- Image blocks
@@ -11,3 +10,6 @@
 	- Banner
 - Calendar
 - News
+- Messaging
+	- Chat
+	- Feedback forms / file a complaint, etc.

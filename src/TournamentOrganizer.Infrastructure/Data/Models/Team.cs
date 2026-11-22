@@ -32,7 +32,6 @@ public class Team
     public string CreatedByUserId {get; set;} = string.Empty;
 
     [ForeignKey(nameof(FollowableId))]
-    public virtual Followable Followable {get; set;} = null!;
-    [Required]
-    public string FollowableId {get; set;} = string.Empty;
+    public virtual Followable? Followable {get; set;} = null!;
+    public string? FollowableId {get; set;} = string.Empty;
 }

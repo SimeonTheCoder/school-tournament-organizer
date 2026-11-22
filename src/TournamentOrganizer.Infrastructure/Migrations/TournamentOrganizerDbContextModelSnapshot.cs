@@ -207,7 +207,6 @@ namespace TournamentOrganizer.Infrastructure.Migrations
                         .HasColumnType("datetime2");
 
                     b.Property<string>("FollowableId")
-                        .IsRequired()
                         .HasColumnType("nvarchar(450)");
 
                     b.Property<string>("Name")
@@ -398,9 +397,7 @@ namespace TournamentOrganizer.Infrastructure.Migrations
 
                     b.HasOne("TournamentOrganizer.Infrastructure.Data.Models.Followable", "Followable")
                         .WithMany()
-                        .HasForeignKey("FollowableId")
-                        .OnDelete(DeleteBehavior.Cascade)
-                        .IsRequired();
+                        .HasForeignKey("FollowableId");
 
                     b.Navigation("CreatedByUser");
 

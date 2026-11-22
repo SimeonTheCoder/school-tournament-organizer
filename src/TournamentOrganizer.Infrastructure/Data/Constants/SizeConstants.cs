@@ -13,4 +13,10 @@ public static class SizeConstants
         public const int TeamNameMaxLength = 100;
         public const int TeamNameMinLength = 2;   
     }
+
+    public static class TournamentConstants
+    {
+        public const int TournamentNameMaxLength = 200;
+        public const int TournamentNameMinLength = 2;
+    }
 }

@@ -223,6 +223,54 @@ namespace TournamentOrganizer.Infrastructure.Migrations
                     b.ToTable("Teams");
                 });
 
+            modelBuilder.Entity("TournamentOrganizer.Infrastructure.Data.Models.Tournament", b =>
+                {
+                    b.Property<string>("Id")
+                        .HasColumnType("nvarchar(450)");
+
+                    b.Property<int?>("Capacity")
+                        .HasColumnType("int");
+
+                    b.Property<string>("CreatedByUserId")
+                        .HasColumnType("nvarchar(450)");
+
+                    b.Property<DateTime?>("End")
+                        .HasColumnType("datetime2");
+
+                    b.Property<string>("FollowableId")
+                        .HasColumnType("nvarchar(450)");
+
+                    b.Property<bool>("IsActive")
+                        .HasColumnType("bit");
+
+                    b.Property<bool>("IsPublic")
+                        .HasColumnType("bit");
+
+                    b.Property<string>("SportId")
+                        .HasColumnType("nvarchar(450)");
+
+                    b.Property<DateTime?>("Start")
+                        .HasColumnType("datetime2");
+
+                    b.Property<string>("Title")
+                        .IsRequired()
+                        .HasMaxLength(200)
+                        .HasColumnType("nvarchar(200)");
+
+                    b.Property<int>("TournamentFormat")
+                        .HasColumnType("int");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("CreatedByUserId");
+
+                    b.HasIndex("FollowableId");
+
+                    b.HasIndex("SportId");
+
+                    b.ToTable("Tournaments");
+                });
+
             modelBuilder.Entity("TournamentOrganizer.Infrastructure.Data.Models.User", b =>
                 {
                     b.Property<string>("Id")
@@ -402,6 +450,27 @@ namespace TournamentOrganizer.Infrastructure.Migrations
                     b.Navigation("CreatedByUser");
 
                     b.Navigation("Followable");
+                });
+
+            modelBuilder.Entity("TournamentOrganizer.Infrastructure.Data.Models.Tournament", b =>
+                {
+                    b.HasOne("TournamentOrganizer.Infrastructure.Data.Models.User", "CreatedByUser")
+                        .WithMany()
+                        .HasForeignKey("CreatedByUserId");
+
+                    b.HasOne("TournamentOrganizer.Infrastructure.Data.Models.Followable", "Followable")
+                        .WithMany()
+                        .HasForeignKey("FollowableId");
+
+                    b.HasOne("TournamentOrganizer.Infrastructure.Data.Models.Sport", "Sport")
+                        .WithMany()
+                        .HasForeignKey("SportId");
+
+                    b.Navigation("CreatedByUser");
+
+                    b.Navigation("Followable");
+
+                    b.Navigation("Sport");
                 });
 
             modelBuilder.Entity("TournamentOrganizer.Infrastructure.Data.Models.User", b =>

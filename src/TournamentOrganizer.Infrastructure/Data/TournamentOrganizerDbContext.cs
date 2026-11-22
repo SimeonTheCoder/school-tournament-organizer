@@ -20,7 +20,12 @@ public class TournamentOrganizerDbContext : IdentityDbContext<User>
     }
 
     public DbSet<Followable> Followable {get; set;}
+    
     public DbSet<UserFollowed> UserFollowed {get; set;}
+
     public DbSet<Sport> Sports {get; set;}
+
     public DbSet<Team> Teams {get; set;}
+    
+    public DbSet<Tournament> Tournaments {get; set;}
 }

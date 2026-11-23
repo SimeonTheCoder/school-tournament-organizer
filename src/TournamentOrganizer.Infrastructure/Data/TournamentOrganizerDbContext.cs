@@ -32,4 +32,6 @@ public class TournamentOrganizerDbContext : IdentityDbContext<User>
     public DbSet<Round> Rounds {get; set;}
     
     public DbSet<RoundTree> Brackets {get; set;}
+    
+    public DbSet<Enrollment> Enrollments {get; set;}
 }

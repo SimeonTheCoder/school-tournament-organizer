@@ -19,4 +19,9 @@ public static class SizeConstants
         public const int TournamentNameMaxLength = 200;
         public const int TournamentNameMinLength = 2;
     }
+
+    public static class RoundConstants
+    {
+        public const int RoundResultMaxLength = 100;
+    }
 }

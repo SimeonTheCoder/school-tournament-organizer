@@ -28,4 +28,8 @@ public class TournamentOrganizerDbContext : IdentityDbContext<User>
     public DbSet<Team> Teams {get; set;}
     
     public DbSet<Tournament> Tournaments {get; set;}
+
+    public DbSet<Round> Rounds {get; set;}
+    
+    public DbSet<RoundTree> Brackets {get; set;}
 }

@@ -155,6 +155,34 @@ namespace TournamentOrganizer.Infrastructure.Migrations
                     b.ToTable("AspNetUserTokens", (string)null);
                 });
 
+            modelBuilder.Entity("RoundTree", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<int?>("ParentRoundId")
+                        .HasColumnType("int");
+
+                    b.Property<int?>("RoundId")
+                        .HasColumnType("int");
+
+                    b.Property<string>("TournamentId")
+                        .HasColumnType("nvarchar(450)");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("ParentRoundId");
+
+                    b.HasIndex("RoundId");
+
+                    b.HasIndex("TournamentId");
+
+                    b.ToTable("Brackets");
+                });
+
             modelBuilder.Entity("TournamentOrganizer.Infrastructure.Data.Models.Followable", b =>
                 {
                     b.Property<string>("Id")
@@ -166,6 +194,48 @@ namespace TournamentOrganizer.Infrastructure.Migrations
                     b.HasKey("Id");
 
                     b.ToTable("Followable");
+                });
+
+            modelBuilder.Entity("TournamentOrganizer.Infrastructure.Data.Models.Round", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<int>("Outcome")
+                        .HasColumnType("int");
+
+                    b.Property<DateTime?>("PlayedOn")
+                        .HasColumnType("datetime2");
+
+                    b.Property<string>("ResultString")
+                        .IsRequired()
+                        .HasMaxLength(100)
+                        .HasColumnType("nvarchar(100)");
+
+                    b.Property<DateTime?>("ScheduledOn")
+                        .HasColumnType("datetime2");
+
+                    b.Property<string>("Team1Id")
+                        .HasColumnType("nvarchar(450)");
+
+                    b.Property<string>("Team2Id")
+                        .HasColumnType("nvarchar(450)");
+
+                    b.Property<string>("TournamentId")
+                        .HasColumnType("nvarchar(450)");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("Team1Id");
+
+                    b.HasIndex("Team2Id");
+
+                    b.HasIndex("TournamentId");
+
+                    b.ToTable("Rounds");
                 });
 
             modelBuilder.Entity("TournamentOrganizer.Infrastructure.Data.Models.Sport", b =>
@@ -424,6 +494,48 @@ namespace TournamentOrganizer.Infrastructure.Migrations
                         .HasForeignKey("UserId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
+                });
+
+            modelBuilder.Entity("RoundTree", b =>
+                {
+                    b.HasOne("TournamentOrganizer.Infrastructure.Data.Models.Round", "Parent")
+                        .WithMany()
+                        .HasForeignKey("ParentRoundId");
+
+                    b.HasOne("TournamentOrganizer.Infrastructure.Data.Models.Round", "Round")
+                        .WithMany()
+                        .HasForeignKey("RoundId");
+
+                    b.HasOne("TournamentOrganizer.Infrastructure.Data.Models.Tournament", "Tournament")
+                        .WithMany()
+                        .HasForeignKey("TournamentId");
+
+                    b.Navigation("Parent");
+
+                    b.Navigation("Round");
+
+                    b.Navigation("Tournament");
+                });
+
+            modelBuilder.Entity("TournamentOrganizer.Infrastructure.Data.Models.Round", b =>
+                {
+                    b.HasOne("TournamentOrganizer.Infrastructure.Data.Models.Team", "Team1")
+                        .WithMany()
+                        .HasForeignKey("Team1Id");
+
+                    b.HasOne("TournamentOrganizer.Infrastructure.Data.Models.Team", "Team2")
+                        .WithMany()
+                        .HasForeignKey("Team2Id");
+
+                    b.HasOne("TournamentOrganizer.Infrastructure.Data.Models.Tournament", "Tournament")
+                        .WithMany()
+                        .HasForeignKey("TournamentId");
+
+                    b.Navigation("Team1");
+
+                    b.Navigation("Team2");
+
+                    b.Navigation("Tournament");
                 });
 
             modelBuilder.Entity("TournamentOrganizer.Infrastructure.Data.Models.Sport", b =>

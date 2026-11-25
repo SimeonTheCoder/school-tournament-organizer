@@ -40,8 +40,8 @@ function setupPanAndZoom() {
 		const currPos = coords(e.clientX, e.clientY);
 
 		setPan(
-			currPos[0] - start[0] + prevPan[0],
-			currPos[1] - start[1] + prevPan[1],
+			pan[0] * 0.9 + 0.1 * (currPos[0] - start[0] + prevPan[0]),
+			pan[1] * 0.9 + 0.1 * (currPos[1] - start[1] + prevPan[1]),
 		);
 	});
 }

@@ -1,7 +1,31 @@
-import { xy, coords, lerp } from './math-utils.js';
+import { xy, lerp } from './math-utils.js';
+
+let ratio = 2.5;
+
+let baseHeight = 0.05;
+let baseWidth = baseHeight * ratio;
+
+export let fontSize = 30;
+
+function calculateCharSize() {
+	return fontSize / 3000;
+}
+
+let charSize = calculateCharSize();
+
+export function setFontSize(newFontSize: number) {
+	fontSize = newFontSize;
+	charSize = calculateCharSize();
+}
 
 export let zoom: number = 1;
 export let pan: number[] = [0, 0];
+
+export let paddingMultiplier: number = 2;
+
+export function setPaddingMultiplier(newMultiplier: number) {
+	paddingMultiplier = newMultiplier;
+}
 
 export function setPan(newPanX: number, newPanY: number) {
 	pan[0] = newPanX;
@@ -59,15 +83,11 @@ function highlightPlayer(from: number[], to: number[], winner: number) {
 
 	switch (winner) {
 		case 0:
-			drawRect(
-				xy(from[0], from[1]),
-				xy(to[0], midpointY),
-				[10, 10, 0, 0],
-			);
+			drawRect([from[0], from[1]], [to[0], midpointY], [10, 10, 0, 0]);
 			break;
 
 		case 1:
-			drawRect(xy(from[0], midpointY), xy(to[0], to[1]), [0, 0, 10, 10]);
+			drawRect([from[0], midpointY], [to[0], to[1]], [0, 0, 10, 10]);
 			break;
 	}
 
@@ -78,7 +98,10 @@ function highlightPlayer(from: number[], to: number[], winner: number) {
 
 function drawBlock(pos: number[], block: Block) {
 	const from = pos;
-	const to = [0.125 + pos[0], 0.05 + pos[1]];
+	const to = [
+		baseWidth + pos[0] + 2 * charSize * paddingMultiplier + 2 * charSize,
+		baseHeight + pos[1] + 2 * charSize * paddingMultiplier,
+	];
 
 	const h = to[1] - from[1];
 
@@ -89,13 +112,25 @@ function drawBlock(pos: number[], block: Block) {
 	drawRect(from, to, 10);
 	ctx.stroke();
 
-	const size = 30 * zoom;
+	const size = fontSize * zoom;
 
-	const textStart1 = xy(from[0] + 0.01, from[1] + (h * 1) / 4 + 0.01 / 2);
-	const textStart2 = xy(from[0] + 0.01, from[1] + (h * 3) / 4 + 0.01 / 2);
+	const textStart1 = xy(
+		from[0] + charSize * paddingMultiplier,
+		from[1] + (h * 1) / 4 + charSize,
+	);
+	const textStart2 = xy(
+		from[0] + charSize * paddingMultiplier,
+		from[1] + (h * 3) / 4 + charSize,
+	);
 
-	const scoreStart1 = xy(to[0] - 0.02, from[1] + (h * 1) / 4 + 0.01 / 2);
-	const scoreStart2 = xy(to[0] - 0.02, from[1] + (h * 3) / 4 + 0.01 / 2);
+	const scoreStart1 = xy(
+		lerp(from[0], to[0], 0.9) - charSize * paddingMultiplier,
+		from[1] + (h * 1) / 4 + charSize,
+	);
+	const scoreStart2 = xy(
+		lerp(from[0], to[0], 0.9) - charSize * paddingMultiplier,
+		from[1] + (h * 3) / 4 + charSize,
+	);
 
 	if (block.winner == 0) {
 		ctx.font = `bold ${size}px Arial`;
@@ -145,8 +180,14 @@ function drawLine(from: number[], to: number[]) {
 }
 
 function drawLineBetweenBlocks(blockA: number[], blockB: number[]) {
-	const start = [0.125 + blockA[0] + 0.01, 0.025 + blockA[1]];
-	const end = [blockB[0] - 0.01, 0.025 + blockB[1]];
+	const start = [
+		blockA[0] + baseWidth + 2 * charSize * paddingMultiplier + 3 * charSize,
+		blockA[1] + (baseHeight + 2 * charSize * paddingMultiplier) / 2,
+	];
+	const end = [
+		blockB[0] - charSize,
+		blockB[1] + (baseHeight + 2 * charSize * paddingMultiplier) / 2,
+	];
 
 	drawLine(start, end);
 }
@@ -157,7 +198,7 @@ export function render() {
 	ctx.clearRect(0, 0, width, height);
 
 	const round00 = new Block(['Djokovich', 'Alcaraz'], [7, 6], 0);
-	const round01 = new Block(['Djokovich', 'Alcaraz'], [7, 6], 0);
+	const round01 = new Block(['Medvedev', 'Dimitrov'], [7, 7], 0);
 
 	const round1 = new Block(['Djokovich', 'Dimitrov'], [6, 4], 0);
 

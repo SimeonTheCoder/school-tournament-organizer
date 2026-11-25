@@ -20,7 +20,24 @@
 	<body>
 		<!-- <div id="ranking"></div>
 		<script src="script.js" type="module" defer></script> -->
+		<input id="padding" type="range" min="0" max="1000" />
+		<input id="font-size" type="range" min="0" max="1000" />
 		<canvas></canvas>
 		<script src="draw.js" type="module" defer></script>
+		<script type="module">
+			import { setPaddingMultiplier, setFontSize } from './renderer.js';
+
+			const range1 = document.querySelector('#padding');
+
+			range1.oninput = () => {
+				setPaddingMultiplier((range1.value / 1000) * 3 + 0);
+			};
+
+			const range2 = document.querySelector('#font-size');
+
+			range2.oninput = () => {
+				setFontSize((range2.value / 1000) * 30 + 10);
+			};
+		</script>
 	</body>
 </html>

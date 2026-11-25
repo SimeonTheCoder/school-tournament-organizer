@@ -65,14 +65,30 @@ function drawRect(from: number[], to: number[], radius: number | number[]) {
 }
 
 class Block {
+	id: number;
 	competitors: string[];
 	scores: number[];
 	winner?: number;
+	parents: number[];
+	children: number[];
+	round: number = -1;
 
-	constructor(competitors: string[], scores: number[], winner?: number) {
+	constructor(
+		id: number,
+		competitors: string[],
+		scores: number[],
+		children: number[],
+		parents: number[],
+		round?: number,
+		winner?: number,
+	) {
+		this.id = id;
 		this.competitors = competitors;
 		this.scores = scores;
 		this.winner = winner;
+		this.children = children;
+		this.parents = parents;
+		this.round = round ? round : -1;
 	}
 }
 
@@ -197,16 +213,113 @@ export function render() {
 
 	ctx.clearRect(0, 0, width, height);
 
-	const round00 = new Block(['Djokovich', 'Alcaraz'], [7, 6], 0);
-	const round01 = new Block(['Medvedev', 'Dimitrov'], [7, 7], 0);
+	// const round00 = new Block(['Djokovich', 'Alcaraz'], [7, 6], 0);
+	// const round01 = new Block(['Medvedev', 'Dimitrov'], [7, 7], 0);
 
-	const round1 = new Block(['Djokovich', 'Dimitrov'], [6, 4], 0);
+	// const round1 = new Block(['Djokovich', 'Dimitrov'], [6, 4], 0);
 
-	drawBlock([0, 0], round00);
-	drawBlock([0, 0.15], round01);
+	// drawBlock([0, 0], round00);
+	// drawBlock([0, 0.15], round01);
 
-	drawBlock([0.3, 0.075], round1);
+	// drawBlock([0.3, 0.075], round1);
 
-	drawLineBetweenBlocks([0, 0], [0.3, 0.075]);
-	drawLineBetweenBlocks([0, 0.15], [0.3, 0.075]);
+	// drawLineBetweenBlocks([0, 0], [0.3, 0.075]);
+	// drawLineBetweenBlocks([0, 0.15], [0.3, 0.075]);
 }
+
+const data = [
+	{
+		id: 0,
+		participants: ['Djokovich', 'Alcaraz'],
+		scores: [7, 6],
+		winner: 0,
+		children: [2],
+		parents: [],
+	},
+	{
+		id: 1,
+		participants: ['Medvedev', 'Dimitrov'],
+		scores: [5, 7],
+		winner: 1,
+		children: [2],
+		parents: [],
+	},
+	{
+		id: 2,
+		participants: ['Djokovich', 'Dimitrov'],
+		scores: [6, 4],
+		winner: 0,
+		children: [],
+		parents: [0, 1],
+	},
+];
+
+function parseData(data: object[]) {
+	const arrUnsafe: Block[] = JSON.parse(JSON.stringify(data)); //UNSAFE AF
+	const arr: Block[] = [];
+
+	for (let entry of arrUnsafe) {
+		arr.push(
+			new Block(
+				entry.id,
+				entry.competitors,
+				entry.scores,
+				entry.children,
+				entry.parents,
+				entry.round,
+				entry.winner,
+			),
+		);
+	}
+
+	const islands: Block[] = [];
+	const queue: Block[] = [];
+
+	for (let block of arr) {
+		let ref = block;
+		queue.push(ref);
+
+		let iterations = 0;
+
+		while (queue.length > 0 && iterations < 100) {
+			iterations++;
+			const curr = queue.splice(0, 1)[0];
+
+			if (islands.filter((i) => i.id == curr.id).length > 0) continue;
+
+			if (curr.parents.length == 0) {
+				islands.push(curr);
+				continue;
+			}
+
+			for (let i = 0; i < curr.parents.length; i++)
+				queue.push(...arr.filter((b) => b.id == curr.parents[i]));
+		}
+	}
+
+	console.log(islands);
+	queue.splice(0, queue.length);
+
+	queue.push(islands[0]);
+
+	let depth = 0;
+	while (queue.length > 0) {
+		const newPool: Block[] = [];
+
+		while (queue.length > 0) {
+			const curr = queue.splice(0, 1)[0];
+
+			if (curr.round == -1) curr.round = depth;
+
+			for (let i = 0; i < curr.children.length; i++)
+				newPool.push(...arr.filter((b) => b.id == curr.children[i]));
+		}
+
+		queue.push(...newPool);
+		depth++;
+	}
+
+	console.log(arr);
+}
+
+parseData(data);

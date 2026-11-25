@@ -72,6 +72,7 @@ class Block {
 	parents: number[];
 	children: number[];
 	round: number = -1;
+	pos?: number[];
 
 	constructor(
 		id: number,
@@ -81,6 +82,7 @@ class Block {
 		parents: number[],
 		round?: number,
 		winner?: number,
+		pos?: number[],
 	) {
 		this.id = id;
 		this.competitors = competitors;
@@ -89,6 +91,7 @@ class Block {
 		this.children = children;
 		this.parents = parents;
 		this.round = round ? round : -1;
+		this.pos = pos;
 	}
 }
 
@@ -112,12 +115,19 @@ function highlightPlayer(from: number[], to: number[], winner: number) {
 	ctx.fillStyle = 'white';
 }
 
-function drawBlock(pos: number[], block: Block) {
-	const from = pos;
-	const to = [
-		baseWidth + pos[0] + 2 * charSize * paddingMultiplier + 2 * charSize,
-		baseHeight + pos[1] + 2 * charSize * paddingMultiplier,
-	];
+function blockWidth(): number {
+	return baseWidth + 2 * charSize * paddingMultiplier + 2 * charSize;
+}
+
+function blockHeight(): number {
+	return baseHeight + 2 * charSize * paddingMultiplier;
+}
+
+function drawBlock(block: Block) {
+	if (!block.pos) return;
+
+	const from = block.pos;
+	const to = [block.pos[0] + blockWidth(), block.pos[1] + blockHeight()];
 
 	const h = to[1] - from[1];
 
@@ -132,20 +142,20 @@ function drawBlock(pos: number[], block: Block) {
 
 	const textStart1 = xy(
 		from[0] + charSize * paddingMultiplier,
-		from[1] + (h * 1) / 4 + charSize,
+		from[1] + (h * 1) / 4 + charSize / 2,
 	);
 	const textStart2 = xy(
 		from[0] + charSize * paddingMultiplier,
-		from[1] + (h * 3) / 4 + charSize,
+		from[1] + (h * 3) / 4 + charSize / 2,
 	);
 
 	const scoreStart1 = xy(
 		lerp(from[0], to[0], 0.9) - charSize * paddingMultiplier,
-		from[1] + (h * 1) / 4 + charSize,
+		from[1] + (h * 1) / 4 + charSize / 2,
 	);
 	const scoreStart2 = xy(
 		lerp(from[0], to[0], 0.9) - charSize * paddingMultiplier,
-		from[1] + (h * 3) / 4 + charSize,
+		from[1] + (h * 3) / 4 + charSize / 2,
 	);
 
 	if (block.winner == 0) {
@@ -197,40 +207,18 @@ function drawLine(from: number[], to: number[]) {
 
 function drawLineBetweenBlocks(blockA: number[], blockB: number[]) {
 	const start = [
-		blockA[0] + baseWidth + 2 * charSize * paddingMultiplier + 3 * charSize,
-		blockA[1] + (baseHeight + 2 * charSize * paddingMultiplier) / 2,
+		blockA[0] + blockWidth() + charSize,
+		blockA[1] + blockHeight() / 2,
 	];
-	const end = [
-		blockB[0] - charSize,
-		blockB[1] + (baseHeight + 2 * charSize * paddingMultiplier) / 2,
-	];
+	const end = [blockB[0] - charSize, blockB[1] + blockHeight() / 2];
 
 	drawLine(start, end);
-}
-
-export function render() {
-	requestAnimationFrame(render);
-
-	ctx.clearRect(0, 0, width, height);
-
-	// const round00 = new Block(['Djokovich', 'Alcaraz'], [7, 6], 0);
-	// const round01 = new Block(['Medvedev', 'Dimitrov'], [7, 7], 0);
-
-	// const round1 = new Block(['Djokovich', 'Dimitrov'], [6, 4], 0);
-
-	// drawBlock([0, 0], round00);
-	// drawBlock([0, 0.15], round01);
-
-	// drawBlock([0.3, 0.075], round1);
-
-	// drawLineBetweenBlocks([0, 0], [0.3, 0.075]);
-	// drawLineBetweenBlocks([0, 0.15], [0.3, 0.075]);
 }
 
 const data = [
 	{
 		id: 0,
-		participants: ['Djokovich', 'Alcaraz'],
+		competitors: ['Djokovich', 'Alcaraz'],
 		scores: [7, 6],
 		winner: 0,
 		children: [2],
@@ -238,7 +226,7 @@ const data = [
 	},
 	{
 		id: 1,
-		participants: ['Medvedev', 'Dimitrov'],
+		competitors: ['Medvedev', 'Dimitrov'],
 		scores: [5, 7],
 		winner: 1,
 		children: [2],
@@ -246,7 +234,7 @@ const data = [
 	},
 	{
 		id: 2,
-		participants: ['Djokovich', 'Dimitrov'],
+		competitors: ['Djokovich', 'Dimitrov'],
 		scores: [6, 4],
 		winner: 0,
 		children: [],
@@ -254,7 +242,7 @@ const data = [
 	},
 ];
 
-function parseData(data: object[]) {
+function parseData(data: object[]): Block[] {
 	const arrUnsafe: Block[] = JSON.parse(JSON.stringify(data)); //UNSAFE AF
 	const arr: Block[] = [];
 
@@ -300,7 +288,7 @@ function parseData(data: object[]) {
 	console.log(islands);
 	queue.splice(0, queue.length);
 
-	queue.push(islands[0]);
+	queue.push(...islands);
 
 	let depth = 0;
 	while (queue.length > 0) {
@@ -320,6 +308,41 @@ function parseData(data: object[]) {
 	}
 
 	console.log(arr);
+	console.log(depth);
+
+	for (let i = 0; i < depth; i++) {
+		const currDepthElements: Block[] = arr.filter((b) => b.round == i);
+
+		const xPos = ((1 / depth) * (2 * i + 1)) / 2 - blockWidth() / 2;
+
+		for (let j = 0; j < currDepthElements.length; j++) {
+			const yPos =
+				((height / width / currDepthElements.length) * (2 * j + 1)) /
+					2 -
+				blockHeight() / 2;
+
+			currDepthElements[j].pos = [xPos, yPos];
+		}
+	}
+
+	return arr;
 }
 
-parseData(data);
+const blocks: Block[] = parseData(data);
+
+export function render() {
+	requestAnimationFrame(render);
+
+	ctx.clearRect(0, 0, width, height);
+
+	for (let block of blocks) {
+		drawBlock(block);
+
+		for (let child of block.children) {
+			drawLineBetweenBlocks(
+				block.pos!,
+				blocks.filter((b) => b.id == child)[0].pos!,
+			);
+		}
+	}
+}

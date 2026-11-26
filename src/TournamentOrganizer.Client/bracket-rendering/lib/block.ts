@@ -10,20 +10,7 @@ import {
 	text,
 } from './renderer.js';
 
-export let ratio = 2.5;
-
-export let baseHeight = 0.05;
-export let baseWidth = baseHeight * ratio;
-
-export let fontSize = 30;
-
-function calculateCharSize() {
-	return fontSize / 3000;
-}
-
-let charSize = calculateCharSize();
-
-export let paddingMultiplier: number = 2;
+import { Theme, BlockTheme } from './theme.js';
 
 export class Block {
 	id: number;
@@ -56,14 +43,23 @@ export class Block {
 	}
 
 	static getWidth = (): number => {
-		return baseWidth + 2 * charSize * paddingMultiplier + 2 * charSize;
+		return (
+			BlockTheme.baseWidth +
+			2 * Theme.getCharSize() * Theme.paddingMultiplier +
+			2 * Theme.getCharSize()
+		);
 	};
 
 	static getHeight = (): number => {
-		return baseHeight + 2 * charSize * paddingMultiplier;
+		return (
+			BlockTheme.baseHeight +
+			2 * Theme.getCharSize() * Theme.paddingMultiplier
+		);
 	};
 
 	draw = () => {
+		const charSize = Theme.getCharSize();
+
 		function highlightPlayer(from: number[], to: number[], winner: number) {
 			const midpointY: number = lerp(from[1], to[1], 0.5);
 
@@ -87,7 +83,7 @@ export class Block {
 					break;
 			}
 
-			fill('lightgray');
+			fill(Theme.accentColor);
 		}
 
 		function drawPlayer(block: Block, player: number) {
@@ -97,21 +93,22 @@ export class Block {
 			const to = [block.pos[0] + Block.getWidth(), block.pos[1] + h];
 
 			const textPos = [
-				block.pos[0] + charSize * paddingMultiplier,
+				block.pos[0] + charSize * Theme.paddingMultiplier,
 				block.pos[1] + h + charSize / 2,
 			];
 
 			const scorePos = [
-				lerp(block.pos[0], to[0], 0.9) - charSize * paddingMultiplier,
+				lerp(block.pos[0], to[0], 0.9) -
+					charSize * Theme.paddingMultiplier,
 				block.pos[1] + h + charSize / 2,
 			];
 
 			if (block.winner == player) {
-				setFont('Arial', fontSize, true);
-				fillStyle('black');
+				setFont('Arial', Theme.fontSize, true);
+				fillStyle(Theme.accentFg);
 			} else {
-				setFont('Arial', fontSize);
-				fillStyle('gray');
+				setFont('Arial', Theme.fontSize);
+				fillStyle(Theme.gray);
 			}
 
 			text(block.competitors[player], textPos);
@@ -126,12 +123,16 @@ export class Block {
 			this.pos[1] + Block.getHeight(),
 		];
 
+		beginPath();
+		drawRect(from, to, 10);
+		fill(Theme.bgColor);
+
 		if (this.winner == 0 || this.winner == 1)
 			highlightPlayer(from, to, this.winner);
 
 		beginPath();
 		drawRect(from, to, 10);
-		stroke();
+		stroke(Theme.fgColor);
 
 		for (let i = 0; i < this.competitors.length; i++) drawPlayer(this, i);
 
@@ -145,11 +146,14 @@ export class Block {
 		if (!this.pos) return;
 
 		const start = [
-			this.pos[0] + Block.getWidth() + charSize,
+			this.pos[0] + Block.getWidth() + Theme.getCharSize(),
 			this.pos[1] + Block.getHeight() / 2,
 		];
 
-		const end = [blockB[0] - charSize, blockB[1] + Block.getHeight() / 2];
+		const end = [
+			blockB[0] - Theme.getCharSize(),
+			blockB[1] + Block.getHeight() / 2,
+		];
 
 		drawLine(start, end, true);
 	};

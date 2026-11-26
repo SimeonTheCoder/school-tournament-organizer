@@ -1,5 +1,5 @@
-import { xy, coords, lerp } from './math-utils.js';
-import { render, pan, zoom, setPan, setZoom } from './renderer.js';
+import { xy, coords, lerp } from './lib/math-utils.js';
+import { render, pan, zoom, setPan, setZoom } from './lib/renderer.js';
 
 const canvas = document.querySelector('canvas');
 

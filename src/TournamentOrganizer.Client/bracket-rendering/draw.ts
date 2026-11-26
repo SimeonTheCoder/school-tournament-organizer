@@ -1,8 +1,9 @@
 import { Block } from './lib/block.js';
 import { Theme, BlockTheme } from './lib/theme.js';
 import { Renderer, parseData } from './lib/renderer.js';
+import { lerp } from './lib/math-utils.js';
 
-const canvas = document.querySelector('canvas');
+const canvas = document.querySelector('canvas')!;
 
 const { width, height } = canvas.getBoundingClientRect();
 
@@ -64,7 +65,7 @@ function setupPanAndZoom() {
 		isMousePressed = true;
 		canvas.style.cursor = 'grab';
 
-		start = coords(e.clientX, e.clientY);
+		start = renderer.view.coords(e.clientX, e.clientY);
 	});
 	addEventListener('mouseup', () => {
 		isMousePressed = false;
@@ -79,12 +80,17 @@ function setupPanAndZoom() {
 
 		const currPos = renderer.view.coords(e.clientX, e.clientY);
 
-		renderer.view.pan[0] =
-			renderer.view.pan[0] * 0.9 +
-			0.1 * (currPos[0] - start[0] + prevPan[0]);
-		renderer.view.pan[1] =
-			renderer.view.pan[1] * 0.9 +
-			0.1 * (currPos[1] - start[1] + prevPan[1]);
+		renderer.view.pan[0] = lerp(
+			renderer.view.pan[0],
+			currPos[0] - start[0] + prevPan[0],
+			0.1,
+		);
+
+		renderer.view.pan[1] = lerp(
+			renderer.view.pan[1],
+			currPos[1] - start[1] + prevPan[1],
+			0.1,
+		);
 	});
 }
 

@@ -1,105 +1,142 @@
-import { xy, lerp } from './math-utils.js';
+import { lerp } from './math-utils.js';
 import { Block } from './block.js';
+import { BlockTheme, Theme } from './theme.js';
 
-export let zoom: number = 1;
-export let pan: number[] = [0, 0];
+export class Viewport {
+	zoom: number = 1;
+	pan: number[] = [0, 0];
 
-export function setPan(newPanX: number, newPanY: number) {
-	pan[0] = newPanX;
-	pan[1] = newPanY;
-}
+	width: number;
+	height: number;
 
-export function setZoom(newZoom: number) {
-	zoom = newZoom;
-}
-
-export let width: number;
-export let height: number;
-
-const canvas = document.querySelector('canvas')!;
-
-width = canvas.getBoundingClientRect().width;
-height = canvas.getBoundingClientRect().height;
-
-canvas.width = width;
-canvas.height = height;
-
-const ctx = canvas.getContext('2d')!;
-
-export function drawRect(
-	from: number[],
-	to: number[],
-	radius: number | number[],
-) {
-	const convertedFrom = xy(from[0], from[1]);
-	const convertedTo = xy(to[0], to[1]);
-
-	ctx.roundRect(
-		convertedFrom[0],
-		convertedFrom[1],
-		convertedTo[0] - convertedFrom[0],
-		convertedTo[1] - convertedFrom[1],
-		typeof radius == 'number'
-			? radius * zoom
-			: (radius as number[]).map((r) => r * zoom),
-	);
-}
-
-export function beginPath() {
-	ctx.beginPath();
-}
-
-export function fill(fillStyle?: string) {
-	ctx.closePath();
-	if (fillStyle) ctx.fillStyle = fillStyle;
-	ctx.fill();
-}
-
-export function fillStyle(fillStyle: string) {
-	ctx.fillStyle = fillStyle;
-}
-
-export function stroke(strokeStyle?: string) {
-	ctx.closePath();
-	if (strokeStyle) ctx.strokeStyle = strokeStyle;
-	ctx.stroke();
-}
-
-export function setFont(font: string, size: number, bold?: boolean) {
-	ctx.font = `${bold ? 'bold ' : ''}${size * zoom}px ${font}`;
-}
-
-export function text(content: string, pos: number[]) {
-	const [x, y] = xy(pos[0], pos[1]);
-	ctx.fillText(content, x, y);
-}
-
-export function drawLine(from: number[], to: number[], step?: boolean) {
-	const fromCoords = xy(from[0], from[1]);
-	const toCoords = xy(to[0], to[1]);
-
-	if (!step) {
-		ctx.beginPath();
-		ctx.moveTo(fromCoords[0], fromCoords[1]);
-		ctx.lineTo(toCoords[0], toCoords[1]);
-		ctx.stroke();
-
-		return;
+	constructor(width: number, height: number) {
+		this.width = width;
+		this.height = height;
 	}
 
-	const midpoint = lerp(fromCoords[0], toCoords[0], 0.5);
+	xy = (cx: number, cy: number): number[] => {
+		const x = this.width * (0.5 + (cx - 0.5 + this.pan[0]) * this.zoom);
+		const y = this.width * (0.25 + (cy - 0.25 + this.pan[1]) * this.zoom);
 
-	ctx.beginPath();
+		return [x, y];
+	};
 
-	ctx.moveTo(fromCoords[0], fromCoords[1]);
-	ctx.lineTo(midpoint, fromCoords[1]);
-	ctx.lineTo(midpoint, toCoords[1]);
-	ctx.lineTo(toCoords[0], toCoords[1]);
+	coords = (x: number, y: number): number[] => {
+		const coordX = (x / this.width - 0.5) / this.zoom + 0.5 - this.pan[0];
+		const coordY = (y / this.width - 0.25) / this.zoom + 0.25 - this.pan[1];
 
-	ctx.stroke();
+		return [coordX, coordY];
+	};
 }
 
-function findIslands(arr: Block[]): Block[] {
+export class Renderer {
+	view: Viewport;
+	ctx: CanvasRenderingContext2D;
+
+	theme: Theme = null!;
+	blockTheme: BlockTheme = null!;
+
+	blocks: Block[] = [];
+
+	constructor(canvas: HTMLCanvasElement) {
+		const width = canvas.getBoundingClientRect().width;
+		const height = canvas.getBoundingClientRect().height;
+
+		this.view = new Viewport(width, height);
+
+		canvas.width = width;
+		canvas.height = height;
+
+		this.ctx = canvas.getContext('2d')!;
+	}
+
+	drawRect = (from: number[], to: number[], radius: number | number[]) => {
+		const convertedFrom = this.view.xy(from[0], from[1]);
+		const convertedTo = this.view.xy(to[0], to[1]);
+
+		this.ctx.roundRect(
+			convertedFrom[0],
+			convertedFrom[1],
+			convertedTo[0] - convertedFrom[0],
+			convertedTo[1] - convertedFrom[1],
+			typeof radius == 'number'
+				? radius * this.view.zoom
+				: (radius as number[]).map((r) => r * this.view.zoom),
+		);
+	};
+
+	beginPath = () => {
+		this.ctx.beginPath();
+	};
+
+	fill = (fillStyle?: string) => {
+		this.ctx.closePath();
+		if (fillStyle) this.ctx.fillStyle = fillStyle;
+		this.ctx.fill();
+	};
+
+	fillStyle = (fillStyle: string) => {
+		this.ctx.fillStyle = fillStyle;
+	};
+
+	stroke = (strokeStyle?: string) => {
+		this.ctx.closePath();
+		if (strokeStyle) this.ctx.strokeStyle = strokeStyle;
+		this.ctx.stroke();
+	};
+
+	setFont = (font: string, size: number, bold?: boolean) => {
+		this.ctx.font = `${bold ? 'bold ' : ''}${size * this.view.zoom}px ${font}`;
+	};
+
+	text = (content: string, pos: number[]) => {
+		const [x, y] = this.view.xy(pos[0], pos[1]);
+		this.ctx.fillText(content, x, y);
+	};
+
+	drawLine = (from: number[], to: number[], step?: boolean) => {
+		const fromCoords = this.view.xy(from[0], from[1]);
+		const toCoords = this.view.xy(to[0], to[1]);
+
+		if (!step) {
+			this.ctx.beginPath();
+			this.ctx.moveTo(fromCoords[0], fromCoords[1]);
+			this.ctx.lineTo(toCoords[0], toCoords[1]);
+			this.ctx.stroke();
+
+			return;
+		}
+
+		const midpoint = lerp(fromCoords[0], toCoords[0], 0.5);
+
+		this.ctx.beginPath();
+
+		this.ctx.moveTo(fromCoords[0], fromCoords[1]);
+		this.ctx.lineTo(midpoint, fromCoords[1]);
+		this.ctx.lineTo(midpoint, toCoords[1]);
+		this.ctx.lineTo(toCoords[0], toCoords[1]);
+
+		this.ctx.stroke();
+	};
+
+	render = () => {
+		requestAnimationFrame(this.render);
+
+		this.ctx.clearRect(0, 0, this.view.width, this.view.height);
+
+		for (let block of this.blocks) {
+			block.draw(this);
+
+			for (let child of block.children)
+				block.lineTo(
+					this.blocks.filter((b) => b.id == child)[0].pos!,
+					this,
+				);
+		}
+	};
+}
+
+export function findIslands(arr: Block[]): Block[] {
 	const islands: Block[] = [];
 	const queue: Block[] = [];
 
@@ -128,7 +165,7 @@ function findIslands(arr: Block[]): Block[] {
 	return islands;
 }
 
-function calculateDepth(arr: Block[], islands: Block[]): number {
+export function calculateDepth(arr: Block[], islands: Block[]): number {
 	const queue: Block[] = [...islands];
 
 	let depth = 0;
@@ -151,24 +188,31 @@ function calculateDepth(arr: Block[], islands: Block[]): number {
 	return depth;
 }
 
-function calculatePositions(arr: Block[], maxDepth: number) {
+export function calculatePositions(
+	arr: Block[],
+	maxDepth: number,
+	width: number,
+	height: number,
+	theme: BlockTheme,
+) {
 	for (let i = 0; i < maxDepth; i++) {
 		const currDepthElements: Block[] = arr.filter((b) => b.round == i);
 
-		const xPos = ((1 / maxDepth) * (2 * i + 1)) / 2 - Block.getWidth() / 2;
+		const xPos =
+			((1 / maxDepth) * (2 * i + 1)) / 2 - Block.getWidth(theme) / 2;
 
 		for (let j = 0; j < currDepthElements.length; j++) {
 			const yPos =
 				((height / width / currDepthElements.length) * (2 * j + 1)) /
 					2 -
-				Block.getHeight() / 2;
+				Block.getHeight(theme) / 2;
 
 			currDepthElements[j].pos = [xPos, yPos];
 		}
 	}
 }
 
-function parseData(data: object[]): Block[] {
+export function parseData(data: object[], renderer: Renderer): Block[] {
 	const arrUnsafe: Block[] = JSON.parse(JSON.stringify(data)); //UNSAFE AF
 	const arr: Block[] = arrUnsafe.map(
 		(b) =>
@@ -186,49 +230,13 @@ function parseData(data: object[]): Block[] {
 	const islands = findIslands(arr);
 
 	const maxDepth = calculateDepth(arr, islands);
-	calculatePositions(arr, maxDepth);
+	calculatePositions(
+		arr,
+		maxDepth,
+		renderer.view.width,
+		renderer.view.height,
+		renderer.blockTheme,
+	);
 
 	return arr;
-}
-
-const data = [
-	{
-		id: 0,
-		competitors: ['Djokovich', 'Alcaraz'],
-		scores: [7, 6],
-		winner: 0,
-		children: [2],
-		parents: [],
-	},
-	{
-		id: 1,
-		competitors: ['Medvedev', 'Dimitrov'],
-		scores: [5, 7],
-		winner: 1,
-		children: [2],
-		parents: [],
-	},
-	{
-		id: 2,
-		competitors: ['Djokovich', 'Dimitrov'],
-		scores: [6, 4],
-		winner: 0,
-		children: [],
-		parents: [0, 1],
-	},
-];
-
-const blocks: Block[] = parseData(data);
-
-export function render() {
-	requestAnimationFrame(render);
-
-	ctx.clearRect(0, 0, width, height);
-
-	for (let block of blocks) {
-		block.draw();
-
-		for (let child of block.children)
-			block.lineTo(blocks.filter((b) => b.id == child)[0].pos!);
-	}
 }

@@ -1,14 +1,5 @@
 import { lerp } from './math-utils.js';
-import {
-	drawRect,
-	drawLine,
-	beginPath,
-	stroke,
-	fill,
-	fillStyle,
-	setFont,
-	text,
-} from './renderer.js';
+import { Renderer } from './renderer.js';
 
 import { Theme, BlockTheme } from './theme.js';
 
@@ -42,32 +33,32 @@ export class Block {
 		this.pos = pos;
 	}
 
-	static getWidth = (): number => {
+	static getWidth = (theme: BlockTheme): number => {
 		return (
-			BlockTheme.baseWidth +
-			2 * Theme.getCharSize() * Theme.paddingMultiplier +
-			2 * Theme.getCharSize()
+			theme.baseWidth +
+			2 * theme.getCharSize() * theme.paddingMultiplier +
+			2 * theme.getCharSize()
 		);
 	};
 
-	static getHeight = (): number => {
+	static getHeight = (theme: BlockTheme): number => {
 		return (
-			BlockTheme.baseHeight +
-			2 * Theme.getCharSize() * Theme.paddingMultiplier
+			theme.baseHeight + 2 * theme.getCharSize() * theme.paddingMultiplier
 		);
 	};
 
-	draw = () => {
-		const charSize = Theme.getCharSize();
+	draw = (renderer: Renderer) => {
+		const theme = renderer.blockTheme;
+		const charSize = theme.getCharSize();
 
 		function highlightPlayer(from: number[], to: number[], winner: number) {
 			const midpointY: number = lerp(from[1], to[1], 0.5);
 
-			beginPath();
+			renderer.beginPath();
 
 			switch (winner) {
 				case 0:
-					drawRect(
+					renderer.drawRect(
 						[from[0], from[1]],
 						[to[0], midpointY],
 						[10, 10, 0, 0],
@@ -75,7 +66,7 @@ export class Block {
 					break;
 
 				case 1:
-					drawRect(
+					renderer.drawRect(
 						[from[0], midpointY],
 						[to[0], to[1]],
 						[0, 0, 10, 10],
@@ -83,78 +74,80 @@ export class Block {
 					break;
 			}
 
-			fill(Theme.accentColor);
+			renderer.fill(theme.accentColor);
 		}
 
 		function drawPlayer(block: Block, player: number) {
 			if (!block.pos) return;
 
-			const h = (Block.getHeight() * (player == 0 ? 1 : 3)) / 4;
-			const to = [block.pos[0] + Block.getWidth(), block.pos[1] + h];
+			const h = (Block.getHeight(theme) * (player == 0 ? 1 : 3)) / 4;
+			const to = [block.pos[0] + Block.getWidth(theme), block.pos[1] + h];
 
 			const textPos = [
-				block.pos[0] + charSize * Theme.paddingMultiplier,
+				block.pos[0] + charSize * theme.paddingMultiplier,
 				block.pos[1] + h + charSize / 2,
 			];
 
 			const scorePos = [
 				lerp(block.pos[0], to[0], 0.9) -
-					charSize * Theme.paddingMultiplier,
+					charSize * theme.paddingMultiplier,
 				block.pos[1] + h + charSize / 2,
 			];
 
 			if (block.winner == player) {
-				setFont('Arial', Theme.fontSize, true);
-				fillStyle(Theme.accentFg);
+				renderer.setFont('Arial', theme.fontSize, true);
+				renderer.fillStyle(theme.accentFg);
 			} else {
-				setFont('Arial', Theme.fontSize);
-				fillStyle(Theme.gray);
+				renderer.setFont('Arial', theme.fontSize);
+				renderer.fillStyle(theme.gray);
 			}
 
-			text(block.competitors[player], textPos);
-			text(block.scores[player].toString(), scorePos);
+			renderer.text(block.competitors[player], textPos);
+			renderer.text(block.scores[player].toString(), scorePos);
 		}
 
 		if (!this.pos) return;
 
 		const from = this.pos;
 		const to = [
-			this.pos[0] + Block.getWidth(),
-			this.pos[1] + Block.getHeight(),
+			this.pos[0] + Block.getWidth(theme),
+			this.pos[1] + Block.getHeight(theme),
 		];
 
-		beginPath();
-		drawRect(from, to, 10);
-		fill(Theme.bgColor);
+		renderer.beginPath();
+		renderer.drawRect(from, to, 10);
+		renderer.fill(theme.bgColor);
 
 		if (this.winner == 0 || this.winner == 1)
 			highlightPlayer(from, to, this.winner);
 
-		beginPath();
-		drawRect(from, to, 10);
-		stroke(Theme.fgColor);
+		renderer.beginPath();
+		renderer.drawRect(from, to, 10);
+		renderer.stroke(theme.fgColor);
 
 		for (let i = 0; i < this.competitors.length; i++) drawPlayer(this, i);
 
-		drawLine(
+		renderer.drawLine(
 			[from[0], lerp(from[1], to[1], 0.5)],
 			[to[0], lerp(from[1], to[1], 0.5)],
 		);
 	};
 
-	lineTo = (blockB: number[]) => {
+	lineTo = (blockB: number[], renderer: Renderer) => {
 		if (!this.pos) return;
 
+		const theme = renderer.blockTheme;
+
 		const start = [
-			this.pos[0] + Block.getWidth() + Theme.getCharSize(),
-			this.pos[1] + Block.getHeight() / 2,
+			this.pos[0] + Block.getWidth(theme) + theme.getCharSize(),
+			this.pos[1] + Block.getHeight(theme) / 2,
 		];
 
 		const end = [
-			blockB[0] - Theme.getCharSize(),
-			blockB[1] + Block.getHeight() / 2,
+			blockB[0] - theme.getCharSize(),
+			blockB[1] + Block.getHeight(theme) / 2,
 		];
 
-		drawLine(start, end, true);
+		renderer.drawLine(start, end, true);
 	};
 }

@@ -3,7 +3,7 @@ import { Block } from './block.js';
 import { BlockTheme, Theme } from './theme.js';
 
 export class Viewport {
-	zoom: number = 1;
+	zoom: number = 0.33;
 	pan: number[] = [0, 0];
 
 	width: number;
@@ -94,7 +94,12 @@ export class Renderer {
 		this.ctx.fillText(content, x, y);
 	};
 
-	drawLine = (from: number[], to: number[], step?: boolean) => {
+	drawLine = (
+		from: number[],
+		to: number[],
+		step?: boolean,
+		stepPos?: number,
+	) => {
 		const fromCoords = this.view.xy(from[0], from[1]);
 		const toCoords = this.view.xy(to[0], to[1]);
 
@@ -107,7 +112,11 @@ export class Renderer {
 			return;
 		}
 
-		const midpoint = lerp(fromCoords[0], toCoords[0], 0.5);
+		const midpoint = lerp(
+			fromCoords[0],
+			toCoords[0],
+			stepPos ? stepPos : 0.5,
+		);
 
 		this.ctx.beginPath();
 
@@ -128,10 +137,7 @@ export class Renderer {
 			block.draw(this);
 
 			for (let child of block.children)
-				block.lineTo(
-					this.blocks.filter((b) => b.id == child)[0].pos!,
-					this,
-				);
+				block.lineTo(this.blocks.filter((b) => b.id == child)[0], this);
 		}
 	};
 }
@@ -175,7 +181,7 @@ export function calculateDepth(arr: Block[], islands: Block[]): number {
 		while (queue.length > 0) {
 			const curr = queue.splice(0, 1)[0];
 
-			if (curr.round == -1) curr.round = depth;
+			curr.round = depth;
 
 			for (let i = 0; i < curr.children.length; i++)
 				newPool.push(...arr.filter((b) => b.id == curr.children[i]));
@@ -188,6 +194,27 @@ export function calculateDepth(arr: Block[], islands: Block[]): number {
 	return depth;
 }
 
+function shuffleArr(arr: any[]): any[] {
+	const copy: any[] = [...arr];
+
+	const newArr: any[] = [];
+
+	while (copy.length > 0) {
+		const index = Math.max(
+			0,
+			Math.min(
+				copy.length - 1,
+				Math.floor(Math.random() * (copy.length - 1)),
+			),
+		);
+
+		newArr.push(copy[index]);
+		copy.splice(index, 1);
+	}
+
+	return newArr;
+}
+
 export function calculatePositions(
 	arr: Block[],
 	maxDepth: number,
@@ -195,21 +222,57 @@ export function calculatePositions(
 	height: number,
 	theme: BlockTheme,
 ) {
-	for (let i = 0; i < maxDepth; i++) {
-		const currDepthElements: Block[] = arr.filter((b) => b.round == i);
+	let minScore = 99_999;
 
-		const xPos =
-			((1 / maxDepth) * (2 * i + 1)) / 2 - Block.getWidth(theme) / 2;
+	for (let k = 0; k < 100_000; k++) {
+		const currArr = shuffleArr(arr);
 
-		for (let j = 0; j < currDepthElements.length; j++) {
-			const yPos =
-				((height / width / currDepthElements.length) * (2 * j + 1)) /
-					2 -
-				Block.getHeight(theme) / 2;
+		for (let i = 0; i < maxDepth; i++) {
+			const currDepthElements: Block[] = currArr.filter(
+				(b) => b.round == i,
+			);
 
-			currDepthElements[j].pos = [xPos, yPos];
+			const xPos =
+				((3 / maxDepth) * (2 * i + 1)) / 2 -
+				Block.getWidth(theme) / 2 -
+				1;
+
+			for (let j = 0; j < currDepthElements.length; j++) {
+				const yPos =
+					(((3 * height) / width / currDepthElements.length) *
+						(2 * j + 1)) /
+						2 -
+					Block.getHeight(theme) / 2 -
+					0.5;
+
+				currDepthElements[j].pos = [xPos, yPos];
+			}
+		}
+
+		const score: number = evalSolution(currArr);
+
+		if (score < minScore) {
+			minScore = score;
+			arr = currArr;
 		}
 	}
+}
+
+function evalSolution(arr: Block[]): number {
+	let totalDistance = 0;
+
+	for (let i = 0; i < arr.length; i++) {
+		for (let ch of arr[i].children) {
+			const child: Block = arr.filter((b) => b.id == ch)[0];
+			const currDistance =
+				(child.pos![0] - arr[i].pos![0]) ** 2 +
+				(child.pos![1] - arr[i].pos![1]) ** 2;
+
+			totalDistance += currDistance;
+		}
+	}
+
+	return totalDistance;
 }
 
 export function parseData(data: object[], renderer: Renderer): Block[] {

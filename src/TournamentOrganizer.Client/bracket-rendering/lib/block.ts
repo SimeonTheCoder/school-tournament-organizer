@@ -133,21 +133,31 @@ export class Block {
 		);
 	};
 
-	lineTo = (blockB: number[], renderer: Renderer) => {
+	lineTo = (blockB: Block, renderer: Renderer) => {
 		if (!this.pos) return;
 
 		const theme = renderer.blockTheme;
 
 		const start = [
 			this.pos[0] + Block.getWidth(theme) + theme.getCharSize(),
-			this.pos[1] + Block.getHeight(theme) / 2,
+			this.pos[1] + (Block.getHeight(theme) * (1 + this.winner! * 2)) / 4,
 		];
+
+		let inheritedPlayer: number;
+
+		const indexFirst = blockB.competitors.indexOf(this.competitors[0]);
+		const indexSecond = blockB.competitors.indexOf(this.competitors[1]);
+
+		inheritedPlayer = indexFirst != -1 ? indexFirst : indexSecond;
 
 		const end = [
-			blockB[0] - theme.getCharSize(),
-			blockB[1] + Block.getHeight(theme) / 2,
+			blockB.pos![0] - theme.getCharSize(),
+			blockB.pos![1] +
+				(Block.getHeight(theme) * (1 + inheritedPlayer * 2)) / 4,
 		];
 
-		renderer.drawLine(start, end, true);
+		const roundDiff = blockB.round - this.round;
+
+		renderer.drawLine(start, end, true, roundDiff / (1 + roundDiff));
 	};
 }

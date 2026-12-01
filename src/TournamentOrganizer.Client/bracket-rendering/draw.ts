@@ -48,7 +48,7 @@ for (let i = 0; i < 20; i++) {
 		' ' +
 		lastNames[Math.floor(Math.random() * lastNames.length)];
 
-	competitors.push(currName);
+	competitors.push(currName + ' ' + i);
 }
 
 console.log(competitors);

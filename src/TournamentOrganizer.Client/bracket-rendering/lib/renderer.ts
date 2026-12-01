@@ -131,6 +131,8 @@ export class Renderer {
 	render = () => {
 		requestAnimationFrame(this.render);
 
+		// step(this.blocks);
+
 		this.ctx.clearRect(0, 0, this.view.width, this.view.height);
 
 		for (let block of this.blocks) {
@@ -191,28 +193,19 @@ export function calculateDepth(arr: Block[], islands: Block[]): number {
 		depth++;
 	}
 
-	return depth;
-}
+	for (let block of arr) {
+		if (!block.children || block.children.length == 0) continue;
 
-function shuffleArr(arr: any[]): any[] {
-	const copy: any[] = [...arr];
+		let d = 999;
 
-	const newArr: any[] = [];
+		for (let ch of block.children) {
+			d = Math.min(d, arr.filter((b) => b.id == ch)[0].round);
+		}
 
-	while (copy.length > 0) {
-		const index = Math.max(
-			0,
-			Math.min(
-				copy.length - 1,
-				Math.floor(Math.random() * (copy.length - 1)),
-			),
-		);
-
-		newArr.push(copy[index]);
-		copy.splice(index, 1);
+		block.round = d - 1;
 	}
 
-	return newArr;
+	return depth;
 }
 
 export function calculatePositions(
@@ -224,55 +217,57 @@ export function calculatePositions(
 ) {
 	let minScore = 99_999;
 
-	for (let k = 0; k < 100_000; k++) {
-		const currArr = shuffleArr(arr);
+	for (let i = 0; i < maxDepth; i++) {
+		const currDepthElements: Block[] = arr.filter((b) => b.round == i);
 
-		for (let i = 0; i < maxDepth; i++) {
-			const currDepthElements: Block[] = currArr.filter(
-				(b) => b.round == i,
-			);
+		const xPos =
+			((3 / maxDepth) * (2 * i + 1)) / 2 - Block.getWidth(theme) / 2 - 1;
 
-			const xPos =
-				((3 / maxDepth) * (2 * i + 1)) / 2 -
-				Block.getWidth(theme) / 2 -
-				1;
+		for (let j = 0; j < currDepthElements.length; j++) {
+			const yPos =
+				(((3 * height) / width / currDepthElements.length) *
+					(2 * j + 1)) /
+					2 -
+				Block.getHeight(theme) / 2 -
+				0.5;
 
-			for (let j = 0; j < currDepthElements.length; j++) {
-				const yPos =
-					(((3 * height) / width / currDepthElements.length) *
-						(2 * j + 1)) /
-						2 -
-					Block.getHeight(theme) / 2 -
-					0.5;
-
-				currDepthElements[j].pos = [xPos, yPos];
-			}
+			currDepthElements[j].pos = [xPos, yPos];
 		}
+	}
 
-		const score: number = evalSolution(currArr);
+	for (let i = 0; i < arr.length; i++) {
+		if (!arr[i].children || arr[i].children.length == 0) continue;
 
-		if (score < minScore) {
-			minScore = score;
-			arr = currArr;
-		}
+		const child: Block = arr.find((b) => b.id == arr[i].children[0])!;
+		if (child.parents.length == 1) arr[i].pos![1] = child.pos![1];
 	}
 }
 
-function evalSolution(arr: Block[]): number {
-	let totalDistance = 0;
+function arrangeBlocks(arr: Block[]): Block[] {
+	const finalist = arr.filter((b) => b.children.length == 0)[0];
 
-	for (let i = 0; i < arr.length; i++) {
-		for (let ch of arr[i].children) {
-			const child: Block = arr.filter((b) => b.id == ch)[0];
-			const currDistance =
-				(child.pos![0] - arr[i].pos![0]) ** 2 +
-				(child.pos![1] - arr[i].pos![1]) ** 2;
+	const queue: Block[] = [];
 
-			totalDistance += currDistance;
+	queue.push(finalist);
+
+	const arrCopy: Block[] = [];
+
+	let depth = finalist.round;
+
+	while (queue.length > 0) {
+		const currArr: Block[] = [...queue];
+		queue.splice(0, queue.length);
+
+		for (let curr of currArr) {
+			curr.round = depth;
+			arrCopy.push(curr);
+			queue.push(...curr.parents.map((p) => arr.find((b) => b.id == p)!));
 		}
+
+		depth--;
 	}
 
-	return totalDistance;
+	return arrCopy;
 }
 
 export function parseData(data: object[], renderer: Renderer): Block[] {
@@ -293,13 +288,15 @@ export function parseData(data: object[], renderer: Renderer): Block[] {
 	const islands = findIslands(arr);
 
 	const maxDepth = calculateDepth(arr, islands);
+	const rearranged = arrangeBlocks(arr);
+
 	calculatePositions(
-		arr,
+		rearranged,
 		maxDepth,
 		renderer.view.width,
 		renderer.view.height,
 		renderer.blockTheme,
 	);
 
-	return arr;
+	return rearranged;
 }

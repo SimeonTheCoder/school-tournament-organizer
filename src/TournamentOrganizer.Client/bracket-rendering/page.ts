@@ -1,5 +1,7 @@
-import { generateMockData } from './lib/mock.js';
-import { BracketWindow } from './lib/window.js';
+import {
+	generateMockData,
+	BracketWindow,
+} from 'https://cdn.jsdelivr.net/gh/SimeonTheCoder/bracket-renderer-lib/dist/bundle.js';
 
 const canvas = document.querySelector('canvas')!;
 

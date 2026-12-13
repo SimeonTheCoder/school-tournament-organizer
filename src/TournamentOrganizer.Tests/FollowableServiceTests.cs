@@ -102,8 +102,6 @@ public class FollowableServiceTests : IAddableTests, IReadableTests
     [Test]
     public async Task TestAddDuplicateEntityThrowsException()
     {
-        Console.WriteLine(await this.service.GetAll());
-
         await Assert.ThrowsAsync<AlreadyExsistsException>(async Task () => { await this.service.Add(data[0]); });
         Assert.AreEqual(this.data.Count, (await this.service.GetAll()).Count);
     }

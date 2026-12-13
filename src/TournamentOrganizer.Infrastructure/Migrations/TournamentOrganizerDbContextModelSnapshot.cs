@@ -17,7 +17,7 @@ namespace TournamentOrganizer.Infrastructure.Migrations
         {
 #pragma warning disable 612, 618
             modelBuilder
-                .HasAnnotation("ProductVersion", "10.0.15")
+                .HasAnnotation("ProductVersion", "10.0.16")
                 .HasAnnotation("Relational:MaxIdentifierLength", 128);
 
             SqlServerModelBuilderExtensions.UseIdentityColumns(modelBuilder);
@@ -277,6 +277,15 @@ namespace TournamentOrganizer.Infrastructure.Migrations
                     b.Property<string>("Id")
                         .HasColumnType("nvarchar(450)");
 
+                    b.Property<bool>("Active")
+                        .HasColumnType("bit");
+
+                    b.Property<string>("AddedByUserId")
+                        .HasColumnType("nvarchar(450)");
+
+                    b.Property<DateTime>("AddedOn")
+                        .HasColumnType("datetime2");
+
                     b.Property<string>("FollowableId")
                         .HasColumnType("nvarchar(450)");
 
@@ -289,6 +298,8 @@ namespace TournamentOrganizer.Infrastructure.Migrations
                         .HasColumnType("int");
 
                     b.HasKey("Id");
+
+                    b.HasIndex("AddedByUserId");
 
                     b.HasIndex("FollowableId");
 
@@ -595,9 +606,15 @@ namespace TournamentOrganizer.Infrastructure.Migrations
 
             modelBuilder.Entity("TournamentOrganizer.Infrastructure.Data.Models.Sport", b =>
                 {
+                    b.HasOne("TournamentOrganizer.Infrastructure.Data.Models.User", "AddedByUser")
+                        .WithMany()
+                        .HasForeignKey("AddedByUserId");
+
                     b.HasOne("TournamentOrganizer.Infrastructure.Data.Models.Followable", "Followable")
                         .WithMany()
                         .HasForeignKey("FollowableId");
+
+                    b.Navigation("AddedByUser");
 
                     b.Navigation("Followable");
                 });

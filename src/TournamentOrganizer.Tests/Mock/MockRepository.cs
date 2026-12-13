@@ -1,3 +1,4 @@
+using Microsoft.AspNetCore.Http.HttpResults;
 using Microsoft.EntityFrameworkCore;
 using TournamentOrganizer.Core.Common;
 using TournamentOrganizer.Core.Exceptions;
@@ -8,7 +9,7 @@ public class MockRepository : IRepository
 
     public virtual void Setup<T>(List<T> list)
     {
-        this.list = list; 
+        this.list = list.Select(e => e).ToList(); 
     }
 
     private DbSet<T> DbSet<T>() where T:class
@@ -34,33 +35,33 @@ public class MockRepository : IRepository
     public virtual async Task DeleteById<T>(string id) where T : class
     {
         T entity = await GetById<T>(id);
-        ((List<T>) list).Remove(entity);
+        (list as List<T>)!.Remove(entity);
     }
 
     public virtual async Task DeleteByIdInt<T>(int id) where T : class
     {
         T entity = await GetByIdInt<T>(id);
-        ((List<T>) list).Remove(entity);
+        (list as List<T>)!.Remove(entity);
     }
 
     public virtual async Task<T> GetById<T>(string id) where T : class
     {
-        T? result = ((List<T>) list).FirstOrDefault(
+        T? result = (list as List<T>)!.FirstOrDefault(
             e => ((string) e.GetType().GetProperty("Id")!.GetValue(e)!) == id
         );
 
-        if (result == null) throw new NullReferenceException();
+        if (result == null) throw new NotFoundException();
 
         return result;
     }
 
     public virtual async Task<T> GetByIdInt<T>(int id) where T : class
     {
-        T? result = ((List<T>) list).FirstOrDefault(
+        T? result = (list as List<T>)!.FirstOrDefault(
             e => ((int) e.GetType().GetProperty("Id")!.GetValue(e)!) == id
         );
 
-        if (result == null) throw new NullReferenceException();
+        if (result == null) throw new NotFoundException();
 
         return result;
     }
@@ -70,7 +71,7 @@ public class MockRepository : IRepository
         T? result = await GetById<T>(id);
         if (result == null) throw new NotFoundException();
 
-        ((List<T>) list)[((List<T>) list).IndexOf(result)] = entity;
+        (list as List<T>)![(list as List<T>)!.IndexOf(result)] = entity;
     }
 
     public virtual async Task UpdateByIdInt<T>(int id, T entity) where T : class
@@ -78,7 +79,7 @@ public class MockRepository : IRepository
         T? result = await GetByIdInt<T>(id);
         if (result == null) throw new NotFoundException();
 
-        ((List<T>) list)[((List<T>) list).IndexOf(result)] = entity;
+        (list as List<T>)![(list as List<T>)!.IndexOf(result)] = entity;
     }
 
     public virtual async Task SaveChanges()

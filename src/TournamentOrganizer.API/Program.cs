@@ -1,6 +1,7 @@
 ﻿using TournamentOrganizer.Core.Common;
 using TournamentOrganizer.Core.Contracts;
 using TournamentOrganizer.Infrastructure.Data;
+using TournamentOrganizer.Infrastructure.Data.Models;
 
 public class Program
 {

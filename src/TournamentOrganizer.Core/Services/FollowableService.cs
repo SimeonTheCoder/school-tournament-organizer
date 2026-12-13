@@ -1,34 +1,42 @@
+using Microsoft.EntityFrameworkCore;
+using TournamentOrganizer.Core.Common;
 using TournamentOrganizer.Core.Contracts;
-using TournamentOrganizer.Infrastructure.Data;
+using TournamentOrganizer.Core.Exceptions;
 using TournamentOrganizer.Infrastructure.Data.Enums;
 using TournamentOrganizer.Infrastructure.Data.Models;
 
 public class FollowableService : IFollowableService
 {
-    private TournamentOrganizerDbContext dbContext;
+    private IRepository repository;
 
-    public FollowableService(TournamentOrganizerDbContext dbContext)
+    public FollowableService(IRepository repository)
     {
-        this.dbContext = dbContext;
+        this.repository = repository;
     }
 
     public async Task Add(Followable entity)
     {
-        throw new NotImplementedException();
+        if (repository.GetById<Followable>(entity.Id) != null)
+            throw new AlreadyExsistsException("Followable entity already exists!");
+
+        await repository.Add(entity);
     }
 
     public async Task<List<Followable>> GetAll()
     {
-        throw new NotImplementedException();
+        return await repository.AllAsNoTracking<Followable>().ToListAsync();
     }
 
-    public Task<List<Followable>> GetAllFilterByType(FollowableType type)
+    public async Task<List<Followable>> GetAllFilterByType(FollowableType type)
     {
-        throw new NotImplementedException();
+        return await repository.AllAsNoTracking<Followable>().Where(e => e.FollowableType == type).ToListAsync();
     }
 
     public async Task<Followable> GetById(string id)
     {
-        throw new NotImplementedException();
+        var result = await repository.GetById<Followable>(id);
+        if (result == null) throw new NotFoundException("Followable entity not found!");
+
+        return result;
     }
 }

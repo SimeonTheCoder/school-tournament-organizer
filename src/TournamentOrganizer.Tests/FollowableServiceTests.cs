@@ -1,6 +1,6 @@
 ﻿using Moq;
-using Moq.EntityFrameworkCore;
 using TournamentOrganizer.Core.Contracts;
+using TournamentOrganizer.Core.Exceptions;
 using TournamentOrganizer.Infrastructure.Data.Models;
 using TournamentOrganizer.Tests.Contracts.CrudTests;
 
@@ -8,7 +8,7 @@ namespace TournamentOrganizer.Tests;
 
 public class FollowableServiceTests : IAddableTests, IReadableTests
 {
-    private Mock<MockDbContext> dbContext = new();
+    private MockRepository repository = new();
 
     private List<Followable> data = [
         new Followable()
@@ -43,13 +43,13 @@ public class FollowableServiceTests : IAddableTests, IReadableTests
     [OneTimeSetUp]
     public void OneTimeSetUp()
     {
-        this.service = new FollowableService(this.dbContext.Object);   
+        this.service = new FollowableService(this.repository);  
     }
 
     [SetUp]
     public void Setup()
     {
-        this.dbContext.Setup(c => c.Followable).ReturnsDbSet(data);
+        this.repository.Setup(data);
     }
 
     public async Task TestAdd()
@@ -97,5 +97,14 @@ public class FollowableServiceTests : IAddableTests, IReadableTests
 
         List<Followable> entities4 = await this.service.GetAllFilterByType(Infrastructure.Data.Enums.FollowableType.Team);
         Assert.AreEqual(entities4.Count, data.Count(f => f.FollowableType == Infrastructure.Data.Enums.FollowableType.Team));
+    }
+
+    [Test]
+    public async Task TestAddDuplicateEntityThrowsException()
+    {
+        Console.WriteLine(await this.service.GetAll());
+
+        await Assert.ThrowsAsync<AlreadyExsistsException>(async Task () => { await this.service.Add(data[0]); });
+        Assert.AreEqual(this.data.Count, (await this.service.GetAll()).Count);
     }
 }

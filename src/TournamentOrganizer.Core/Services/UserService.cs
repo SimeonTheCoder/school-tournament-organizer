@@ -1,0 +1,88 @@
+using Microsoft.AspNetCore.Identity;
+using Microsoft.EntityFrameworkCore;
+using TournamentOrganizer.Core.Contracts;
+using TournamentOrganizer.Core.Exceptions;
+using TournamentOrganizer.Infrastructure.Data.Models;
+
+namespace TournamentOrganizer.Core.Services;
+
+public class UserService : IUserService
+{
+    private UserManager<User> userManager;
+
+    public UserService(UserManager<User> userManager)
+    {
+        this.userManager = userManager;
+    }
+
+    public async Task Add(User entity)
+    {
+        await userManager.CreateAsync(entity);
+    }
+
+    public async Task ChangeRole(User user, string newRole)
+    {
+        List<string> roles = (List<string>) await userManager.GetRolesAsync(user);
+
+        foreach (var role in roles)
+            await userManager.RemoveFromRoleAsync(user, role);
+
+        await userManager.AddToRoleAsync(user, newRole);
+    }
+
+    public async Task<User> Disable(User entity)
+    {
+        entity.Active = false;
+        await userManager.UpdateAsync(entity);
+
+        return entity;
+    }
+
+    public async Task<User> DisableById(string id)
+    {
+        var user = await userManager.FindByIdAsync(id);
+        if (user == null) throw new NotFoundException("User not found!");
+
+        user.Active = false;
+        await userManager.UpdateAsync(user);
+
+        return user;
+    }
+
+    public async Task<List<User>> GetAll()
+    {
+        return await userManager.Users.ToListAsync();
+    }
+
+    public async Task<User> GetById(string id)
+    {
+        var result = await userManager.FindByIdAsync(id);
+        if (result == null) throw new NotFoundException("User not found!");
+
+        return result;
+    }
+
+    public async Task<User> Restore(User entity)
+    {
+        entity.Active = true;
+        await userManager.UpdateAsync(entity);
+
+        return entity;
+    }
+
+    public async Task<User> RestoreById(string id)
+    {
+        var user = await userManager.FindByIdAsync(id);
+        if (user == null) throw new NotFoundException("User not found!");
+
+        user.Active = true;
+        await userManager.UpdateAsync(user);
+
+        return user;
+    }
+
+    public async Task Update(User entity)
+    {
+        await userManager.UpdateAsync(entity);
+    }
+}

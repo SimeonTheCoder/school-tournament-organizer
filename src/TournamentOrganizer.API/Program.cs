@@ -26,6 +26,7 @@ public class Program
         builder.Services.AddScoped<IRepository, Repository>();
         builder.Services.AddScoped<IFollowableService, FollowableService>();
         builder.Services.AddScoped<ISportService, SportService>();
+        builder.Services.AddScoped<IUserService, UserService>();
 
         byte[] key = Encoding.UTF8.GetBytes(builder.Configuration["JWT:Key"]!);
 

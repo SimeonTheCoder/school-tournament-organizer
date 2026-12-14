@@ -1,0 +1,153 @@
+[
+	{
+		"firstName": "John",
+		"lastName": "Doe",
+		"email": "john.doe@example.com",
+		"public": true,
+		"role": "student"
+	},
+	{
+		"firstName": "Jane",
+		"lastName": "Smith",
+		"email": "jane.smith@example.com",
+		"public": false,
+		"role": "teacher"
+	},
+	{
+		"firstName": "Bob",
+		"lastName": "Johnson",
+		"email": "bob.johnson@example.com",
+		"grade": 12,
+		"class": "A",
+		"public": true,
+		"role": "student"
+	},
+	{
+		"firstName": "Alice",
+		"lastName": "Williams",
+		"email": "alice.williams@example.com",
+		"public": false,
+		"role": "admin"
+	},
+	{
+		"firstName": "Charlie",
+		"lastName": "Davis",
+		"email": "charlie.davis@example.com",
+		"grade": 9,
+		"class": "C",
+		"public": true,
+		"role": "student"
+	},
+	{
+		"firstName": "David",
+		"lastName": "Miller",
+		"email": "david.miller@example.com",
+		"public": false,
+		"role": "parent"
+	},
+	{
+		"firstName": "Emily",
+		"lastName": "Hall",
+		"email": "emily.hall@example.com",
+		"grade": 11,
+		"class": "B",
+		"public": true,
+		"role": "student"
+	},
+	{
+		"firstName": "Frank",
+		"lastName": "White",
+		"email": "frank.white@example.com",
+		"public": false,
+		"role": "teacher"
+	},
+	{
+		"firstName": "Grace",
+		"lastName": "Brown",
+		"email": "grace.brown@example.com",
+		"grade": 10,
+		"class": "D",
+		"public": true,
+		"role": "student"
+	},
+	{
+		"firstName": "Henry",
+		"lastName": "Wilson",
+		"email": "henry.wilson@example.com",
+		"public": false,
+		"role": "admin"
+	},
+	{
+		"firstName": "Isabella",
+		"lastName": "Anderson",
+		"email": "isabella.anderson@example.com",
+		"grade": 8,
+		"class": "A",
+		"public": true,
+		"role": "student"
+	},
+	{
+		"firstName": "Julia",
+		"lastName": "Thomas",
+		"email": "julia.thomas@example.com",
+		"public": false,
+		"role": "parent"
+	},
+	{
+		"firstName": "Kevin",
+		"lastName": "Moore",
+		"email": "kevin.moore@example.com",
+		"grade": 7,
+		"class": "B",
+		"public": true,
+		"role": "student"
+	},
+	{
+		"firstName": "Laura",
+		"lastName": "Jackson",
+		"email": "laura.jackson@example.com",
+		"public": false,
+		"role": "teacher"
+	},
+	{
+		"firstName": "Michael",
+		"lastName": "Williams",
+		"email": "michael.williams@example.com",
+		"grade": 6,
+		"class": "C",
+		"public": true,
+		"role": "student"
+	},
+	{
+		"firstName": "Nicholas",
+		"lastName": "Martin",
+		"email": "nicholas.martin@example.com",
+		"public": false,
+		"role": "admin"
+	},
+	{
+		"firstName": "Olivia",
+		"lastName": "Lee",
+		"email": "olivia.lee@example.com",
+		"grade": 5,
+		"class": "D",
+		"public": true,
+		"role": "student"
+	},
+	{
+		"firstName": "Patrick",
+		"lastName": "Garcia",
+		"email": "patrick.garcia@example.com",
+		"public": false,
+		"role": "parent"
+	},
+	{
+		"firstName": "Rebecca",
+		"lastName": "Rodriguez",
+		"email": "rebecca.rodriguez@example.com",
+		"grade": 4,
+		"class": "A",
+		"public": true,
+		"role": "student"
+	}
+]

@@ -2,6 +2,7 @@
 
   <ItemGroup>
     <ProjectReference Include="..\TournamentOrganizer.Core\TournamentOrganizer.Core.csproj" />
+    <ProjectReference Include="..\TournamentOrganizer.Seeding\TournamentOrganizer.Seeding.csproj" />
   </ItemGroup>
 
   <ItemGroup>

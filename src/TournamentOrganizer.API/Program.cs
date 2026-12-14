@@ -1,21 +1,27 @@
 ﻿using System.Text;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
+using Microsoft.AspNetCore.Identity;
 using Microsoft.IdentityModel.Tokens;
 using TournamentOrganizer.Core.Common;
 using TournamentOrganizer.Core.Contracts;
 using TournamentOrganizer.Core.Contracts.CrudOperations;
 using TournamentOrganizer.Core.Services;
+using TournamentOrganizer.Infrastructure;
 using TournamentOrganizer.Infrastructure.Data;
+using TournamentOrganizer.Infrastructure.Data.Models;
+using TournamentOrganizer.Seeding;
 
 public class Program
 {
-    static void Main(string[] args)
+    static async Task Main(string[] args)
     {
         var builder = WebApplication.CreateBuilder(args);
 
         builder.Services.AddSqlServer<TournamentOrganizerDbContext>(
             builder.Configuration.GetConnectionString("DefaultConnection")!.ToString()
         );
+
+        builder.Services.AddIdentity<User, UserRole>().AddEntityFrameworkStores<TournamentOrganizerDbContext>();
 
         builder.Services.AddScoped<IRepository, Repository>();
         builder.Services.AddScoped<IFollowableService, FollowableService>();
@@ -58,6 +64,16 @@ public class Program
         builder.Services.AddControllers();
 
         var app = builder.Build();
+
+        using (IServiceScope scope = app.Services.CreateScope())
+        {
+            var userManager = scope.ServiceProvider.GetRequiredService<UserManager<User>>();
+            var roleManager = scope.ServiceProvider.GetRequiredService<RoleManager<UserRole>>();
+
+            var dbContext = scope.ServiceProvider.GetRequiredService<TournamentOrganizerDbContext>();
+
+            await UserSeeder.SeedUsersRoles(userManager, roleManager, dbContext);
+        }
 
         app.UseAuthentication();
         app.UseAuthorization();

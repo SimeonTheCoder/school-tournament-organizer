@@ -6,10 +6,12 @@ using TournamentOrganizer.Core.Exceptions;
 public class MockRepository : IRepository
 {
     private object list = null!;
+    private object pending = null!;
 
     public virtual void Setup<T>(List<T> list)
     {
-        this.list = list.Select(e => e).ToList(); 
+        this.list = list.Select(e => e).ToList();
+        this.pending = list.Select(e => e).ToList();
     }
 
     private DbSet<T> DbSet<T>() where T:class
@@ -19,7 +21,7 @@ public class MockRepository : IRepository
 
     public virtual async Task Add<T>(T entity) where T : class
     {
-        ((List<T>) list).Add(entity);
+        ((List<T>) pending).Add(entity);
     }
 
     public virtual IAsyncEnumerable<T> All<T>() where T : class
@@ -35,13 +37,13 @@ public class MockRepository : IRepository
     public virtual async Task DeleteById<T>(string id) where T : class
     {
         T entity = await GetById<T>(id);
-        (list as List<T>)!.Remove(entity);
+        (pending as List<T>)!.Remove(entity);
     }
 
     public virtual async Task DeleteByIdInt<T>(int id) where T : class
     {
         T entity = await GetByIdInt<T>(id);
-        (list as List<T>)!.Remove(entity);
+        (pending as List<T>)!.Remove(entity);
     }
 
     public virtual async Task<T> GetById<T>(string id) where T : class
@@ -71,7 +73,7 @@ public class MockRepository : IRepository
         T? result = await GetById<T>(id);
         if (result == null) throw new NotFoundException();
 
-        (list as List<T>)![(list as List<T>)!.IndexOf(result)] = entity;
+        (pending as List<T>)![(pending as List<T>)!.IndexOf(result)] = entity;
     }
 
     public virtual async Task UpdateByIdInt<T>(int id, T entity) where T : class
@@ -79,11 +81,15 @@ public class MockRepository : IRepository
         T? result = await GetByIdInt<T>(id);
         if (result == null) throw new NotFoundException();
 
-        (list as List<T>)![(list as List<T>)!.IndexOf(result)] = entity;
+        (pending as List<T>)![(pending as List<T>)!.IndexOf(result)] = entity;
     }
 
     public virtual async Task SaveChanges()
     {
-        
+        Type type = pending.GetType().GetGenericArguments()[0];
+        Type listType = typeof(List<>).MakeGenericType(type);
+
+        list = Activator.CreateInstance(listType, [pending])!;
+        pending = Activator.CreateInstance(listType, [pending])!;
     }
 }

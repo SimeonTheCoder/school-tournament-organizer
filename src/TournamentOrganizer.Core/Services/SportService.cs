@@ -23,6 +23,24 @@ public class SportService : ISportService
         await repository.SaveChanges();
     }
 
+    public async Task<Sport> Disable(Sport entity)
+    {
+        entity.Active = false;
+        await repository.SaveChanges();
+
+        return entity;
+    }
+
+    public async Task<Sport> DisableById(string id)
+    {
+        Sport entity = await GetById(id);
+        entity.Active = false;
+
+        await repository.SaveChanges();
+
+        return entity;
+    }
+
     public async Task<List<Sport>> GetAll()
     {
         return await repository.AllAsNoTracking<Sport>().ToListAsync();
@@ -43,5 +61,37 @@ public class SportService : ISportService
     {
         await repository.DeleteById<Sport>(id);
         await repository.SaveChanges();
+    }
+
+    public async Task<Sport> Restore(Sport entity)
+    {
+        entity.Active = true;
+        await repository.SaveChanges();
+
+        return entity;
+    }
+
+    public async Task<Sport> RestoreById(string id)
+    {
+        Sport entity = await GetById(id);
+        entity.Active = true;
+
+        await repository.SaveChanges();
+
+        return entity;
+    }
+
+    public async Task Update(Sport entity)
+    {
+        Sport obj = await GetById(entity.Id);
+        
+        obj.Name = entity.Name;
+        obj.Active = entity.Active;
+        obj.AddedByUser = entity.AddedByUser;
+        obj.AddedByUserId = entity.AddedByUserId;
+        obj.AddedOn = entity.AddedOn;
+        obj.ScoringType = entity.ScoringType;
+        obj.FollowableId = entity.FollowableId;
+        obj.Followable = entity.Followable;
     }
 }

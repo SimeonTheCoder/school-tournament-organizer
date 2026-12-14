@@ -36,7 +36,7 @@ public class SportsController : ControllerBase
         }
         catch (NotFoundException)
         {
-            return NotFound();
+            return NotFound($"Sport with id {id} not found!");
         }
     }
 
@@ -66,6 +66,48 @@ public class SportsController : ControllerBase
         catch (AlreadyExsistsException)
         {
             return BadRequest("Sport already exists!");
+        }
+    }
+
+    [HttpPost("{id}/remove")]
+    public async Task<IActionResult> DisableSport(string id)
+    {
+        try
+        {
+            await service.DisableById(id);
+            return Ok();
+        }
+        catch (NotFoundException)
+        {
+            return NotFound($"Sport with id {id} not found!");
+        }
+    }
+
+    [HttpPost("{id}/delete")]
+    public async Task<IActionResult> DeleteSport(string id)
+    {
+        try
+        {
+            await service.RemoveById(id);
+            return Ok();
+        }
+        catch (NotFoundException)
+        {
+            return NotFound($"Sport with id {id} not found!");
+        }
+    }
+
+    [HttpPost("{id}/restore")]
+    public async Task<IActionResult> EnableSport(string id)
+    {
+        try
+        {
+            await service.RestoreById(id);
+            return Ok();
+        }
+        catch (NotFoundException)
+        {
+            return NotFound($"Sport with id {id} not found!");
         }
     }
 }

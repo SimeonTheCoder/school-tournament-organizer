@@ -24,4 +24,9 @@ public static class SizeConstants
     {
         public const int RoundResultMaxLength = 100;
     }
+
+    public static class UserConstants
+    {
+        public const int MaxNameLength = 50;
+    }
 }

@@ -2,6 +2,7 @@
 using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.IdentityModel.Tokens;
+using TournamentOrganizer.Core.Auth;
 using TournamentOrganizer.Core.Common;
 using TournamentOrganizer.Core.Contracts;
 using TournamentOrganizer.Core.Contracts.CrudOperations;
@@ -27,6 +28,8 @@ public class Program
         builder.Services.AddScoped<IFollowableService, FollowableService>();
         builder.Services.AddScoped<ISportService, SportService>();
         builder.Services.AddScoped<IUserService, UserService>();
+        builder.Services.AddScoped<ITokenGenerator, TokenGenerator>();
+        builder.Services.AddScoped<IAuthService, AuthService>();
 
         byte[] key = Encoding.UTF8.GetBytes(builder.Configuration["JWT:Key"]!);
 

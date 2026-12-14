@@ -11,7 +11,7 @@ namespace TournamentOrganizer.API.Controllers;
 [Route("/api/[controller]")]
 public class UsersController : ControllerBase
 {
-    private IUserService service;
+    private readonly IUserService service;
 
     public UsersController(IUserService userService)
     {

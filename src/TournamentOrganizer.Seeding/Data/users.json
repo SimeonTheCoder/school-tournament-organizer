@@ -27,7 +27,8 @@
 		"lastName": "Williams",
 		"email": "alice.williams@example.com",
 		"public": false,
-		"role": "admin"
+		"role": "admin",
+		"password": "Windsor123*_"
 	},
 	{
 		"firstName": "Charlie",

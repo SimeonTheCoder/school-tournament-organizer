@@ -16,6 +16,7 @@ public class UserResponseDTO
         this.Grade = user.Grade;
         this.CreatedOn = user.CreationDate;
         this.Active = user.Active;
+        this.Email = user.Email!;
     }
 
     [JsonPropertyName("id")]
@@ -23,6 +24,9 @@ public class UserResponseDTO
 
     [JsonPropertyName("username")]
     public string Username {get; set;} = string.Empty;
+
+    [JsonPropertyName("email")]
+    public string Email {get; set;} = string.Empty;
 
     [JsonPropertyName("firstName")]
     public string FirstName {get; set;} = string.Empty;

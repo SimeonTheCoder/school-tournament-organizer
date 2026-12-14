@@ -10,4 +10,6 @@ public interface IUserService : IAddable<User>, ISoftDelete<User, string>, IUpda
     public Task RemoveRole(User user, string role);
 
     public Task<List<string>> GetRoles(User user);
+
+    public Task<User> GetByEmail(string email);
 }

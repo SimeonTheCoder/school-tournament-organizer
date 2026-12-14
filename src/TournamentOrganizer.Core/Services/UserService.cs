@@ -90,4 +90,12 @@ public class UserService : IUserService
     {
         await userManager.UpdateAsync(entity);
     }
+
+    public async Task<User> GetByEmail(string email)
+    {
+        var result = await userManager.FindByEmailAsync(email);
+        if (result == null) throw new NotFoundException();
+
+        return result;
+    }
 }

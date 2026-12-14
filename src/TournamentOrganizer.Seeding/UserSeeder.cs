@@ -66,10 +66,15 @@ public class UserSeeder
 
         int i = 0;
 
+        List<User> users = new();
+
         foreach (UserDTO dto in userDTOs)
         {
             if (dto.Password == "")
+            {
                 dto.Password = GeneratePassword(20);
+                Console.WriteLine(dto.Password);
+            }
 
             string username = (dto.Nickname == "" ? dto.FirstName.ToLower() + "_" + dto.LastName.ToLower() : dto.Nickname)!;
             if ((await userManager.FindByNameAsync(username)) != null) continue;
@@ -88,6 +93,21 @@ public class UserSeeder
                 Followable = followables[i ++],
                 CreationDate = DateTime.UtcNow
             };
+
+            users.Add(currUser);
+            await userManager.CreateAsync(currUser, dto.Password);
+        }
+
+        await dbContext.SaveChangesAsync();
+
+        i = 0;
+
+        foreach (UserDTO dto in userDTOs)
+        {
+            string username = (dto.Nickname == "" ? dto.FirstName.ToLower() + "_" + dto.LastName.ToLower() : dto.Nickname)!;
+            if ((await userManager.FindByNameAsync(username)) != null) continue;
+
+            User currUser = users[i++];
 
             await userManager.CreateAsync(currUser, dto.Password);
 

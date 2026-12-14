@@ -20,6 +20,7 @@ public class FollowableService : IFollowableService
             throw new AlreadyExsistsException("Followable entity already exists!");
 
         await repository.Add(entity);
+        await repository.SaveChanges();
     }
 
     public async Task<List<Followable>> GetAll()

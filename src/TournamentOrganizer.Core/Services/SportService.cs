@@ -20,6 +20,7 @@ public class SportService : ISportService
             throw new AlreadyExsistsException("Sport already added!");
 
         await repository.Add(entity);
+        await repository.SaveChanges();
     }
 
     public async Task<List<Sport>> GetAll()
@@ -35,10 +36,12 @@ public class SportService : ISportService
     public async Task Remove(Sport entity)
     {
         await repository.DeleteById<Sport>(entity.Id);
+        await repository.SaveChanges();
     }
 
     public async Task RemoveById(string id)
     {
         await repository.DeleteById<Sport>(id);
+        await repository.SaveChanges();
     }
 }

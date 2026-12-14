@@ -32,4 +32,7 @@ public class User : IdentityUser
     public string? FollowableId { get; set; } = string.Empty;
     [ForeignKey(nameof(FollowableId))]
     public virtual Followable? Followable { get; set; } = null!;
+
+    [Required]
+    public DateTime CreationDate {get; set;}
 }

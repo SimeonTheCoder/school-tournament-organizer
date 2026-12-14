@@ -20,14 +20,14 @@ public class UserService : IUserService
         await userManager.CreateAsync(entity);
     }
 
-    public async Task ChangeRole(User user, string newRole)
+    public async Task AddRole(User user, string newRole)
     {
-        List<string> roles = (List<string>) await userManager.GetRolesAsync(user);
-
-        foreach (var role in roles)
-            await userManager.RemoveFromRoleAsync(user, role);
-
         await userManager.AddToRoleAsync(user, newRole);
+    }
+
+    public async Task RemoveRole(User user, string role)
+    {
+        await userManager.RemoveFromRoleAsync(user, role);
     }
 
     public async Task<User> Disable(User entity)
@@ -60,6 +60,11 @@ public class UserService : IUserService
         if (result == null) throw new NotFoundException("User not found!");
 
         return result;
+    }
+
+    public async Task<List<string>> GetRoles(User user)
+    {
+        return (await userManager.GetRolesAsync(user)).ToList();
     }
 
     public async Task<User> Restore(User entity)

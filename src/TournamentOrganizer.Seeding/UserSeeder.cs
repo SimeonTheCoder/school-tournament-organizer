@@ -85,7 +85,8 @@ public class UserSeeder
                 Public = dto.Public,
                 Active = dto.Active,
                 UserName = username,
-                Followable = followables[i ++]
+                Followable = followables[i ++],
+                CreationDate = DateTime.UtcNow
             };
 
             await userManager.CreateAsync(currUser, dto.Password);

@@ -5,5 +5,9 @@ namespace TournamentOrganizer.Core.Contracts;
 
 public interface IUserService : IAddable<User>, ISoftDelete<User, string>, IUpdatable<User>, IReadable<User, string>
 {
-    public Task ChangeRole(User user, string newRole);
+    public Task AddRole(User user, string newRole);
+
+    public Task RemoveRole(User user, string role);
+
+    public Task<List<string>> GetRoles(User user);
 }

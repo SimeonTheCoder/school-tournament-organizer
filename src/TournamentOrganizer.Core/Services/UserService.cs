@@ -9,15 +9,30 @@ namespace TournamentOrganizer.Core.Services;
 public class UserService : IUserService
 {
     private UserManager<User> userManager;
+    private IFollowableService followableService;
 
-    public UserService(UserManager<User> userManager)
+    public UserService(UserManager<User> userManager, IFollowableService followableService)
     {
         this.userManager = userManager;
+        this.followableService = followableService;
     }
 
-    public async Task Add(User entity)
+    public async Task Add(User entity, string password)
     {
-        await userManager.CreateAsync(entity);
+        if (await userManager.FindByNameAsync(entity.UserName!) != null)
+            throw new AlreadyExsistsException("User already exists!");
+
+        Followable followable = new Followable()
+        {
+            FollowableType = Infrastructure.Data.Enums.FollowableType.User
+        };
+
+        await this.followableService.Add(followable);
+
+        entity.Followable = followable;
+        entity.FollowableId = followable.Id;
+
+        await userManager.CreateAsync(entity, password);
     }
 
     public async Task AddRole(User user, string newRole)
@@ -99,5 +114,18 @@ public class UserService : IUserService
         if (result == null) throw new NotFoundException();
 
         return result;
+    }
+
+    public async Task<User> GetByUsername(string username)
+    {
+        var result = await userManager.FindByNameAsync(username);
+        if (result == null) throw new NotFoundException();
+
+        return result;
+    }
+
+    public string Username(User user)
+    {
+        return user.FirstName.ToLower() + "_" + user.LastName.ToLower();
     }
 }

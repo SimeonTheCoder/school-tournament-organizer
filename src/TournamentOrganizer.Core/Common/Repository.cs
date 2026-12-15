@@ -6,16 +6,16 @@ namespace TournamentOrganizer.Core.Common;
 
 public class Repository : IRepository
 {
-    private readonly TournamentOrganizerDbContext _context;
+    private readonly TournamentOrganizerDbContext context;
 
     public Repository(TournamentOrganizerDbContext context)
     {
-        _context = context;
+        this.context = context;
     }
 
     private DbSet<T> DbSet<T>() where T : class
     {
-        return _context.Set<T>();
+        return context.Set<T>();
     }
 
     public async Task Add<T>(T entity) where T : class
@@ -40,9 +40,9 @@ public class Repository : IRepository
         DbSet<T>().Remove(entity);
     }
 
-    public async Task DeleteByIdInt<T>(int id) where T : class
+    public async Task DeleteById<T>(int id) where T : class
     {
-        T entity = await GetByIdInt<T>(id);
+        T entity = await GetById<T>(id);
 
         DbSet<T>().Remove(entity);
     }
@@ -55,7 +55,7 @@ public class Repository : IRepository
         return result;
     }
 
-    public async Task<T> GetByIdInt<T>(int id) where T : class
+    public async Task<T> GetById<T>(int id) where T : class
     {
         T? result = await DbSet<T>().FindAsync(id);
         if (result == null) throw new NotFoundException();
@@ -69,14 +69,26 @@ public class Repository : IRepository
         DbSet<T>().Update(entity);
     }
 
-    public async Task UpdateByIdInt<T>(int id, T entity) where T : class
+    public async Task UpdateById<T>(int id, T entity) where T : class
     {
-        if (GetByIdInt<T>(id) == null) throw new NotFoundException();
+        if (GetById<T>(id) == null) throw new NotFoundException();
         DbSet<T>().Update(entity);
     }
 
     public async Task SaveChanges()
     {
-        await _context.SaveChangesAsync();
+        await context.SaveChangesAsync();
+    }
+
+    public async Task<bool> ExistsForId<T>(string id) where T : class
+    {
+        T? result = await DbSet<T>().FindAsync(id);
+        return result != null;
+    }
+
+    public async Task<bool> ExistsForId<T>(int id) where T : class
+    {
+        T? result = await DbSet<T>().FindAsync(id);
+        return result != null;
     }
 }

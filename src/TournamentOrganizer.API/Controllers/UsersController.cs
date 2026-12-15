@@ -3,7 +3,6 @@ using Microsoft.AspNetCore.Mvc;
 using TournamentOrganizer.API.Models;
 using TournamentOrganizer.Core.Contracts;
 using TournamentOrganizer.Core.Exceptions;
-using TournamentOrganizer.Core.Services;
 using TournamentOrganizer.Infrastructure.Data.Models;
 
 namespace TournamentOrganizer.API.Controllers;

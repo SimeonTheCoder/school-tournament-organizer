@@ -16,7 +16,7 @@ public class FollowableService : IFollowableService
 
     public async Task Add(Followable entity)
     {
-        if (repository.GetById<Followable>(entity.Id) != null)
+        if (await repository.ExistsForId<Followable>(entity.Id))
             throw new AlreadyExsistsException("Followable entity already exists!");
 
         await repository.Add(entity);
@@ -35,9 +35,9 @@ public class FollowableService : IFollowableService
 
     public async Task<Followable> GetById(string id, bool includeDisabled = false)
     {
-        var result = await repository.GetById<Followable>(id);
-        if (result == null) throw new NotFoundException("Followable entity not found!");
-
-        return result;
+        if (!await repository.ExistsForId<Followable>(id))
+            throw new NotFoundException("Followable entity not found!");
+            
+        return await repository.GetById<Followable>(id);
     }
 }

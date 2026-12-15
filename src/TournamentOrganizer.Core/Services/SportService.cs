@@ -16,7 +16,7 @@ public class SportService : ISportService
 
     public async Task Add(Sport entity)
     {
-        if (await repository.AllAsNoTracking<Sport>().AnyAsync(e => e.Id == entity.Id))
+        if (await repository.ExistsForId<Sport>(entity.Id))
             throw new AlreadyExsistsException("Sport already added!");
 
         await repository.Add(entity);

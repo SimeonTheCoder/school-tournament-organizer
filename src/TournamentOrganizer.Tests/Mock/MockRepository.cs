@@ -40,9 +40,9 @@ public class MockRepository : IRepository
         (pending as List<T>)!.Remove(entity);
     }
 
-    public virtual async Task DeleteByIdInt<T>(int id) where T : class
+    public virtual async Task DeleteById<T>(int id) where T : class
     {
-        T entity = await GetByIdInt<T>(id);
+        T entity = await GetById<T>(id);
         (pending as List<T>)!.Remove(entity);
     }
 
@@ -57,7 +57,7 @@ public class MockRepository : IRepository
         return result;
     }
 
-    public virtual async Task<T> GetByIdInt<T>(int id) where T : class
+    public virtual async Task<T> GetById<T>(int id) where T : class
     {
         T? result = (list as List<T>)!.FirstOrDefault(
             e => ((int) e.GetType().GetProperty("Id")!.GetValue(e)!) == id
@@ -76,9 +76,9 @@ public class MockRepository : IRepository
         (pending as List<T>)![(pending as List<T>)!.IndexOf(result)] = entity;
     }
 
-    public virtual async Task UpdateByIdInt<T>(int id, T entity) where T : class
+    public virtual async Task UpdateById<T>(int id, T entity) where T : class
     {
-        T? result = await GetByIdInt<T>(id);
+        T? result = await GetById<T>(id);
         if (result == null) throw new NotFoundException();
 
         (pending as List<T>)![(pending as List<T>)!.IndexOf(result)] = entity;
@@ -91,5 +91,19 @@ public class MockRepository : IRepository
 
         list = Activator.CreateInstance(listType, [pending])!;
         pending = Activator.CreateInstance(listType, [pending])!;
+    }
+
+    public async Task<bool> ExistsForId<T>(string id) where T : class
+    {
+        return (list as List<T>)!.Any(
+            e => ((string) e.GetType().GetProperty("Id")!.GetValue(e)!) == id
+        );
+    }
+
+    public async Task<bool> ExistsForId<T>(int id) where T : class
+    {
+        return (list as List<T>)!.Any(
+            e => ((int) e.GetType().GetProperty("Id")!.GetValue(e)!) == id
+        );
     }
 }

@@ -2,6 +2,7 @@
 using System.Text.Json;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
+using Microsoft.IdentityModel.Tokens;
 using TournamentOrganizer.Infrastructure;
 using TournamentOrganizer.Infrastructure.Data;
 using TournamentOrganizer.Infrastructure.Data.Models;
@@ -11,16 +12,55 @@ namespace TournamentOrganizer.Seeding;
 
 public class UserSeeder
 {
-    readonly static string AllowedChars = "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789_+;*^&%#@!()";
+    readonly static Random random = new();
+
+    const string UsersJsonPath = "../TournamentOrganizer.Seeding/Data/users.json";
+
+    const string SpecialSymbols = "_;*^%#@!()";
+
+    static char RandomCapitalLetter() => (char) (random.Next() % 26 + 'A');
+    static char RandomLowercaseLetter() => (char) (random.Next() % 26 + 'a');
+    static char RandomDigit() => (char) (random.Next() % 10 + '0');
+    static char RandomSpecial() => SpecialSymbols[random.Next() % SpecialSymbols.Length];
 
     static string GeneratePassword(int length)
     {
-        Random random = new();
-
         StringBuilder builder = new();
 
+        int digitPos = random.Next() % length;
+        int randomCapitalLetterPos = random.Next() % length;
+        int randomNonAlphanumberic = random.Next() % length;
+
+        while (randomCapitalLetterPos == digitPos)
+            randomCapitalLetterPos = random.Next() % length;
+
+        while (randomNonAlphanumberic == digitPos || randomNonAlphanumberic == randomCapitalLetterPos)
+            randomNonAlphanumberic = random.Next() % length;
+
         for (int i = 0; i < length; i ++)
-            builder.Append(AllowedChars[random.Next() % AllowedChars.Length]);
+        {
+            if (i == digitPos) builder.Append(RandomDigit());
+            else if (i == randomCapitalLetterPos) builder.Append(RandomCapitalLetter());
+            else if (i == randomNonAlphanumberic) builder.Append(RandomSpecial());
+            else
+            {
+                switch(random.Next() % 4)
+                {
+                    case 0:
+                        builder.Append(RandomLowercaseLetter());
+                        break;
+                    case 1:
+                        builder.Append(RandomCapitalLetter());
+                        break;
+                    case 2:
+                        builder.Append(RandomDigit());
+                        break;
+                    case 3:
+                        builder.Append(RandomSpecial());
+                        break;
+                }
+            }
+        }
 
         return builder.ToString();
     }
@@ -46,8 +86,26 @@ public class UserSeeder
         return user.FirstName.ToLower() + "_" + user.LastName.ToLower();
     }
 
+    static async Task FixPasswords()
+    {
+        string text = await File.ReadAllTextAsync(UsersJsonPath);
+        List<UserDTO> userDTOs = JsonSerializer.Deserialize<List<UserDTO>>(text)!;
+
+        foreach (UserDTO dto in userDTOs)
+        {
+            if (dto.Password != null && dto.Password.Trim() != string.Empty)
+                continue;
+
+            dto.Password = GeneratePassword(20);
+        }
+
+        await File.WriteAllTextAsync(UsersJsonPath, JsonSerializer.Serialize(userDTOs));
+    }
+
     static async Task SeedUsers(UserManager<User> userManager, RoleManager<UserRole> roleManager, TournamentOrganizerDbContext dbContext)
     {
+        await FixPasswords();
+
         string text = await File.ReadAllTextAsync("../TournamentOrganizer.Seeding/Data/users.json");
 
         List<UserDTO> userDTOs = JsonSerializer.Deserialize<List<UserDTO>>(text)!;
@@ -67,11 +125,9 @@ public class UserSeeder
             followables.Add(followable);
         }
 
-        // await dbContext.SaveChangesAsync();
-
         int i = 0;
 
-        List<(User user, string[] role)> users = new();
+        Dictionary<User, string[]> users = new();
 
         foreach (UserDTO dto in userDTOs)
         {
@@ -96,24 +152,31 @@ public class UserSeeder
                 CreationDate = DateTime.UtcNow
             };
 
-            await userManager.CreateAsync(currUser, dto.Password);
-            users.Add((currUser, dto.Roles));
+            IdentityResult result = await userManager.CreateAsync(currUser, dto.Password);
+
+            if (!result.Succeeded)
+            {
+                Console.WriteLine("User creation failed with the following errors:");
+
+                foreach (var err in result.Errors)
+                    Console.WriteLine(err.Code + " -> " + err.Description);
+
+                System.Console.WriteLine("Password: " + dto.Password);
+
+                throw new Exception();
+            }
+
+            users.Add(currUser, dto.Roles);
         }
 
-        // await dbContext.SaveChangesAsync();
-
-        for (i = 0; i < users.Count; i ++)
+        foreach (var kv in users)
         {
-            (User user, string[] roles) curr = users[i];
-
-            foreach (var role in curr.roles)
+            foreach (var role in kv.Value)
             {
                 if (await roleManager.RoleExistsAsync(role))
-                    await userManager.AddToRoleAsync((await userManager.FindByNameAsync(curr.user.UserName!))!, role);
+                    await userManager.AddToRoleAsync((await userManager.FindByNameAsync(kv.Key.UserName!))!, role);
                 else Console.WriteLine($"Role {role} doesn't exist!");
             }
         }
-
-        // await dbContext.SaveChangesAsync();
     }
 }

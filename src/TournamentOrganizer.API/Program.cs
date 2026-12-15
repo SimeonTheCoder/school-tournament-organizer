@@ -31,6 +31,15 @@ public class Program
         builder.Services.AddScoped<ITokenGenerator, TokenGenerator>();
         builder.Services.AddScoped<IAuthService, AuthService>();
 
+        if(
+            builder.Configuration["JWT:Key"] == null ||
+            builder.Configuration["JWT:Audience"] == null ||
+            builder.Configuration["JWT:Issuer"] == null
+        )
+        {
+            Console.WriteLine("Missing JWT configuration in appsettings!");
+        }
+
         byte[] key = Encoding.UTF8.GetBytes(builder.Configuration["JWT:Key"]!);
 
         builder.Services.AddAuthentication(options =>
@@ -79,10 +88,11 @@ public class Program
             await UserSeeder.SeedUsersRoles(userManager, roleManager, dbContext);
         }
 
+        app.UseRouting();
+
         app.UseAuthentication();
         app.UseAuthorization();
 
-        app.UseRouting();
         app.MapControllers();
 
         app.Run();

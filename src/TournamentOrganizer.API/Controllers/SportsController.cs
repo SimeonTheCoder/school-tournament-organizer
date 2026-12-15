@@ -1,3 +1,4 @@
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using TournamentOrganizer.API.Controllers.Models;
 using TournamentOrganizer.API.Models;
@@ -20,6 +21,7 @@ public class SportsController : ControllerBase
     }
 
     [HttpGet("")]
+    [Authorize(Roles = "Admin")]
     public async Task<IActionResult> All()
     {
         List<Sport> response = await this.service.GetAll();

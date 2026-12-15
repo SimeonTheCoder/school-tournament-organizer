@@ -27,7 +27,10 @@ public class AuthService : IAuthService
 
         if (passwordVerificationResult == PasswordVerificationResult.Failed)
             throw new IncorrectCredentialsException();
+
+        var roles = await userService.GetRoles(user);
+        System.Console.WriteLine(string.Join(", ", roles));
         
-        return tokenCreator.Create(user.Id, user.Email!, await userService.GetRoles(user));
+        return tokenCreator.Create(user.Id, user.Email!, roles);
     }
-}               
+}

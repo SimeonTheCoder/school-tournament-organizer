@@ -31,6 +31,6 @@ public class UserDTO
     [JsonPropertyName("password")]
     public string Password {get; set;} = string.Empty;
 
-    [JsonPropertyName("role")]
-    public string Role {get; set;} = string.Empty;
+    [JsonPropertyName("roles")]
+    public string[] Roles {get; set;} = null!;
 }

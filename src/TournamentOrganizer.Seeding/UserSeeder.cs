@@ -41,6 +41,11 @@ public class UserSeeder
         await roleManager.CreateAsync(new() { Name = "Admin" });
     }
 
+    static string Username(UserDTO user)
+    {
+        return user.FirstName.ToLower() + "_" + user.LastName.ToLower();
+    }
+
     static async Task SeedUsers(UserManager<User> userManager, RoleManager<UserRole> roleManager, TournamentOrganizerDbContext dbContext)
     {
         string text = await File.ReadAllTextAsync("../TournamentOrganizer.Seeding/Data/users.json");
@@ -50,7 +55,7 @@ public class UserSeeder
 
         foreach (UserDTO dto in userDTOs)
         {
-            string username = (dto.Nickname == "" ? dto.FirstName.ToLower() + "_" + dto.LastName.ToLower() : dto.Nickname)!;
+            string username = Username(dto);
             if ((await userManager.FindByNameAsync(username)) != null) continue;
 
             Followable followable = new()
@@ -62,21 +67,18 @@ public class UserSeeder
             followables.Add(followable);
         }
 
-        await dbContext.SaveChangesAsync();
+        // await dbContext.SaveChangesAsync();
 
         int i = 0;
 
-        List<User> users = new();
+        List<(User user, string[] role)> users = new();
 
         foreach (UserDTO dto in userDTOs)
         {
             if (dto.Password == "")
-            {
                 dto.Password = GeneratePassword(20);
-                Console.WriteLine(dto.Password);
-            }
 
-            string username = (dto.Nickname == "" ? dto.FirstName.ToLower() + "_" + dto.LastName.ToLower() : dto.Nickname)!;
+            string username = Username(dto);
             if ((await userManager.FindByNameAsync(username)) != null) continue;
 
             User currUser = new()
@@ -94,29 +96,24 @@ public class UserSeeder
                 CreationDate = DateTime.UtcNow
             };
 
-            users.Add(currUser);
             await userManager.CreateAsync(currUser, dto.Password);
+            users.Add((currUser, dto.Roles));
         }
 
-        await dbContext.SaveChangesAsync();
+        // await dbContext.SaveChangesAsync();
 
-        i = 0;
-
-        foreach (UserDTO dto in userDTOs)
+        for (i = 0; i < users.Count; i ++)
         {
-            string username = (dto.Nickname == "" ? dto.FirstName.ToLower() + "_" + dto.LastName.ToLower() : dto.Nickname)!;
-            if ((await userManager.FindByNameAsync(username)) != null) continue;
+            (User user, string[] roles) curr = users[i];
 
-            User currUser = users[i++];
-
-            await userManager.CreateAsync(currUser, dto.Password);
-
-            if (await roleManager.RoleExistsAsync(dto.Role))
-                await userManager.AddToRoleAsync(currUser, dto.Role);
-            else
-                System.Console.WriteLine("Role don't exist ye twat!");
+            foreach (var role in curr.roles)
+            {
+                if (await roleManager.RoleExistsAsync(role))
+                    await userManager.AddToRoleAsync((await userManager.FindByNameAsync(curr.user.UserName!))!, role);
+                else Console.WriteLine($"Role {role} doesn't exist!");
+            }
         }
 
-        await dbContext.SaveChangesAsync();
+        // await dbContext.SaveChangesAsync();
     }
 }

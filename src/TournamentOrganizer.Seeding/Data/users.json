@@ -4,14 +4,14 @@
 		"lastName": "Doe",
 		"email": "john.doe@example.com",
 		"public": true,
-		"role": "student"
+		"roles": ["student"]
 	},
 	{
 		"firstName": "Jane",
 		"lastName": "Smith",
 		"email": "jane.smith@example.com",
 		"public": false,
-		"role": "teacher"
+		"roles": ["teacher"]
 	},
 	{
 		"firstName": "Bob",
@@ -20,14 +20,14 @@
 		"grade": 12,
 		"class": "A",
 		"public": true,
-		"role": "student"
+		"roles": ["student"]
 	},
 	{
 		"firstName": "Alice",
 		"lastName": "Williams",
 		"email": "alice.williams@example.com",
 		"public": false,
-		"role": "admin",
+		"roles": ["admin"],
 		"password": "Windsor123*_"
 	},
 	{
@@ -37,14 +37,14 @@
 		"grade": 9,
 		"class": "C",
 		"public": true,
-		"role": "student"
+		"roles": ["student"]
 	},
 	{
 		"firstName": "David",
 		"lastName": "Miller",
 		"email": "david.miller@example.com",
 		"public": false,
-		"role": "parent"
+		"roles": ["parent"]
 	},
 	{
 		"firstName": "Emily",
@@ -53,14 +53,14 @@
 		"grade": 11,
 		"class": "B",
 		"public": true,
-		"role": "student"
+		"roles": ["student"]
 	},
 	{
 		"firstName": "Frank",
 		"lastName": "White",
 		"email": "frank.white@example.com",
 		"public": false,
-		"role": "teacher"
+		"roles": ["teacher"]
 	},
 	{
 		"firstName": "Grace",
@@ -69,14 +69,14 @@
 		"grade": 10,
 		"class": "D",
 		"public": true,
-		"role": "student"
+		"roles": ["student"]
 	},
 	{
 		"firstName": "Henry",
 		"lastName": "Wilson",
 		"email": "henry.wilson@example.com",
 		"public": false,
-		"role": "admin"
+		"roles": ["admin"]
 	},
 	{
 		"firstName": "Isabella",
@@ -85,14 +85,14 @@
 		"grade": 8,
 		"class": "A",
 		"public": true,
-		"role": "student"
+		"roles": ["student"]
 	},
 	{
 		"firstName": "Julia",
 		"lastName": "Thomas",
 		"email": "julia.thomas@example.com",
 		"public": false,
-		"role": "parent"
+		"roles": ["parent"]
 	},
 	{
 		"firstName": "Kevin",
@@ -101,14 +101,14 @@
 		"grade": 7,
 		"class": "B",
 		"public": true,
-		"role": "student"
+		"roles": ["student"]
 	},
 	{
 		"firstName": "Laura",
 		"lastName": "Jackson",
 		"email": "laura.jackson@example.com",
 		"public": false,
-		"role": "teacher"
+		"roles": ["teacher"]
 	},
 	{
 		"firstName": "Michael",
@@ -117,14 +117,14 @@
 		"grade": 6,
 		"class": "C",
 		"public": true,
-		"role": "student"
+		"roles": ["student"]
 	},
 	{
 		"firstName": "Nicholas",
 		"lastName": "Martin",
 		"email": "nicholas.martin@example.com",
 		"public": false,
-		"role": "admin"
+		"roles": ["admin"]
 	},
 	{
 		"firstName": "Olivia",
@@ -133,14 +133,14 @@
 		"grade": 5,
 		"class": "D",
 		"public": true,
-		"role": "student"
+		"roles": ["student"]
 	},
 	{
 		"firstName": "Patrick",
 		"lastName": "Garcia",
 		"email": "patrick.garcia@example.com",
 		"public": false,
-		"role": "parent"
+		"roles": ["parent"]
 	},
 	{
 		"firstName": "Rebecca",
@@ -149,6 +149,6 @@
 		"grade": 4,
 		"class": "A",
 		"public": true,
-		"role": "student"
+		"roles": ["student"]
 	}
 ]

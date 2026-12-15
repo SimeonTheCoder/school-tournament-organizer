@@ -3,6 +3,7 @@ using System.Text;
 using Microsoft.Extensions.Configuration;
 using Microsoft.IdentityModel.JsonWebTokens;
 using Microsoft.IdentityModel.Tokens;
+using TournamentOrganizer.Infrastructure.Data.Models;
 
 namespace TournamentOrganizer.Core.Auth;
 
@@ -31,12 +32,14 @@ public class TokenGenerator : ITokenGenerator
             new Claim(JwtRegisteredClaimNames.Email, email),
         ]);
 
-        foreach(string role in roles)
-            claims.AddClaim(new Claim(JwtRegisteredClaimNames.Actort, role));
+        Dictionary<string, object> body = new(){
+            [ClaimTypes.Role] = string.Join(", ", roles)
+        };
 
         SecurityTokenDescriptor descriptor = new()
         {
             Subject = claims,
+            Claims = body,
             Expires = DateTime.UtcNow.AddMinutes(30),
             Issuer = issuer,
             Audience = audience,

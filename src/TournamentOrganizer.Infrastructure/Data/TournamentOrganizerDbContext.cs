@@ -4,7 +4,7 @@ using TournamentOrganizer.Infrastructure.Data.Models;
 
 namespace TournamentOrganizer.Infrastructure.Data;
 
-public class TournamentOrganizerDbContext : IdentityDbContext<User>
+public class TournamentOrganizerDbContext : IdentityDbContext<User, UserRole, string>
 {
     public TournamentOrganizerDbContext(DbContextOptions builder)
         : base(builder) { }

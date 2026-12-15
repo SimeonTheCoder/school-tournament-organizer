@@ -12,6 +12,7 @@ public class Sport
     public Sport()
     {
         this.Id = Guid.NewGuid().ToString();
+        this.AddedOn = DateTime.UtcNow;
     }
 
     [Key]
@@ -27,4 +28,14 @@ public class Sport
     public string? FollowableId = null!;
     [ForeignKey(nameof(FollowableId))]
     public virtual Followable? Followable {get; set;}
+
+    public string? AddedByUserId = null!;
+    [ForeignKey(nameof(AddedByUserId))]
+    public virtual User? AddedByUser {get; set;}
+
+    [Required]
+    public bool Active {get; set;} = true;
+
+    [Required]
+    public DateTime AddedOn {get; set;}
 }

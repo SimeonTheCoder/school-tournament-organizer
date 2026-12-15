@@ -41,14 +41,17 @@ public class SportService : ISportService
         return entity;
     }
 
-    public async Task<List<Sport>> GetAll()
+    public async Task<List<Sport>> GetAll(bool includeDisabled = false)
     {
-        return await repository.AllAsNoTracking<Sport>().ToListAsync();
+        return await repository.AllAsNoTracking<Sport>().Where(s => s.Active || includeDisabled).ToListAsync();
     }
 
-    public async Task<Sport> GetById(string id)
+    public async Task<Sport> GetById(string id, bool includeDisabled = false)
     {
-        return await repository.GetById<Sport>(id);
+        var sport = await repository.GetById<Sport>(id);
+        if (!sport.Active && !includeDisabled) throw new NotFoundException($"Sport with id {id} not found!");
+
+        return sport;
     }
 
     public async Task Remove(Sport entity)

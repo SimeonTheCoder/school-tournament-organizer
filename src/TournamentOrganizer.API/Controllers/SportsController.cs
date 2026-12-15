@@ -21,19 +21,22 @@ public class SportsController : ControllerBase
     }
 
     [HttpGet("")]
-    [Authorize(Roles = "Admin")]
     public async Task<IActionResult> All()
     {
-        List<Sport> response = await this.service.GetAll();
+        bool fetchDisabled = Request.HttpContext.User.IsInRole("Admin");
+
+        List<Sport> response = await service.GetAll(includeDisabled: fetchDisabled);
         return Ok(response.Select(s => new SportResponseDTO(s)));
     }
 
     [HttpGet("{id}")]
     public async Task<IActionResult> GetById(string id)
     {
+        bool fetchDisabled = Request.HttpContext.User.IsInRole("Admin");
+
         try
         {
-            Sport response = await this.service.GetById(id);
+            Sport response = await this.service.GetById(id, includeDisabled: fetchDisabled);
             return Ok(new SportResponseDTO(response));
         }
         catch (NotFoundException)
@@ -43,6 +46,7 @@ public class SportsController : ControllerBase
     }
 
     [HttpPost("add")]
+    [Authorize(Roles = "Admin")]
     public async Task<IActionResult> Add([FromBody] SportFormViewModel model)
     {
         ScoringType scoringType;
@@ -71,6 +75,7 @@ public class SportsController : ControllerBase
         }
     }
 
+    [Authorize(Roles = "Admin")]
     [HttpPost("{id}/remove")]
     public async Task<IActionResult> DisableSport(string id)
     {
@@ -85,6 +90,7 @@ public class SportsController : ControllerBase
         }
     }
 
+    [Authorize(Roles = "Admin")]
     [HttpPost("{id}/delete")]
     public async Task<IActionResult> DeleteSport(string id)
     {
@@ -99,6 +105,7 @@ public class SportsController : ControllerBase
         }
     }
 
+    [Authorize(Roles = "Admin")]
     [HttpPost("{id}/restore")]
     public async Task<IActionResult> EnableSport(string id)
     {

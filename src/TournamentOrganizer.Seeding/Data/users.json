@@ -4,7 +4,8 @@
 		"lastName": "Doe",
 		"email": "john.doe@example.com",
 		"public": true,
-		"roles": ["student"]
+		"roles": ["student"],
+		"password": "Student123*"
 	},
 	{
 		"firstName": "Jane",

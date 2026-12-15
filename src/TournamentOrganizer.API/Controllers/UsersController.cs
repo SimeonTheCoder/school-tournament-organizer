@@ -1,3 +1,4 @@
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using TournamentOrganizer.API.Models;
 using TournamentOrganizer.Core.Contracts;
@@ -19,9 +20,10 @@ public class UsersController : ControllerBase
     }
 
     [HttpGet("")]
+    [Authorize(Roles = "Admin")]
     public async Task<IActionResult> GetAll()
     {
-        List<User> users = await service.GetAll();
+        List<User> users = await service.GetAll(true);
 
         return Ok(
             users.Select(
@@ -36,9 +38,11 @@ public class UsersController : ControllerBase
     [HttpGet("{id}")]
     public async Task<IActionResult> GetById(string id)
     {
+        bool fetchDisabled = Request.HttpContext.User.IsInRole("Admin");
+
         try
         {
-            User user = await service.GetById(id);
+            User user = await service.GetById(id, includeDisabled: fetchDisabled);
 
             return Ok(
                 new UserResponseDTO(user)
@@ -54,6 +58,7 @@ public class UsersController : ControllerBase
     }
 
     [HttpPost("{id}/disable")]
+    [Authorize(Roles = "Admin")]
     public async Task<IActionResult> Disable(string id)
     {
         try
@@ -68,6 +73,7 @@ public class UsersController : ControllerBase
     }
 
     [HttpPost("{id}/restore")]
+    [Authorize(Roles = "Admin")]
     public async Task<IActionResult> Restore(string id)
     {
         try

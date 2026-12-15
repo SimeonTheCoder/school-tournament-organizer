@@ -49,15 +49,17 @@ public class UserService : IUserService
         return user;
     }
 
-    public async Task<List<User>> GetAll()
+    public async Task<List<User>> GetAll(bool includeDisabled = false)
     {
-        return await userManager.Users.ToListAsync();
+        return await userManager.Users.Where(u => u.Active || includeDisabled).ToListAsync();
     }
 
-    public async Task<User> GetById(string id)
+    public async Task<User> GetById(string id, bool includeDisabled = false)
     {
         var result = await userManager.FindByIdAsync(id);
-        if (result == null) throw new NotFoundException("User not found!");
+
+        if (result == null || (!result.Active && !includeDisabled))
+            throw new NotFoundException("User not found!");
 
         return result;
     }

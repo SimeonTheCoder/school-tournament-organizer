@@ -23,7 +23,7 @@ public class FollowableService : IFollowableService
         await repository.SaveChanges();
     }
 
-    public async Task<List<Followable>> GetAll()
+    public async Task<List<Followable>> GetAll(bool includeDisabled = false)
     {
         return await repository.AllAsNoTracking<Followable>().ToListAsync();
     }
@@ -33,7 +33,7 @@ public class FollowableService : IFollowableService
         return await repository.AllAsNoTracking<Followable>().Where(e => e.FollowableType == type).ToListAsync();
     }
 
-    public async Task<Followable> GetById(string id)
+    public async Task<Followable> GetById(string id, bool includeDisabled = false)
     {
         var result = await repository.GetById<Followable>(id);
         if (result == null) throw new NotFoundException("Followable entity not found!");

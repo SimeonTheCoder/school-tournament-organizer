@@ -33,7 +33,12 @@ public class AuthController : ControllerBase
             };
 
             Response.Cookies.Append("token", token, cookieOptions);
-            return Ok();
+
+            User user = await userService.GetByEmail(loginForm.Email);
+            UserResponseDTO dto = new(user);
+            dto.Roles = (await userService.GetRoles(user)).ToArray();
+
+            return Ok(dto);
         }
         catch (NotFoundException)
         {

@@ -4,7 +4,7 @@
     type FormProps = {
         fields: Field[],
         submitName: string,
-        onSubmit: (values: Map<string, string | null>) => {},
+        onSubmit: (values: Map<string, any>) => {},
         order: string
     };
     
@@ -17,7 +17,7 @@
         let inputCounter = 0;
 
         for (let i = 0; i < order.length; i ++) {
-            if (order[i] == 's') {
+            if (order[i] == 's' || order[i] == ' ') {
                 arr.push({
                     type: order[i],
                     field: {name: '', type: '', label: ''},
@@ -39,14 +39,14 @@
         return arr;
     })());
 
-    let values: Map<string, string | null> = new Map();
+    let values: Map<string, any> = new Map();
 
-    let valueArr: (string | null)[] = $derived((() => {
+    let valueArr: any[] = $derived((() => {
         const arr = [];
         for (let i = 0; i < fields.length; i ++) arr.push(null);
 
         return arr;
-    })());    
+    })());
 
     async function submitForm() {
         console.log('SUBMITTING!!!');
@@ -66,9 +66,16 @@
         {#if currElement.type == 'l'}
             <label for={currElement.field.name}>{currElement.field.label}</label>
         {:else if currElement.type == 'i'}
-            <input type={currElement.field.type} name={currElement.field.name} bind:value={valueArr[currElement.index]}/>
+            {#if currElement.field.type != 'checkbox'}
+                <input type={currElement.field.type} name={currElement.field.name} bind:value={valueArr[currElement.index]}/>
+            {:else}
+                <input type='checkbox' name={currElement.field.name} bind:checked={valueArr[currElement.index]}/>
+            {/if}
         {:else if currElement.type == 's'}
             <input type="submit" value={submitName} onclick={submitForm}>
+        {:else if currElement.type == ' '}
+            <span class="seperator"></span>
+            <br>
         {/if}
     {/each}
 </div>
@@ -104,5 +111,12 @@
 
             transition: all 0.2s;
         }
+    }
+
+    .seperator {
+        width: calc(200% + 20px);
+        border-top: 1px solid lightgray;
+        padding: unset;
+        margin-bottom: 20px;
     }
 </style>

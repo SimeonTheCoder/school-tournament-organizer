@@ -30,3 +30,14 @@ export function password(
 		type: 'password',
 	};
 }
+
+export function checkbox(
+	name: string = 'checkbox',
+	label: string = 'Checkbox',
+): Field {
+	return {
+		name: name,
+		label: label,
+		type: 'checkbox',
+	};
+}

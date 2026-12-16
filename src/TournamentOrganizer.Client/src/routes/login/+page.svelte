@@ -11,10 +11,10 @@
         password: string
     }
 
-    async function submitForm(values: Map<string, string | null>) {
+    async function submitForm(values: Map<string, any>) {
         const body: LoginDTO = {
-            email: values.get('email')!,
-            password: values.get('password')!
+            email: values.get('email')! as string,
+            password: values.get('password')! as string
         };
 
         const responseUser: User = await fetch(BASE_URL + '?endpoint=auth/login', {

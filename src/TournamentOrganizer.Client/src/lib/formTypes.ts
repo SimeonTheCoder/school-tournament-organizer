@@ -1,0 +1,32 @@
+export type Field = {
+	name: string;
+	label: string;
+	type: string;
+};
+
+export function email(name: string = 'email', label: string = 'Email'): Field {
+	return {
+		name: name,
+		label: label,
+		type: 'email',
+	};
+}
+
+export function text(name: string = 'text', label: string = 'Text'): Field {
+	return {
+		name: name,
+		label: label,
+		type: 'text',
+	};
+}
+
+export function password(
+	name: string = 'password',
+	label: string = 'Password',
+): Field {
+	return {
+		name: name,
+		label: label,
+		type: 'password',
+	};
+}

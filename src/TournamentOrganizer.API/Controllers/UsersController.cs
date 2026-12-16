@@ -23,15 +23,17 @@ public class UsersController : ControllerBase
     public async Task<IActionResult> GetAll()
     {
         List<User> users = await service.GetAll(true);
+        List<UserResponseDTO> userDTOs = new();
 
-        return Ok(
-            users.Select(
-                async u => new UserResponseDTO(u)
-                {
-                    Roles = (await service.GetRoles(u)).ToArray()
-                }
-            )
-        );
+        foreach (var user in users)
+        {
+            userDTOs.Add(new(user)
+            {
+                Roles = (await service.GetRoles(user)).ToArray()
+            });
+        }
+
+        return Ok(userDTOs);
     }
 
     [HttpGet("{id}")]

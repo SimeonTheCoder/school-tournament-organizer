@@ -1,24 +1,14 @@
 <script lang="ts">
-    import MainMenu from "../../components/main-menu.svelte";
     import LoginForm from "../../components/login-form.svelte";
 </script>
 
-<main>
-    <h1>Login</h1>
+<h1>Login</h1>
 
-    <vspacer></vspacer>
+<vspacer></vspacer>
 
-    <LoginForm></LoginForm>
-</main>
+<LoginForm></LoginForm>
 
 <style lang="scss">
-    main {
-        display: flex;
-        justify-content: center;
-        flex-direction: column;
-        align-items: center;
-    }
-
     vspacer {
         height: 50px;
     }

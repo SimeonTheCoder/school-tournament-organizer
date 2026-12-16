@@ -14,4 +14,22 @@
 </svelte:head>
 
 <MainMenu></MainMenu>
-{@render children()}
+
+<main>
+	<article>
+		{@render children()}
+	</article>
+</main>
+
+<style lang="scss">
+	article {
+		width: 70%;
+	}
+
+    main {
+        display: flex;
+        justify-content: center;
+        flex-direction: column;
+        align-items: center;
+    }
+</style>

@@ -2,7 +2,7 @@
     import { user, type User } from "#lib/shared.svelte.ts";
     import { goto } from "$app/navigation";
 
-    const BASE_URL: string = 'http://localhost:5000';
+    const BASE_URL: string = 'http://localhost:5173/proxy';
 
     let email: string = $state('');
     let password: string = $state('');
@@ -21,7 +21,7 @@
             password: password
         };
 
-        const responseUser: User = await fetch(BASE_URL + '/api/auth/login', {
+        const responseUser: User = await fetch(BASE_URL + '?endpoint=auth/login', {
             method: 'POST',
             body: JSON.stringify(body),
             headers: {

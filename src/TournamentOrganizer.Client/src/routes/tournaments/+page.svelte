@@ -1,6 +1,7 @@
 <script lang="ts">
 	import type { SportResponseDTO, TournamentDTO } from "#lib/dtos.ts";
 	import type { User } from "#lib/types.ts";
+	import { goto } from "$app/navigation";
 	import { onMount } from "svelte";
 
     const BASE_URL = 'http://localhost:5173/proxy?endpoint='
@@ -15,9 +16,10 @@
 
         for (let tournament of tournaments) {
             arr.push({
+                id: tournament.id,
                 title: tournament.title,
-                start: tournament.start,
-                end: tournament.end,
+                start: !tournament.start ? null : new Date(tournament.start!),
+                end: !tournament.end ? null : new Date(tournament.end!),
                 capacity: tournament.capacity,
                 user: await fetch(BASE_URL + 'users/' + tournament.createdByUserId).then(r => r.json()) as User,
                 sport: sports.find(s => s.id == tournament.sportId)?.name
@@ -32,36 +34,78 @@
         tournaments = await fetch(BASE_URL + 'tournaments').then(r => r.json());
         sports = await fetch(BASE_URL + 'sports').then(r => r.json());
     })
+
+    function formatDate(date: Date) {
+        if (!date) return;
+        return date.toDateString();
+        // console.log(date);
+        // return `${date.getDate()}.${date.getMonth()}.${date.getFullYear()}`;
+    }
 </script>
 
 <h1>Tournaments</h1>
 
 {#await tournamentsDisplay then tournamentsDisplay}
 {#each tournamentsDisplay as tournament}
-    <div>
-        <h2>{tournament.title}</h2>
-        <h5>{tournament.sport}</h5>
-        <h5>Added by {tournament.user.username}</h5>
-        <h6>
+    <div onclick={() => {goto(`/tournaments/${tournament.id}`)}}>
+        <h2><a href={`/tournaments/${tournament.id}`}>{tournament.title}</a></h2>
+        <h3>{tournament.sport} | Added by {tournament.user.username}</h3>
+        <h3>
+            📅
+
             {#if tournament.start && tournament.end}
-                {tournament.start} - {tournament.end}
+                {formatDate(tournament.start)} - {formatDate(tournament.end)}
             {:else}
                 Unnanounced
             {/if}
-        </h6>
+        </h3>
     </div>
 {/each}
 {/await}
 
 <style lang="scss">
+    @property --angle {
+        syntax: '<angle>';
+        inherits: false;
+        initial-value: 45deg;
+    }
+
     div {
-        background-color: lightgray;
+        $color1: lighten(coral, 32%);
+        $color2: lighten(coral, 20%);
+
+        background: linear-gradient(var(--angle), $color1 50%, $color2 100%);
+
         padding: 20px;
         margin-bottom: 20px;
         border-radius: 20px;
 
+        transform: translateX(0px);
+
+        cursor: pointer;
+
         h2 {
             font-size: 36px;
+            margin-top: -5px;
+            color: coral;
         }
+
+        a {
+            text-decoration: none;
+            color: darken(coral, 30%);
+            font-weight: 900;
+            transition: all 0.1s;
+        }
+
+        &:hover {
+            // --angle: 180deg;
+            transition: all 0.1s;
+            box-shadow: $color2 0px 0px 100px 0px;
+            transform: translateX(-20px);
+            // transition: --angle 0.2s;
+        }
+
+        transition: all 0.1s;
+        // transition: --angle 0.2s;
     }
 </style>

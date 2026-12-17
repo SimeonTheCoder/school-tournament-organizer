@@ -2,6 +2,7 @@ import { browser } from '$app/env';
 import { get, writable } from 'svelte/store';
 import type { User } from './types';
 
+export const BASE_URL: string = 'http://localhost:5173/proxy?endpoint=';
 export let user = writable<User | null>(null);
 
 readFromLocalStorage();

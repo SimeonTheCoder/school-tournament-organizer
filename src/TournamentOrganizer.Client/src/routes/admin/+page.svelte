@@ -8,11 +8,11 @@
     let mode = $state('userDisplay');
 </script>
 
-<button onclick={() => {mode = 'userDisplay'}}>Manage Users</button>
-<button onclick={() => {mode = 'createUser'}}>Add User</button>
-<button onclick={() => {mode = 'sportDisplay'}}>Manage Sports</button>
-<button onclick={() => {mode = 'sportAdd'}}>Add Sport</button>
-<button onclick={() => {mode = 'tournamentAdd'}}>Add Tournament</button>
+<button class={{tabButton: true, selected: mode == 'userDisplay'}} onclick={() => {mode = 'userDisplay'}}>Manage Users</button>
+<button class={{tabButton: true, selected: mode == 'createUser'}} onclick={() => {mode = 'createUser'}}>Add User</button>
+<button class={{tabButton: true, selected: mode == 'sportDisplay'}} onclick={() => {mode = 'sportDisplay'}}>Manage Sports</button>
+<button class={{tabButton: true, selected: mode == 'sportAdd'}} onclick={() => {mode = 'sportAdd'}}>Add Sport</button>
+<button class={{tabButton: true, selected: mode == 'tournamentAdd'}} onclick={() => {mode = 'tournamentAdd'}}>Add Tournament</button>
 
 {#if mode == 'userDisplay'}
     <UserDisplay></UserDisplay>
@@ -25,3 +25,24 @@
 {:else if mode == 'tournamentAdd'}
     <TournamentAdd></TournamentAdd>
 {/if}
+
+<style lang="scss">
+    @import "../../styles/font.scss";
+
+    .tabButton {
+        padding: 20px;
+        border: 0px;
+        border-bottom: 1px solid lightgray;
+        background-color: transparent;
+        font-size: 20px;
+
+        &:hover {
+            background-color: coral;
+        }
+
+        &.selected {
+            background-color: lighten(coral, 20%);
+            font-weight: 800;
+        }
+    }
+</style>

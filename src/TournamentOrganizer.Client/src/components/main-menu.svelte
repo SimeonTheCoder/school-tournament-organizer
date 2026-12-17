@@ -47,6 +47,8 @@
     $size-1: 20px;
     $size-2: 36px;
 
+    @import "../styles/font.scss";
+
     nav {
         border-radius: $size-1;
 

@@ -22,7 +22,10 @@
 </main>
 
 <style lang="scss">
+	@import "../styles/font.scss";
+
 	article {
+		margin-top: 20px;
 		width: 70%;
 	}
 

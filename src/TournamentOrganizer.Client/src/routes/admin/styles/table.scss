@@ -1,0 +1,55 @@
+.row {
+	display: grid;
+	align-items: center;
+	grid-template-columns: 25% 25% 20% 25% 5%;
+	row-gap: 5px;
+
+	border-radius: 20px;
+
+	span {
+		padding: 10px;
+	}
+
+	.column-name {
+		font-weight: 900;
+		font-size: 20px;
+		background: lighten(coral, 20%);
+		color: black;
+
+		&:nth-child(1 of .column-name) {
+			padding-left: 20px;
+			border-radius: 20px 0px 0px 20px;
+		}
+
+		&:nth-last-child(1 of .column-name) {
+			padding-right: 20px;
+			border-radius: 0px 20px 20px 0px;
+		}
+	}
+
+	&.alternative {
+		$accent-light: lighten(coral, 30%);
+
+		background: linear-gradient(
+			90deg,
+			transparent 0%,
+			$accent-light 50%,
+			transparent 100%
+		);
+		// background: lighten(coral, 32%);
+	}
+}
+
+.roleButton {
+	border: 0px;
+	padding: 10px;
+	padding-top: 5px;
+	padding-bottom: 5px;
+	margin-right: 10px;
+	border-radius: 10px;
+
+	&.active {
+		background: black;
+		color: white;
+	}
+}

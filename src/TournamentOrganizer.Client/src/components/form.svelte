@@ -91,9 +91,17 @@
         grid-gap: 20px;
 
         grid-template-columns: auto auto;
+
+        border: 1px solid lightgray;
+        padding: 20px;
+        border-radius: 20px;
+        box-shadow: lightgray 0px 0px 100px 0px;
     }
 
-    input {
+    input, select {
+        font-family: 'Sofia Sans';
+        font-size: 16px;
+
         padding-left: 20px;
         padding-right: 20px;
 
@@ -108,11 +116,17 @@
             cursor: pointer;
 
             &:hover {
-                box-shadow: black 0px 0px 20px 0px;
+                box-shadow: lightgray 0px 5px 20px 0px;
+                background-color: coral;
                 transition: all 0.2s;
             }
 
             transition: all 0.2s;
+        }
+
+        &[type="checkbox"] {
+            width: 20px;
+            height: 20px;
         }
     }
 

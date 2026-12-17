@@ -1,5 +1,5 @@
 <script lang="ts">
-	import type { Sport } from "#lib/shared.svelte.ts";
+	import type { Sport } from "#lib/types.ts";
 	import { onMount } from "svelte";
 
     const BASE_URL: string = 'http://localhost:5173/proxy?endpoint=';
@@ -32,50 +32,5 @@
 </div>
 
 <style lang="scss">
-    .row {
-        display: grid;
-        align-items: center;
-        grid-template-columns: 25% 25% 20% 25% 5%;
-        row-gap: 5px;
-
-        border-radius: 20px;
-
-        span {
-            padding: 10px;
-        }
-
-        .column-name {
-            font-weight: bold;
-            background: rosybrown;
-            color: white;
-
-            &:nth-child(1 of .column-name) {
-                padding-left: 20px;
-                border-radius: 20px 0px 0px 20px;
-            }
-
-            &:nth-last-child(1 of .column-name) {
-                padding-right: 20px;
-                border-radius: 0px 20px 20px 0px;
-            }
-        }
-
-        &.alternative {
-            background: rgb(255, 248, 245);
-        }
-    }
-
-    .roleButton {
-        border: 0px;
-        padding: 10px;
-        padding-top: 5px;
-        padding-bottom: 5px;
-        margin-right: 10px;
-        border-radius: 10px;
-
-        &.active {
-            background: black;
-            color: white;
-        }
-    }
+    @import "./styles/table.scss";
 </style>

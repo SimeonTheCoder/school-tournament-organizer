@@ -1,4 +1,6 @@
 <script lang="ts">
+	import SportAdd from "./sportAdd.svelte";
+	import SportDisplay from "./sportDisplay.svelte";
 	import UserCreate from "./userCreate.svelte";
     import UserDisplay from "./userDisplay.svelte";
 
@@ -7,9 +9,15 @@
 
 <button onclick={() => {mode = 'userDisplay'}}>Manage Users</button>
 <button onclick={() => {mode = 'createUser'}}>Add User</button>
+<button onclick={() => {mode = 'sportDisplay'}}>Manage Sports</button>
+<button onclick={() => {mode = 'sportAdd'}}>Add Sport</button>
 
 {#if mode == 'userDisplay'}
     <UserDisplay></UserDisplay>
 {:else if mode == 'createUser'}
     <UserCreate></UserCreate>
+{:else if mode == 'sportDisplay'}
+    <SportDisplay></SportDisplay>
+{:else if mode == 'sportAdd'}
+    <SportAdd></SportAdd>
 {/if}

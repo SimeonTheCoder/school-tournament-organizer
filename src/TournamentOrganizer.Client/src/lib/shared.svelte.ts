@@ -15,6 +15,12 @@ export type User = {
 	roles: string[];
 };
 
+export type Sport = {
+	id: string;
+	name: string;
+	scoringType: string;
+};
+
 export let user = writable<User | null>(null);
 
 readFromLocalStorage();

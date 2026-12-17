@@ -41,3 +41,9 @@ export function checkbox(
 		type: 'checkbox',
 	};
 }
+
+export type Select = {
+	name: string;
+	label: string;
+	options: string[];
+};

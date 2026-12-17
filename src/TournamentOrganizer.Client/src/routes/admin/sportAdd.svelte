@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { checkbox, email, password, text } from "#lib/formTypes.ts";
+	import { text } from "#lib/formTypes.ts";
 	import Form from "../../components/form.svelte";
 
     const BASE_URL: string = 'http://localhost:5173/proxy';
@@ -46,5 +46,5 @@
 
 <Form fields={[
     text('name', 'Sport Name'),
-    text('scoringType', 'Scoring Type'),
-]} order='lilis' submitName='Add Sport' onSubmit={submit}></Form>
+    {name: 'scoringType', label: 'Scoring Type', options: ['PointByPoint', 'Tennis']},
+]} order='lilos' submitName='Add Sport' onSubmit={submit}></Form>

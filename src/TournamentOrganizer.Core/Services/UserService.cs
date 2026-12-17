@@ -45,20 +45,20 @@ public class UserService : IUserService
         await userManager.RemoveFromRoleAsync(user, role);
     }
 
-    public async Task<User> Disable(User entity)
+    public async Task<User> SetState(User entity, bool state)
     {
-        entity.Active = false;
+        entity.Active = state;
         await userManager.UpdateAsync(entity);
 
         return entity;
     }
 
-    public async Task<User> DisableById(string id)
+    public async Task<User> SetStateById(string id, bool state)
     {
         var user = await userManager.FindByIdAsync(id);
         if (user == null) throw new NotFoundException("User not found!");
 
-        user.Active = false;
+        user.Active = state;
         await userManager.UpdateAsync(user);
 
         return user;
@@ -82,25 +82,6 @@ public class UserService : IUserService
     public async Task<List<string>> GetRoles(User user)
     {
         return (await userManager.GetRolesAsync(user)).ToList();
-    }
-
-    public async Task<User> Restore(User entity)
-    {
-        entity.Active = true;
-        await userManager.UpdateAsync(entity);
-
-        return entity;
-    }
-
-    public async Task<User> RestoreById(string id)
-    {
-        var user = await userManager.FindByIdAsync(id);
-        if (user == null) throw new NotFoundException("User not found!");
-
-        user.Active = true;
-        await userManager.UpdateAsync(user);
-
-        return user;
     }
 
     public async Task Update(User entity)

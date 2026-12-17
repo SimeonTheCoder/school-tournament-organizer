@@ -9,7 +9,8 @@ public class Tournament
 {
     public Tournament()
     {
-        this.Id = Guid.NewGuid().ToString();   
+        this.Id = Guid.NewGuid().ToString();
+        this.AddedOn = DateTime.UtcNow;
     }
 
     [Key]
@@ -43,4 +44,7 @@ public class Tournament
     public string? FollowableId {get; set;} = string.Empty;
     [ForeignKey(nameof(FollowableId))]
     public virtual Followable? Followable {get; set;} = null!;
+
+    [Required]
+    public DateTime AddedOn {get; set;}
 }

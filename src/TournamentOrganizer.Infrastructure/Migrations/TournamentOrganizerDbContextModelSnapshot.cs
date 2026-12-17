@@ -316,6 +316,9 @@ namespace TournamentOrganizer.Infrastructure.Migrations
                     b.Property<string>("Id")
                         .HasColumnType("nvarchar(450)");
 
+                    b.Property<DateTime>("AddedOn")
+                        .HasColumnType("datetime2");
+
                     b.Property<int?>("Capacity")
                         .HasColumnType("int");
 

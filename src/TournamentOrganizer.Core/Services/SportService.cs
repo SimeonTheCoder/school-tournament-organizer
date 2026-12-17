@@ -23,18 +23,18 @@ public class SportService : ISportService
         await repository.SaveChanges();
     }
 
-    public async Task<Sport> Disable(Sport entity)
+    public async Task<Sport> SetState(Sport entity, bool state)
     {
-        entity.Active = false;
+        entity.Active = state;
         await repository.SaveChanges();
 
         return entity;
     }
 
-    public async Task<Sport> DisableById(string id)
+    public async Task<Sport> SetStateById(string id, bool state)
     {
         Sport entity = await GetById(id);
-        entity.Active = false;
+        entity.Active = state;
 
         await repository.SaveChanges();
 
@@ -64,24 +64,6 @@ public class SportService : ISportService
     {
         await repository.DeleteById<Sport>(id);
         await repository.SaveChanges();
-    }
-
-    public async Task<Sport> Restore(Sport entity)
-    {
-        entity.Active = true;
-        await repository.SaveChanges();
-
-        return entity;
-    }
-
-    public async Task<Sport> RestoreById(string id)
-    {
-        Sport entity = await GetById(id);
-        entity.Active = true;
-
-        await repository.SaveChanges();
-
-        return entity;
     }
 
     public async Task Update(Sport entity)

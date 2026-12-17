@@ -64,7 +64,7 @@ public class UsersController : ControllerBase
     {
         try
         {
-            await service.DisableById(id);
+            await service.SetStateById(id, false);
             return Ok();
         }
         catch (NotFoundException)
@@ -79,7 +79,7 @@ public class UsersController : ControllerBase
     {
         try
         {
-            await service.RestoreById(id);
+            await service.SetStateById(id, true);
             return Ok();
         }
         catch (NotFoundException)

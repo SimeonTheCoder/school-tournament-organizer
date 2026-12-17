@@ -1,7 +1,9 @@
+using System.Security.Claims;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using TournamentOrganizer.API.Controllers.Models;
 using TournamentOrganizer.API.Models;
+using TournamentOrganizer.Core.Contracts;
 using TournamentOrganizer.Core.Contracts.CrudOperations;
 using TournamentOrganizer.Core.Exceptions;
 using TournamentOrganizer.Infrastructure.Data.Enums;
@@ -14,10 +16,12 @@ namespace TournamentOrganizer.API.Controllers;
 public class SportsController : ControllerBase
 {
     private readonly ISportService service;
+    private readonly IUserService userService;
 
-    public SportsController(ISportService service)
+    public SportsController(ISportService service, IUserService userService)
     {
         this.service = service;
+        this.userService = userService;
     }
 
     [HttpGet("")]
@@ -52,8 +56,18 @@ public class SportsController : ControllerBase
         ScoringType scoringType;
 
         if (!Enum.TryParse(model.ScoringType, out scoringType))
-        {
             return BadRequest("Invalid scoring type!");
+
+        User addedByUser;
+
+        try
+        {
+            string id = User.FindFirst(ClaimTypes.NameIdentifier)!.Value;
+            addedByUser = await userService.GetById(id);
+        }
+        catch (NotFoundException)
+        {
+            return BadRequest("User doesn't exist!");
         }
 
         Sport sport = new()
@@ -61,7 +75,7 @@ public class SportsController : ControllerBase
             Name = model.Name,
             ScoringType = scoringType,
             AddedOn = DateTime.UtcNow,
-            AddedByUser = null,
+            AddedByUser = addedByUser,
         };
 
         try
@@ -81,7 +95,7 @@ public class SportsController : ControllerBase
     {
         try
         {
-            await service.DisableById(id);
+            await service.SetStateById(id, false);
             return Ok();
         }
         catch (NotFoundException)
@@ -111,7 +125,7 @@ public class SportsController : ControllerBase
     {
         try
         {
-            await service.RestoreById(id);
+            await service.SetStateById(id, true);
             return Ok();
         }
         catch (NotFoundException)

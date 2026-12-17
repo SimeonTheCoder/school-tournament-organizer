@@ -53,6 +53,9 @@ public class AuthController : ControllerBase
     [HttpPost("create")]
     public async Task<IActionResult> Register([FromBody] CreateFormViewModel registerForm)
     {
+        if (registerForm.Password == null || registerForm.RepeatPassword == null)
+            return BadRequest("Missing password field!");
+
         if (registerForm.RepeatPassword != registerForm.Password)
             return BadRequest("Passwords don't match!");
 

@@ -17,10 +17,10 @@ public class CreateFormViewModel
     public string? Nickname {get; set;} = string.Empty;
 
     [JsonPropertyName("password")]
-    public string Password {get; set;} = string.Empty;
+    public string? Password {get; set;} = string.Empty;
 
     [JsonPropertyName("repeatPassword")]
-    public string RepeatPassword {get; set;} = string.Empty;
+    public string? RepeatPassword {get; set;} = string.Empty;
 
     [JsonPropertyName("roles")]
     public string[] Roles {get; set;} = null!;
@@ -29,5 +29,5 @@ public class CreateFormViewModel
     public int? Grade {get; set;}
 
     [JsonPropertyName("class")]
-    public string Class {get; set;} = string.Empty;
+    public string? Class {get; set;} = string.Empty;
 }

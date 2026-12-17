@@ -87,4 +87,45 @@ public class UsersController : ControllerBase
             return NotFound($"User with id {id} not found!");
         }
     }
+
+    [HttpPut("{id}/edit")]
+    public async Task<IActionResult> Edit(string id, [FromBody] CreateFormViewModel editForm)
+    {
+        if (editForm.RepeatPassword != editForm.Password)
+            return BadRequest("Passwords don't match!");
+
+        User user;
+
+        try
+        {
+            user = await service.GetById(id);
+        }
+        catch (NotFoundException)
+        {
+            return NotFound($"User with id {id} not found!");
+        }
+
+        user.Email = editForm.Email;
+        user.FirstName = editForm.FirstName;
+        user.LastName = editForm.LastName;
+        user.Nickname = editForm.Nickname;
+        user.Class = editForm.Class;
+        user.Grade = editForm.Grade;
+
+        string[] roles = (await service.GetRoles(user)).ToArray();
+
+        foreach (var role in editForm.Roles) {
+            if (roles.Contains(role)) continue;
+            await service.AddRole(user, role);
+        }
+
+        foreach (var role in roles)
+        {
+            if (editForm.Roles.Contains(role)) continue;
+            await service.RemoveRole(user, role);
+        }
+
+        await service.Update(user);
+        return Ok();
+    }
 }

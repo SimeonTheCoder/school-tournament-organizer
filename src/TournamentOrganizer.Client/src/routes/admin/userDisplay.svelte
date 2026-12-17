@@ -1,15 +1,19 @@
 <script lang="ts">
 	import type { User } from "#lib/types.ts";
 	import { onMount } from "svelte";
+	import UserCreate from "./userCreate.svelte";
 
     const BASE_URL: string = 'http://localhost:5173/proxy?endpoint=';
 
     let users: User[] = $state([]);
+    let editing: boolean[] = $state([]);
 
     onMount(async () => {
         users = await fetch(BASE_URL + 'users', {
             credentials: 'include'
         }).then(r => r.json());
+
+        editing = users.map(u => false);
     });
 
     const possibleRoles: string[] = ['Student', 'Teacher', 'Parent', 'Admin'];
@@ -36,7 +40,10 @@
                 <button class={{ roleButton: true, active: user.roles.includes(role) }}>{role}</button>
                 {/each}
             </span>
-            <span>✏️</span>
+            <button onclick={() => {editing[i] = !editing[i]}}>✏️</button>
+            {#if editing[i]}
+            <UserCreate mode='edit' userId={user.id}></UserCreate>
+            {/if}
         </div>
     {/each}
 </div>

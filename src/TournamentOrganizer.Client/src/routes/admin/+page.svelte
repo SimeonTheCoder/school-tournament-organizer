@@ -17,7 +17,7 @@
 {#if mode == 'userDisplay'}
     <UserDisplay></UserDisplay>
 {:else if mode == 'createUser'}
-    <UserCreate></UserCreate>
+    <UserCreate mode='create' userId={null}></UserCreate>
 {:else if mode == 'sportDisplay'}
     <SportDisplay></SportDisplay>
 {:else if mode == 'sportAdd'}

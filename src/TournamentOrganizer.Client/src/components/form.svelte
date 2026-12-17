@@ -84,9 +84,12 @@
 </div>
 
 <style lang="scss">
+    @import "../styles/form.scss";
+
     div {
         display: grid;
         width: 50%;
+        min-width: 800px;
 
         grid-gap: 20px;
 
@@ -96,38 +99,6 @@
         padding: 20px;
         border-radius: 20px;
         box-shadow: lightgray 0px 0px 100px 0px;
-    }
-
-    input, select {
-        font-family: 'Sofia Sans';
-        font-size: 16px;
-
-        padding-left: 20px;
-        padding-right: 20px;
-
-        padding-top: 10px;
-        padding-bottom: 10px;
-
-        border-radius: 20px;
-        border: 0px;
-        background-color: rgb(236, 236, 236);
-
-        &[type="submit"] {
-            cursor: pointer;
-
-            &:hover {
-                box-shadow: lightgray 0px 5px 20px 0px;
-                background-color: coral;
-                transition: all 0.2s;
-            }
-
-            transition: all 0.2s;
-        }
-
-        &[type="checkbox"] {
-            width: 20px;
-            height: 20px;
-        }
     }
 
     .seperator {

@@ -23,6 +23,7 @@
 
 <style lang="scss">
 	@import "../styles/font.scss";
+	@import "../styles/form.scss";
 
 	article {
 		margin-top: 20px;

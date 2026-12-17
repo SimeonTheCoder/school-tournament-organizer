@@ -35,7 +35,7 @@ public class Tournament
 
     public bool IsPublic {get; set;}
 
-    public bool IsActive {get; set;}
+    public bool IsActive {get; set;} = true;
 
     public string? CreatedByUserId {get; set;} = string.Empty;
     [ForeignKey(nameof(CreatedByUserId))]

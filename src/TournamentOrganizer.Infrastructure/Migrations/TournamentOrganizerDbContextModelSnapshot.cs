@@ -53,7 +53,7 @@ namespace TournamentOrganizer.Infrastructure.Migrations
 
                     b.HasIndex("UserId");
 
-                    b.ToTable("Enrollments");
+                    b.ToTable("Enrollments", (string)null);
                 });
 
             modelBuilder.Entity("Microsoft.AspNetCore.Identity.IdentityRoleClaim<string>", b =>
@@ -187,7 +187,7 @@ namespace TournamentOrganizer.Infrastructure.Migrations
 
                     b.HasIndex("TournamentId");
 
-                    b.ToTable("Brackets");
+                    b.ToTable("Brackets", (string)null);
                 });
 
             modelBuilder.Entity("TournamentOrganizer.Infrastructure.Data.Models.Followable", b =>
@@ -200,7 +200,7 @@ namespace TournamentOrganizer.Infrastructure.Migrations
 
                     b.HasKey("Id");
 
-                    b.ToTable("Followable");
+                    b.ToTable("Followable", (string)null);
                 });
 
             modelBuilder.Entity("TournamentOrganizer.Infrastructure.Data.Models.Round", b =>
@@ -242,7 +242,7 @@ namespace TournamentOrganizer.Infrastructure.Migrations
 
                     b.HasIndex("TournamentId");
 
-                    b.ToTable("Rounds");
+                    b.ToTable("Rounds", (string)null);
                 });
 
             modelBuilder.Entity("TournamentOrganizer.Infrastructure.Data.Models.Sport", b =>
@@ -276,7 +276,7 @@ namespace TournamentOrganizer.Infrastructure.Migrations
 
                     b.HasIndex("FollowableId");
 
-                    b.ToTable("Sports");
+                    b.ToTable("Sports", (string)null);
                 });
 
             modelBuilder.Entity("TournamentOrganizer.Infrastructure.Data.Models.Team", b =>
@@ -308,7 +308,7 @@ namespace TournamentOrganizer.Infrastructure.Migrations
 
                     b.HasIndex("FollowableId");
 
-                    b.ToTable("Teams");
+                    b.ToTable("Teams", (string)null);
                 });
 
             modelBuilder.Entity("TournamentOrganizer.Infrastructure.Data.Models.Tournament", b =>
@@ -359,7 +359,7 @@ namespace TournamentOrganizer.Infrastructure.Migrations
 
                     b.HasIndex("SportId");
 
-                    b.ToTable("Tournaments");
+                    b.ToTable("Tournaments", (string)null);
                 });
 
             modelBuilder.Entity("TournamentOrganizer.Infrastructure.Data.Models.User", b =>
@@ -487,7 +487,7 @@ namespace TournamentOrganizer.Infrastructure.Migrations
 
                     b.HasIndex("UserId");
 
-                    b.ToTable("UserFollowed");
+                    b.ToTable("UserFollowed", (string)null);
                 });
 
             modelBuilder.Entity("TournamentOrganizer.Infrastructure.UserRole", b =>

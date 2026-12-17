@@ -10,7 +10,7 @@ export type SportResponseDTO = {
 	addedOn: Date;
 };
 
-export type TournamentDTO = {
+export type TournamentCreateDTO = {
 	title: string;
 	sportId: string;
 	tournamentFormat: string;
@@ -20,7 +20,33 @@ export type TournamentDTO = {
 	public: boolean;
 };
 
+export type TournamentDTO = {
+	id: string;
+	title: string;
+	sportId: string | null;
+	tournamentFormat: string | null;
+	start: Date | null;
+	end: Date | null;
+	capacity: number | null;
+	public: boolean;
+	active: boolean;
+	createdByUserId: string;
+	followableId: string;
+};
+
 export type LoginDTO = {
 	email: string;
 	password: string;
+};
+
+export type RegisterDTO = {
+	email: string;
+	firstName: string;
+	lastName: string;
+	nickname: string | null;
+	password: string;
+	repeatPassword: string;
+	roles: string[];
+	grade: number | null;
+	class: string | null;
 };

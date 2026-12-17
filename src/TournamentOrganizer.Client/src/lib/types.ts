@@ -17,15 +17,3 @@ export type Sport = {
 	name: string;
 	scoringType: string;
 };
-
-export type RegisterDTO = {
-	email: string;
-	firstName: string;
-	lastName: string;
-	nickname: string | null;
-	password: string;
-	repeatPassword: string;
-	roles: string[];
-	grade: number | null;
-	class: string | null;
-};

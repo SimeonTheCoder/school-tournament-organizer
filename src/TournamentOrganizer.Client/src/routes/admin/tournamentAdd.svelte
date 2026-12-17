@@ -2,7 +2,7 @@
 	import { checkbox, date, number, text } from "#lib/formTypes.ts";
 	import { onMount } from "svelte";
 	import Form from "../../components/form.svelte";
-	import type { SportResponseDTO, TournamentDTO } from "#lib/dtos.ts";
+	import type { SportResponseDTO, TournamentCreateDTO } from "#lib/dtos.ts";
 
     const BASE_URL: string = 'http://localhost:5173/proxy';
 
@@ -17,7 +17,7 @@
     })
 
     async function submit(values: Map<string, any>) {
-        const body: TournamentDTO = {
+        const body: TournamentCreateDTO = {
             title: values.get('title')! as string,
             sportId: sports.find(s => s.name == values.get('sport')! as string)!.id,
             tournamentFormat: values.get('tournamentFormat')! as string,

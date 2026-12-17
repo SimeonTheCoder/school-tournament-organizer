@@ -1,5 +1,5 @@
 <script lang="ts">
-	import type { User } from "#lib/shared.svelte.ts";
+	import type { User } from "#lib/types.ts";
 	import { onMount } from "svelte";
 
     const BASE_URL: string = 'http://localhost:5173/proxy?endpoint=';

@@ -1,15 +1,12 @@
 <script lang="ts">
+	import type { LoginDTO } from "#lib/dtos.ts";
     import * as fields from "#lib/formTypes.ts";
-    import { user, type User } from "#lib/shared.svelte.ts";
+    import { user } from "#lib/shared.svelte.ts";
+	import type { User } from "#lib/types.ts";
     import { goto } from "$app/navigation";
 	import Form from "../../components/form.svelte";
 
     const BASE_URL: string = 'http://localhost:5173/proxy';
-
-    type LoginDTO = {
-        email: string,
-        password: string
-    }
 
     async function submitForm(values: Map<string, any>) {
         const body: LoginDTO = {

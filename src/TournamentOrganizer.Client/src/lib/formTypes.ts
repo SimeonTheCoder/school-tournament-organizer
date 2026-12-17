@@ -31,6 +31,25 @@ export function password(
 	};
 }
 
+export function date(name: string = 'date', label: string = 'Date'): Field {
+	return {
+		name: name,
+		label: label,
+		type: 'date',
+	};
+}
+
+export function number(
+	name: string = 'number',
+	label: string = 'Number',
+): Field {
+	return {
+		name: name,
+		label: label,
+		type: 'number',
+	};
+}
+
 export function checkbox(
 	name: string = 'checkbox',
 	label: string = 'Checkbox',

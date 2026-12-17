@@ -1,23 +1,11 @@
 <script lang="ts">
+	import type { SportDTO } from "#lib/dtos.ts";
 	import { text } from "#lib/formTypes.ts";
 	import Form from "../../components/form.svelte";
 
     const BASE_URL: string = 'http://localhost:5173/proxy';
 
-    type SportDTO = {
-        name: string,
-        scoringType: string
-    }
-
-    const ROLES: string[] = ['Student', 'Teacher', 'Parent', 'Admin'];
-
     async function submit(values: Map<string, any>) {
-        const currRoles = [];
-
-        for (let role of ROLES) {
-            if (values.get('is' + role)! as boolean) currRoles.push(role);
-        }
-
         const body: SportDTO = {
             name: values.get('name')! as string,
             scoringType: values.get('scoringType')! as string,

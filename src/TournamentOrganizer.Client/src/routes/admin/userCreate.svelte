@@ -1,20 +1,9 @@
 <script lang="ts">
 	import { checkbox, email, password, text } from "#lib/formTypes.ts";
+	import type { RegisterDTO } from "#lib/types.ts";
 	import Form from "../../components/form.svelte";
 
     const BASE_URL: string = 'http://localhost:5173/proxy';
-
-    type RegisterDTO = {
-        email: string,
-        firstName: string,
-        lastName: string,
-        nickname: string | null,
-        password: string,
-        repeatPassword: string,
-        roles: string[],
-        grade: number | null,
-        class: string | null
-    }
 
     const ROLES: string[] = ['Student', 'Teacher', 'Parent', 'Admin'];
 

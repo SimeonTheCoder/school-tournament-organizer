@@ -1,12 +1,10 @@
 <script lang="ts">
 	import type { LoginDTO } from "#lib/dtos.ts";
     import * as fields from "#lib/formTypes.ts";
-    import { user } from "#lib/shared.svelte.ts";
+    import { BASE_URL, user } from "#lib/shared.svelte.ts";
 	import type { User } from "#lib/types.ts";
     import { goto } from "$app/navigation";
 	import Form from "../../components/form.svelte";
-
-    const BASE_URL: string = 'http://localhost:5173/proxy';
 
     async function submitForm(values: Map<string, any>) {
         const body: LoginDTO = {
@@ -14,7 +12,7 @@
             password: values.get('password')! as string
         };
 
-        const responseUser: User = await fetch(BASE_URL + '?endpoint=auth/login', {
+        const responseUser: User = await fetch(BASE_URL + 'auth/login', {
             method: 'POST',
             body: JSON.stringify(body),
             headers: {

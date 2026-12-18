@@ -2,8 +2,8 @@
 	import { checkbox, email, password, text } from "#lib/formTypes.ts";
     import type { RegisterDTO } from "#lib/dtos.ts";
 	import Form from "../../components/form.svelte";
+	import { BASE_URL } from "#lib/shared.svelte.ts";
 
-    const BASE_URL: string = 'http://localhost:5173/proxy';
     const ROLES: string[] = ['Student', 'Teacher', 'Parent', 'Admin'];
 
     type UserCreateProps = {
@@ -35,7 +35,7 @@
         console.log(body);
 
         if (mode == 'create') {
-            const response = await fetch(BASE_URL + '?endpoint=auth/create', {
+            const response = await fetch(BASE_URL + 'auth/create', {
                 method: 'POST',
                 body: JSON.stringify(body),
                 headers: {
@@ -50,7 +50,7 @@
                 alert('Something went wrong.');
             }
         } else if (mode == 'edit') {
-            const response = await fetch(BASE_URL + '?endpoint=users/' + userId + '/edit', {
+            const response = await fetch(BASE_URL + 'users/' + userId + '/edit', {
                 method: 'PUT',
                 body: JSON.stringify(body),
                 headers: {

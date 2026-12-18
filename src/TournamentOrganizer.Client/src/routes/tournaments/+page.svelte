@@ -1,10 +1,9 @@
 <script lang="ts">
 	import type { SportResponseDTO, TournamentDTO } from "#lib/dtos.ts";
+	import { BASE_URL } from "#lib/shared.svelte.ts";
 	import type { User } from "#lib/types.ts";
 	import { goto } from "$app/navigation";
 	import { onMount } from "svelte";
-
-    const BASE_URL = 'http://localhost:5173/proxy?endpoint='
     
     let sports: SportResponseDTO[] = $state([]);
     let tournaments: TournamentDTO[] = $state([]);

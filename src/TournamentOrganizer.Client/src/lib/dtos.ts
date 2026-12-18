@@ -50,3 +50,16 @@ export type RegisterDTO = {
 	grade: number | null;
 	class: string | null;
 };
+
+export type TeamDTO = {
+	name: string;
+};
+
+export type TeamResponseDTO = {
+	id: string;
+	name: string;
+	createdOn: Date;
+	createdByUserId: string;
+	followableId: string | null;
+	active: boolean;
+};

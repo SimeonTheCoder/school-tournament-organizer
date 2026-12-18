@@ -1,6 +1,7 @@
+@import './font.scss';
+
 input,
 select {
-	font-family: 'Sofia Sans';
 	font-size: 16px;
 
 	padding-left: 20px;
@@ -28,5 +29,22 @@ select {
 	&[type='checkbox'] {
 		width: 20px;
 		height: 20px;
+	}
+}
+
+button {
+	border: 0px;
+	padding: 10px;
+	padding-top: 5px;
+	padding-bottom: 5px;
+	margin-right: 10px;
+	border-radius: 10px;
+
+	font-size: 16px;
+	cursor: pointer;
+
+	&.active {
+		background: black;
+		color: white;
 	}
 }

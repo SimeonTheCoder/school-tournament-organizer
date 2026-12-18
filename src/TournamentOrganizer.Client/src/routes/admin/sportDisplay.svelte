@@ -1,8 +1,7 @@
 <script lang="ts">
+	import { BASE_URL } from "#lib/shared.svelte.ts";
 	import type { Sport } from "#lib/types.ts";
 	import { onMount } from "svelte";
-
-    const BASE_URL: string = 'http://localhost:5173/proxy?endpoint=';
 
     let sports: Sport[] = $state([]);
 

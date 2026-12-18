@@ -15,7 +15,7 @@
                 <a href="/tournaments">Tournaments</a>
             </li>
             <li>
-                <a href="/news">News</a>
+                <a href="/teams">Teams</a>
             </li>
             <li>
                 <a href="/about">About</a>

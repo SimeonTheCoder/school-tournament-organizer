@@ -3,13 +3,12 @@
 	import { onMount } from "svelte";
 	import Form from "../../components/form.svelte";
 	import type { SportResponseDTO, TournamentCreateDTO } from "#lib/dtos.ts";
-
-    const BASE_URL: string = 'http://localhost:5173/proxy';
+	import { BASE_URL } from "#lib/shared.svelte.ts";
 
     let sports: SportResponseDTO[] = $state([]);
 
     async function fetchSports() {
-        sports = await fetch(BASE_URL + '?endpoint=sports').then(r => r.json());
+        sports = await fetch(BASE_URL + 'sports').then(r => r.json());
     }
 
     onMount(async () => {
@@ -27,7 +26,7 @@
             public: values.get('public')! as boolean
         };
 
-        const response = await fetch(BASE_URL + '?endpoint=tournaments/add', {
+        const response = await fetch(BASE_URL + 'tournaments/add', {
             method: 'POST',
             body: JSON.stringify(body),
             headers: {

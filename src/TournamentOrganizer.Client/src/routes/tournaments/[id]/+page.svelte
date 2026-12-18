@@ -3,6 +3,7 @@
 	import { BASE_URL } from "#lib/shared.svelte.ts";
 	import type { User } from "#lib/types.ts";
     import { page } from "$app/state";
+	import TeamDisplay from "../../teams/teamDisplay.svelte";
 
     const id = page.params.id;
 
@@ -19,20 +20,35 @@
 
 </script>
 
-{#await displayEntity then tournament}
-<h1>{tournament.title}</h1>
-<span>Added by {tournament.createdByUser.username}</span>
+<div>
+    {#await displayEntity then tournament}
+    <h1>{tournament.title}</h1>
+    <span>Added by {tournament.createdByUser.username}</span>
+
+    <br>
+
+    {#if tournament.start && tournament.end}
+        <span>{tournament.start.toDateString()} - {tournament.end.toDateString()}</span>
+    {/if}
+    {/await}
+</div>
 
 <br>
 
-{#if tournament.start && tournament.end}
-    <span>{tournament.start.toDateString()} - {tournament.end.toDateString()}</span>
-{/if}
-{/await}
+<h2>Join!</h2>
+
+<TeamDisplay allowJoin={true}></TeamDisplay>
+
 
 <style lang="scss">
     h1 {
         font-size: 36px;
         font-weight: 900;
+    }
+
+    div {
+        background-color: lighten(coral, 20%);
+        padding: 20px;
+        border-radius: 20px;
     }
 </style>

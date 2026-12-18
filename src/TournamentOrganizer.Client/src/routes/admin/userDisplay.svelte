@@ -2,8 +2,7 @@
 	import type { User } from "#lib/types.ts";
 	import { onMount } from "svelte";
 	import UserCreate from "./userCreate.svelte";
-
-    const BASE_URL: string = 'http://localhost:5173/proxy?endpoint=';
+	import { BASE_URL } from "#lib/shared.svelte.ts";
 
     let users: User[] = $state([]);
     let editing: boolean[] = $state([]);

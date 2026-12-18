@@ -28,6 +28,7 @@ public class Program
         builder.Services.AddScoped<IFollowableService, FollowableService>();
         builder.Services.AddScoped<ISportService, SportService>();
         builder.Services.AddScoped<ITournamentService, TournamentService>();
+        builder.Services.AddScoped<ITeamService, TeamService>();
         builder.Services.AddScoped<IUserService, UserService>();
         builder.Services.AddScoped<ITokenGenerator, TokenGenerator>();
         builder.Services.AddScoped<IAuthService, AuthService>();

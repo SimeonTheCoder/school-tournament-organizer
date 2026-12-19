@@ -5,6 +5,8 @@
 	import type { LayoutProps } from './$types';
 
 	import MainMenu from '../components/main-menu.svelte';
+	import Overlay from '../components/overlay.svelte';
+	import Notification from '../components/notification.svelte';
 
 	let { children }: LayoutProps = $props();
 </script>
@@ -20,6 +22,9 @@
 		{@render children()}
 	</article>
 </main>
+
+<Overlay></Overlay>
+<Notification></Notification>
 
 <style lang="scss">
 	@import "../styles/font.scss";

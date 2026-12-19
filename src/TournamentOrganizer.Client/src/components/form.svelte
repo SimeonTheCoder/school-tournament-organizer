@@ -99,6 +99,8 @@
         padding: 20px;
         border-radius: 20px;
         box-shadow: lightgray 0px 0px 100px 0px;
+
+        background-color: white;
     }
 
     .seperator {

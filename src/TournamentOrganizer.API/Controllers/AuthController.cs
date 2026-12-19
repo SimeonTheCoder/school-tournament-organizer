@@ -1,4 +1,5 @@
 using System.Security.Authentication;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using TournamentOrganizer.API.Models;
 using TournamentOrganizer.Core.Contracts;
@@ -48,6 +49,13 @@ public class AuthController : ControllerBase
         {
             return Unauthorized(ice.Message);
         }
+    }
+
+    [HttpGet("ping")]
+    [Authorize]
+    public async Task<IActionResult> Ping()
+    {
+        return Ok();
     }
 
     [HttpPost("create")]

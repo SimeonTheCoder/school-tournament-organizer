@@ -1,5 +1,7 @@
 <script lang="ts">
     import { notification } from "#lib/notification.ts";
+	import { fly } from "svelte/transition";
+	import Closable from "./closable.svelte";
 
     type NotificationProps = {
         title: string | null,
@@ -7,12 +9,27 @@
         color: string | null,
     };
 
-    let { title, subtitle = null, color = 'gray' }: NotificationProps = $derived($notification);
+    let timeout: number;
+
+    let { title, subtitle = null, color = 'gray' }: NotificationProps = $derived((() => {
+        timeout = setTimeout(() => {
+            title = null;
+            subtitle = null;
+        }, 10000);
+
+        return $notification;
+    })());
+
+    function close() {
+        title = null;
+        subtitle = null;
+        clearTimeout(timeout);
+    }
 </script>
 
 {#if title}
-<div id="block" style="background-color: {color};">
-    <div id="aligner">
+<div id="block" style="background-color: {color};" in:fly={{y: 200, duration: 500}} out:fly={{y: 200, duration: 500}}>
+    <div id="aligner" onclick={close}>
         <h1>{title}</h1>
         <button onclick={close}>X</button>
     </div>

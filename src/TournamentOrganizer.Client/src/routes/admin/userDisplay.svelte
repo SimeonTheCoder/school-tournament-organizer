@@ -3,6 +3,9 @@
 	import { onMount } from "svelte";
 	import UserCreate from "./userCreate.svelte";
 	import { BASE_URL } from "#lib/shared.svelte.ts";
+	import RequestOverlay from "../../components/requestOverlay.svelte";
+	import Closable from "../../components/closable.svelte";
+	import { overlay } from "#lib/overlay.ts";
 
     let users: User[] = $state([]);
     let editing: boolean[] = $state([]);
@@ -16,6 +19,11 @@
     });
 
     const possibleRoles: string[] = ['Student', 'Teacher', 'Parent', 'Admin'];
+
+    function close(id: string) {
+        editing[users.indexOf(users.find(u => u.id == id)!)] = false;
+        $overlay.children = null;
+    }
 </script>
 
 <h1>Users</h1>
@@ -41,7 +49,11 @@
             </span>
             <button onclick={() => {editing[i] = !editing[i]}}>✏️</button>
             {#if editing[i]}
-            <UserCreate mode='edit' userId={user.id}></UserCreate>
+            <RequestOverlay>
+                <Closable title="Edit User" close={() => {close(user.id)}}>
+                    <UserCreate mode='edit' userId={user.id}></UserCreate>
+                </Closable>
+            </RequestOverlay>
             {/if}
         </div>
     {/each}

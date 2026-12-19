@@ -1,6 +1,7 @@
 <script lang="ts">
 	import type { LoginDTO } from "#lib/dtos.ts";
     import * as fields from "#lib/formTypes.ts";
+	import { requestNotification } from "#lib/notification.ts";
     import { BASE_URL, user } from "#lib/shared.svelte.ts";
 	import type { User } from "#lib/types.ts";
     import { goto } from "$app/navigation";
@@ -12,14 +13,21 @@
             password: values.get('password')! as string
         };
 
-        const responseUser: User = await fetch(BASE_URL + 'auth/login', {
+        const response = await fetch(BASE_URL + 'auth/login', {
             method: 'POST',
             body: JSON.stringify(body),
             headers: {
                 'Content-Type': 'application/json',
                 'Access-Control-Allow-Origin': BASE_URL
             }
-        }).then(r => r.json());
+        });
+
+        if (response.status != 200) {
+            requestNotification("Login failed", null, "darkred");
+            return;
+        }
+
+        const responseUser: User = await response.json();
 
         $user = responseUser;
         goto('/');

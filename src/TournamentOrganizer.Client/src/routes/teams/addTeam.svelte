@@ -3,6 +3,7 @@
 	import { text } from "#lib/formTypes.ts";
 	import { requestNotification } from "#lib/notification.ts";
 	import { BASE_URL } from "#lib/shared.svelte.ts";
+	import Closable from "../../components/closable.svelte";
 	import Form from "../../components/form.svelte";
 
     let { close } = $props();
@@ -31,40 +32,6 @@
     }
 </script>
 
-<div id="container">
-    <div id="aligner">
-        <h1>Add Team</h1>
-        <button onclick={close}>Cancel</button>
-    </div>
+<Closable title="Add Team" close={close}>
     <Form fields={[text('name', 'Name')]} order='lis' submitName='Create Team' onSubmit={submit}></Form>
-</div>
-
-<style lang="scss">
-    @import "../../styles/form.scss";
-
-    #container {
-        background-color: white;
-        padding: 20px;
-        border-radius: 20px;
-
-        position: relative;
-    }
-
-    #aligner {
-        display: flex;
-        justify-content: space-between;
-        align-items: center;
-
-        button {
-            max-height: 4ch;
-            margin-right: 0px;
-        }
-
-        h1 {
-            margin-top: 0;
-            margin-bottom: 0;
-        }
-
-        margin-bottom: 10px;
-    }
-</style>
+</Closable>

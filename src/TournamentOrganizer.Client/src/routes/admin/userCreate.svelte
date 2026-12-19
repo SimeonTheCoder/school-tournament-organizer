@@ -69,7 +69,9 @@
 </script>
 
 <section>
-    <h1>{mode == 'create' ? 'Create' : 'Edit'} User</h1>
+    {#if mode != 'edit'}
+        <h1>Create User</h1>
+    {/if}
 
     <Form fields={[
         text('firstName', 'First Name'),

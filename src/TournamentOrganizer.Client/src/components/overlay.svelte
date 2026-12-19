@@ -1,14 +1,15 @@
 <script lang="ts">
 	import { overlay } from "#lib/overlay.ts";
 	import type { Snippet } from "svelte";
+	import { fade } from "svelte/transition";
 
     let children: Snippet | null = $derived($overlay.children);
 </script>
 
 {#if children}
-    <div id="bg"></div>
+    <div id="bg" in:fade={{duration: 200}} out:fade={{duration: 200}}></div>
 
-    <div id="content">
+    <div id="content" in:fade={{duration: 200}} out:fade={{duration: 200}}>
         {@render children()}
     </div>
 {/if}

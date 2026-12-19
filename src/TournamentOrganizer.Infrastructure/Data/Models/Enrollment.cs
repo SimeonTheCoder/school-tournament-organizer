@@ -23,5 +23,5 @@ public class Enrollment
     public DateTime On {get; set;}
 
     [Required]
-    public bool Active {get; set;}
+    public bool Active {get; set;} = true;
 }

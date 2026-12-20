@@ -1,27 +1,19 @@
 <script lang="ts">
-	import SportAdd from "./sportAdd.svelte";
 	import SportDisplay from "./sportDisplay.svelte";
 	import TournamentAdd from "./tournamentAdd.svelte";
-	import UserCreate from "./userCreate.svelte";
-    import UserDisplay from "./userDisplay.svelte";
+    import UserView from "./userView.svelte";
 
-    let mode = $state('userDisplay');
+    let mode = $state('users');
 </script>
 
-<button class={{tabButton: true, selected: mode == 'userDisplay'}} onclick={() => {mode = 'userDisplay'}}>Manage Users</button>
-<button class={{tabButton: true, selected: mode == 'createUser'}} onclick={() => {mode = 'createUser'}}>Add User</button>
+<button class={{tabButton: true, selected: mode == 'users'}} onclick={() => {mode = 'users'}}>Manage Users</button>
 <button class={{tabButton: true, selected: mode == 'sportDisplay'}} onclick={() => {mode = 'sportDisplay'}}>Manage Sports</button>
-<button class={{tabButton: true, selected: mode == 'sportAdd'}} onclick={() => {mode = 'sportAdd'}}>Add Sport</button>
 <button class={{tabButton: true, selected: mode == 'tournamentAdd'}} onclick={() => {mode = 'tournamentAdd'}}>Add Tournament</button>
 
-{#if mode == 'userDisplay'}
-    <UserDisplay></UserDisplay>
-{:else if mode == 'createUser'}
-    <UserCreate mode='create' userId={null}></UserCreate>
+{#if mode == 'users'}
+    <UserView></UserView>
 {:else if mode == 'sportDisplay'}
     <SportDisplay></SportDisplay>
-{:else if mode == 'sportAdd'}
-    <SportAdd></SportAdd>
 {:else if mode == 'tournamentAdd'}
     <TournamentAdd></TournamentAdd>
 {/if}

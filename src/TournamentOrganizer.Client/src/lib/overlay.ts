@@ -8,3 +8,7 @@ type OverlayType = {
 export let overlay = writable<OverlayType>({
 	children: null,
 });
+
+export function killOverlay() {
+	overlay.set({ children: null });
+}

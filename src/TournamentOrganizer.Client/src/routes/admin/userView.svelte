@@ -5,10 +5,11 @@
 	import { BASE_URL } from "#lib/shared.svelte.ts";
 	import RequestOverlay from "../../components/requestOverlay.svelte";
 	import Closable from "../../components/closable.svelte";
-	import { overlay } from "#lib/overlay.ts";
+	import { killOverlay } from "#lib/overlay.ts";
 
     let users: User[] = $state([]);
     let editing: boolean[] = $state([]);
+    let createMode: boolean = $state(false);
 
     onMount(async () => {
         users = await fetch(BASE_URL + 'users', {
@@ -20,13 +21,30 @@
 
     const possibleRoles: string[] = ['Student', 'Teacher', 'Parent', 'Admin'];
 
-    function close(id: string) {
+    function closeEdit(id: string) {
         editing[users.indexOf(users.find(u => u.id == id)!)] = false;
-        $overlay.children = null;
+        killOverlay();
+    }
+
+    function closeCreate() {
+        createMode = false;
+        killOverlay();
     }
 </script>
 
 <h1>Users</h1>
+
+<button onclick={() => {createMode = true}}>Create User</button>
+
+{#if createMode}
+    <RequestOverlay>
+        <Closable title="Create User" close={closeCreate}>
+            <UserCreate mode="create" userId={null} close={closeCreate}></UserCreate>
+        </Closable>
+    </RequestOverlay>
+{/if}
+
+<br><br>
 
 <div class="table">
     <div class="row">
@@ -50,8 +68,8 @@
             <button onclick={() => {editing[i] = !editing[i]}}>✏️</button>
             {#if editing[i]}
             <RequestOverlay>
-                <Closable title="Edit User" close={() => {close(user.id)}}>
-                    <UserCreate mode='edit' userId={user.id}></UserCreate>
+                <Closable title="Edit User" close={() => {closeEdit(user.id)}}>
+                    <UserCreate mode='edit' userId={user.id} close={() => {closeEdit(user.id)}}></UserCreate>
                 </Closable>
             </RequestOverlay>
             {/if}

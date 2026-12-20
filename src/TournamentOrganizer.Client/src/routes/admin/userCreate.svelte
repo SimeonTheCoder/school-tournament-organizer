@@ -3,15 +3,17 @@
     import type { RegisterDTO } from "#lib/dtos.ts";
 	import Form from "../../components/form.svelte";
 	import { BASE_URL } from "#lib/shared.svelte.ts";
+	import { errorNotification, successNotification } from "#lib/notification.ts";
 
     const ROLES: string[] = ['Student', 'Teacher', 'Parent', 'Admin'];
 
     type UserCreateProps = {
         mode: 'create' | 'edit',
-        userId: string | null
+        userId: string | null,
+        close: () => void
     };
 
-    let { mode, userId }: UserCreateProps = $props();
+    let { mode, userId, close }: UserCreateProps = $props();
 
     async function submit(values: Map<string, any>) {
         const currRoles = [];
@@ -32,8 +34,6 @@
             class: !values.get('class') ? null : values.get('class')! as string
         };
 
-        console.log(body);
-
         if (mode == 'create') {
             const response = await fetch(BASE_URL + 'auth/create', {
                 method: 'POST',
@@ -45,9 +45,9 @@
             });
 
             if (response.status == 201) {
-                alert('User created!');
+                successNotification('User created!');
             } else {
-                alert('Something went wrong.');
+                errorNotification('Something went wrong.');
             }
         } else if (mode == 'edit') {
             const response = await fetch(BASE_URL + 'users/' + userId + '/edit', {
@@ -60,19 +60,17 @@
             });
 
             if (response.status == 200) {
-                alert('User edited!');
+                successNotification('User edited!');
             } else {
-                alert('Something went wrong.');
+                errorNotification('Something went wrong.');
             }
         }
+
+        close();
     }
 </script>
 
 <section>
-    {#if mode != 'edit'}
-        <h1>Create User</h1>
-    {/if}
-
     <Form fields={[
         text('firstName', 'First Name'),
         text('lastName', 'Last Name'),

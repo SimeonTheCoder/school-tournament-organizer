@@ -24,3 +24,17 @@ export function requestNotification(
 		color: color,
 	});
 }
+
+export function successNotification(
+	title: string,
+	subtitle: string | null = null,
+) {
+	requestNotification(title, subtitle, 'darkgreen');
+}
+
+export function errorNotification(
+	title: string,
+	subtitle: string | null = null,
+) {
+	requestNotification(title, subtitle, 'darkred');
+}

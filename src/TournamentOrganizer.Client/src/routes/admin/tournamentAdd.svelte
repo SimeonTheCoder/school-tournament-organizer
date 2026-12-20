@@ -4,6 +4,7 @@
 	import Form from "../../components/form.svelte";
 	import type { SportResponseDTO, TournamentCreateDTO } from "#lib/dtos.ts";
 	import { BASE_URL } from "#lib/shared.svelte.ts";
+	import { errorNotification, successNotification } from "#lib/notification.ts";
 
     let sports: SportResponseDTO[] = $state([]);
 
@@ -36,9 +37,9 @@
         });
 
         if (response.status == 201) {
-            alert('Tournament created!');
+            successNotification('Tournament created!');
         } else {
-            alert('Something went wrong.');
+            errorNotification('Something went wrong.');
         }
     }
 </script>

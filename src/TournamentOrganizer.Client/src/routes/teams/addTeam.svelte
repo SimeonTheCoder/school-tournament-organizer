@@ -1,7 +1,7 @@
 <script lang="ts">
 	import type { TeamDTO } from "#lib/dtos.ts";
 	import { text } from "#lib/formTypes.ts";
-	import { requestNotification } from "#lib/notification.ts";
+	import { errorNotification, requestNotification, successNotification } from "#lib/notification.ts";
 	import { BASE_URL } from "#lib/shared.svelte.ts";
 	import Closable from "../../components/closable.svelte";
 	import Form from "../../components/form.svelte";
@@ -25,9 +25,9 @@
         close();
 
         if (response.status == 201) {
-            requestNotification("Team created successfully!", null, 'darkgreen');
+            successNotification("Team created successfully!");
         } else {
-            requestNotification("Couldn't add team.", 'Something went wrong.', 'darkred');
+            errorNotification("Couldn't add team.", 'Something went wrong.');
         }
     }
 </script>

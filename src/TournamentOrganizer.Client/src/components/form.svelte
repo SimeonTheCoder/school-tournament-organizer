@@ -5,10 +5,23 @@
         fields: (Field | Select)[],
         submitName: string,
         onSubmit: (values: Map<string, any>) => {},
-        order: string
+        order: string,
+        editMode: boolean,
+        formData: Map<string, any> | null
     };
     
-    const { fields, order, submitName, onSubmit }: FormProps = $props();
+    const { fields, order, submitName, onSubmit, editMode, formData = null }: FormProps = $props();
+
+    let values: Map<string, any> = new Map();
+
+    let valueArr: any[] = $derived((() => {
+        const arr = [];
+        for (let i = 0; i < fields.length; i ++) arr.push(null);
+
+        return arr;
+    })());
+
+    $inspect(formData);
 
     const toAdd = $derived((() => {
         const arr = [];
@@ -23,6 +36,7 @@
                     type: order[i],
                     field: {name: '', type: '', label: ''},
                     index: 0,
+                    value: submitName
                 });
 
                 continue;
@@ -30,21 +44,17 @@
 
             const index = (order[i] == 'l') ? labelCounter++ : inputCounter++;
 
+            if (editMode && !fields[index].editModeEnabled) continue;
+
+            if (editMode && formData!.has(fields[index].name))
+                valueArr[index] = formData!.get(fields[index].name);
+
             arr.push({
                 type: order[i],
                 field: fields[index],
                 index: index
             });
         }
-
-        return arr;
-    })());
-
-    let values: Map<string, any> = new Map();
-
-    let valueArr: any[] = $derived((() => {
-        const arr = [];
-        for (let i = 0; i < fields.length; i ++) arr.push(null);
 
         return arr;
     })());

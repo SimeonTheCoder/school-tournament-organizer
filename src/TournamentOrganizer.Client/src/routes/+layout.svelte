@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { user } from '#lib/shared.svelte.ts';
+	import { user, validateSessionAndKill } from '#lib/shared.svelte.ts';
 
 	import favicon from '#lib/assets/favicon.svg';
 	import type { LayoutProps } from './$types';

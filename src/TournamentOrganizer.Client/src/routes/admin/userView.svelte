@@ -8,27 +8,46 @@
 	import { killOverlay } from "#lib/overlay.ts";
 
     let users: User[] = $state([]);
-    let editing: boolean[] = $state([]);
+    
+    let editMode: boolean = $state(false);
+    let editId: string = $state('');
+
     let createMode: boolean = $state(false);
 
-    onMount(async () => {
+    async function fetchUsers() {
         users = await fetch(BASE_URL + 'users', {
             credentials: 'include'
         }).then(r => r.json());
 
-        editing = users.map(u => false);
+        editMode = false;
+        editId = '';
+    }
+
+    onMount(async () => {
+        await fetchUsers();
     });
 
     const possibleRoles: string[] = ['Student', 'Teacher', 'Parent', 'Admin'];
 
-    function closeEdit(id: string) {
-        editing[users.indexOf(users.find(u => u.id == id)!)] = false;
+    async function closeEdit() {
+        editMode = false;
+        editId = '';
+        
         killOverlay();
+
+        await fetchUsers();
     }
 
-    function closeCreate() {
+    async function closeCreate() {
         createMode = false;
         killOverlay();
+
+        await fetchUsers();
+    }
+
+    function requestUserEdit(id: string) {
+        editMode = true;
+        editId = id;
     }
 </script>
 
@@ -39,7 +58,7 @@
 {#if createMode}
     <RequestOverlay>
         <Closable title="Create User" close={closeCreate}>
-            <UserCreate mode="create" userId={null} close={closeCreate}></UserCreate>
+            <UserCreate isEditMode={false} userId={null} close={closeCreate}></UserCreate>
         </Closable>
     </RequestOverlay>
 {/if}
@@ -65,11 +84,11 @@
                 <button class={{ roleButton: true, active: user.roles.includes(role) }}>{role}</button>
                 {/each}
             </span>
-            <button onclick={() => {editing[i] = !editing[i]}}>✏️</button>
-            {#if editing[i]}
+            <button onclick={() => {requestUserEdit(user.id)}}>✏️</button>
+            {#if editMode && editId == user.id}
             <RequestOverlay>
-                <Closable title="Edit User" close={() => {closeEdit(user.id)}}>
-                    <UserCreate mode='edit' userId={user.id} close={() => {closeEdit(user.id)}}></UserCreate>
+                <Closable title="Edit User" close={closeEdit}>
+                    <UserCreate isEditMode={true} userId={user.id} close={closeEdit}></UserCreate>
                 </Closable>
             </RequestOverlay>
             {/if}

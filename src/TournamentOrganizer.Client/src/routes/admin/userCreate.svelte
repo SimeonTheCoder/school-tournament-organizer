@@ -4,16 +4,29 @@
 	import Form from "../../components/form.svelte";
 	import { BASE_URL } from "#lib/shared.svelte.ts";
 	import { errorNotification, successNotification } from "#lib/notification.ts";
+	import type { User } from "#lib/types.ts";
 
     const ROLES: string[] = ['Student', 'Teacher', 'Parent', 'Admin'];
 
     type UserCreateProps = {
-        mode: 'create' | 'edit',
+        isEditMode: boolean,
         userId: string | null,
         close: () => void
     };
 
-    let { mode, userId, close }: UserCreateProps = $props();
+    let { isEditMode, userId, close }: UserCreateProps = $props();
+
+    let formDataEditMode = $derived((async () => {
+        if (!isEditMode) return null;
+
+        const user: User = await fetch(BASE_URL + 'users/' + userId).then(r => r.json());
+        const data = new Map<string, any>();
+
+        for (let key in user)
+            data.set(key, (user as any)[key]);
+
+        return data;
+    })());
 
     async function submit(values: Map<string, any>) {
         const currRoles = [];
@@ -34,7 +47,7 @@
             class: !values.get('class') ? null : values.get('class')! as string
         };
 
-        if (mode == 'create') {
+        if (!isEditMode) {
             const response = await fetch(BASE_URL + 'auth/create', {
                 method: 'POST',
                 body: JSON.stringify(body),
@@ -49,7 +62,7 @@
             } else {
                 errorNotification('Something went wrong.');
             }
-        } else if (mode == 'edit') {
+        } else {
             const response = await fetch(BASE_URL + 'users/' + userId + '/edit', {
                 method: 'PUT',
                 body: JSON.stringify(body),
@@ -71,7 +84,8 @@
 </script>
 
 <section>
-    <Form fields={[
+    {#await formDataEditMode then formDataEditMode}
+    <Form editMode={isEditMode} fields={[
         text('firstName', 'First Name'),
         text('lastName', 'Last Name'),
         text('nickname', 'Nickname'),
@@ -84,5 +98,11 @@
         checkbox('isTeacher', 'Has Teacher Access'),
         checkbox('isParent', 'Has Parent Access'),
         checkbox('isAdmin', 'Has Admin Access'),
-    ]} order='lliili li llii lili lililili s' submitName={(mode == 'create' ? 'Create' : 'Edit') + ' User'} onSubmit={submit}></Form>
+    ]}
+    order='lliili li llii lili lililili s'
+    submitName={(!isEditMode ? 'Create' : 'Edit') + ' User'}
+    formData={formDataEditMode}
+    onSubmit={submit}>
+    </Form>
+    {/await}
 </section>

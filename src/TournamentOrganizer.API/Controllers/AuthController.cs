@@ -52,10 +52,18 @@ public class AuthController : ControllerBase
     }
 
     [HttpGet("ping")]
-    [Authorize]
+    [Authorize(Roles = "Admin,Student,Teacher,Parent")]
     public async Task<IActionResult> Ping()
     {
         return Ok();
+    }
+
+    [HttpGet("ping/{role}")]
+    [Authorize]
+    public async Task<IActionResult> CheckRole(string role)
+    {
+        if (HttpContext.User.IsInRole(role)) return Ok();
+        return Unauthorized("No role");
     }
 
     [HttpPost("create")]

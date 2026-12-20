@@ -1,6 +1,7 @@
 import { browser } from '$app/env';
 import { get, writable } from 'svelte/store';
 import type { User } from './types';
+import { errorNotification } from './notification';
 
 export const BASE_URL: string = 'http://localhost:5173/proxy?endpoint=';
 export let user = writable<User | null>(null);
@@ -9,24 +10,42 @@ let interval: number = -1;
 
 await readFromLocalStorage();
 
-async function isValidSession() {
-	try {
-		const ping = await fetch(BASE_URL + 'auth/ping', {
-			method: 'POST',
-		});
+async function isValidSession(role: string = '') {
+	const ping = await fetch(
+		BASE_URL + 'auth/ping' + (role != '' ? '/' + role : ''),
+		{
+			method: 'GET',
+		},
+	);
 
-		return true;
-	} catch (e) {
-		return false;
-	}
+	return { valid: ping.status == 200, message: await ping.text() };
 }
 
-function killSession() {
+function killSession(reason: string = '') {
 	user.set(null);
-	localStorage.setItem('userSession', JSON.stringify(null));
 
 	if (!browser) return;
+
+	localStorage.setItem('userSession', JSON.stringify(null));
+
+	if (reason == '') {
+		errorNotification('Your session has expired', 'Please log in');
+	} else {
+		errorNotification(`You don't have permission to access this page!`);
+	}
+
 	if (interval && interval != -1) clearInterval(interval);
+}
+
+export async function validateSessionAndKill(role: string = '') {
+	const res = await isValidSession(role);
+
+	if (!res.valid) {
+		killSession(res.message);
+		return false;
+	}
+
+	return true;
 }
 
 async function readFromLocalStorage() {
@@ -38,13 +57,17 @@ async function readFromLocalStorage() {
 	const userSession: User = JSON.parse(storedUserSession);
 	user.set(userSession);
 
-	if (!(await isValidSession())) {
-		killSession();
+	const pingResult = await isValidSession();
+
+	if (!pingResult.valid) {
+		killSession(pingResult.message);
 	} else {
 		if (!browser) return;
 
+		const res = await isValidSession();
+
 		interval = setInterval(async () => {
-			if (!(await isValidSession())) killSession();
+			if (!res.valid) killSession(res.message);
 		}, 120_000);
 	}
 }

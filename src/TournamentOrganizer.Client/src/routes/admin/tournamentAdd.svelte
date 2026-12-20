@@ -46,9 +46,9 @@
 
 <h1>Add Tournament</h1>
 
-<Form fields={[
+<Form editMode={false} fields={[
     text('title', 'Title'),
-    {name: 'sport', label: 'Sport', options: sports.map(s => s.name)},
+    {name: 'sport', label: 'Sport', options: sports.map(s => s.name), value: null, editModeEnabled: true},
     {name: 'tournamentFormat', label: 'Tournament Format', options: [
         'SingleElimination',
         'DoubleElimination',
@@ -56,7 +56,7 @@
         'Swiss',
         'GroupStageElimination',
         'Custom'
-    ]},
+    ], value: null, editModeEnabled: true},
     date('start', 'Start'),
     date('end', 'End'),
     number('capacity', 'Capacity'),

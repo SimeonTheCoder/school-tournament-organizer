@@ -6,9 +6,21 @@ import { errorNotification } from './notification';
 export const BASE_URL: string = 'http://localhost:5173/proxy?endpoint=';
 export let user = writable<User | null>(null);
 
+export let theme = writable<string>('');
+
 let interval: number = -1;
 
+readThemeFromLocalStorage();
 await readFromLocalStorage();
+
+function readThemeFromLocalStorage() {
+	if (!browser) return;
+
+	let val = localStorage.getItem('theme');
+
+	if (val) theme.set(val);
+	else localStorage.setItem('theme', '');
+}
 
 async function isValidSession(role: string = '') {
 	const ping = await fetch(
@@ -52,7 +64,7 @@ async function readFromLocalStorage() {
 	if (!browser) return;
 
 	const storedUserSession = localStorage.getItem('userSession');
-	if (!storedUserSession) return;
+	if (!storedUserSession || storedUserSession == 'null') return;
 
 	const userSession: User = JSON.parse(storedUserSession);
 	user.set(userSession);
@@ -81,4 +93,9 @@ user.subscribe(() => {
 	}
 
 	localStorage.setItem('userSession', JSON.stringify(get(user)));
+});
+
+theme.subscribe(() => {
+	if (!browser) return;
+	localStorage.setItem('theme', get(theme));
 });

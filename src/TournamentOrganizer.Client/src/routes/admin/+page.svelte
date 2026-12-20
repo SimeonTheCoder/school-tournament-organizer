@@ -29,20 +29,24 @@
 
 <style lang="scss">
     @import "../../styles/font.scss";
+    @import "../../styles/theme.scss";
 
     .tabButton {
         padding: 20px;
         border: 0px;
-        border-bottom: 1px solid lightgray;
+        border-bottom: 1px solid var(--gray-l);
         background-color: transparent;
         font-size: 20px;
 
+        color: var(--fg);
+        background: var(--bg);
+
         &:hover {
-            background-color: coral;
+            background-color: var(--accent);
         }
 
         &.selected {
-            background-color: lighten(coral, 20%);
+            background-color: var(--accent-l20);
             font-weight: 800;
         }
     }

@@ -95,6 +95,7 @@
 
 <style lang="scss">
     @import "../styles/form.scss";
+    @import "../styles/theme.scss";
 
     div {
         display: grid;
@@ -105,17 +106,17 @@
 
         grid-template-columns: auto auto;
 
-        border: 1px solid lightgray;
+        border: 1px solid var(--gray-l);
         padding: 20px;
         border-radius: 20px;
-        box-shadow: lightgray 0px 0px 100px 0px;
+        box-shadow: var(--gray-l) 0px 0px 100px 0px;
 
-        background-color: white;
+        background-color: var(--bg);
     }
 
     .seperator {
         width: calc(200% + 20px);
-        border-top: 1px solid lightgray;
+        border-top: 1px solid var(--gray-l);
         padding: unset;
         margin-bottom: 20px;
     }

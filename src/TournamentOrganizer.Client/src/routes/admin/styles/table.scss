@@ -16,8 +16,8 @@
 	.column-name {
 		font-weight: 900;
 		font-size: 20px;
-		background: lighten(coral, 20%);
-		color: black;
+		background: var(--accent-l20);
+		color: var(--fg);
 
 		&:nth-child(1 of .column-name) {
 			padding-left: 20px;
@@ -31,15 +31,14 @@
 	}
 
 	&.alternative {
-		$accent-light: lighten(coral, 30%);
+		--accent-light: var(--accent-l30);
 
 		background: linear-gradient(
 			90deg,
 			transparent 0%,
-			$accent-light 50%,
+			var(--accent-light) 50%,
 			transparent 100%
 		);
-		// background: lighten(coral, 32%);
 	}
 }
 
@@ -51,8 +50,11 @@
 	margin-right: 10px;
 	border-radius: 10px;
 
+	background: var(--gray-l);
+	color: var(--bg);
+
 	&.active {
-		background: black;
-		color: white;
+		background: var(--gray);
+		color: var(--accent-l20);
 	}
 }

@@ -14,7 +14,7 @@
     @import "../styles/form.scss";
 
     #container {
-        background-color: white;
+        background-color: var(--bg);
         padding: 20px;
         border-radius: 20px;
 

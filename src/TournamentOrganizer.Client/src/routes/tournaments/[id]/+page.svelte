@@ -41,13 +41,15 @@
 
 
 <style lang="scss">
+    @import "../../../styles/theme.scss";
+
     h1 {
         font-size: 36px;
         font-weight: 900;
     }
 
     div {
-        background-color: lighten(coral, 20%);
+        background-color: var(--accent-l20);
         padding: 20px;
         border-radius: 20px;
     }

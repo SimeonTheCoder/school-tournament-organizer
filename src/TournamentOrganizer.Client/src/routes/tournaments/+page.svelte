@@ -63,6 +63,8 @@
 {/await}
 
 <style lang="scss">
+    @import "../../styles/theme.scss";
+
     @property --angle {
         syntax: '<angle>';
         inherits: false;
@@ -70,10 +72,11 @@
     }
 
     div {
-        $color1: lighten(coral, 32%);
-        $color2: lighten(coral, 20%);
+        $color1: var(--accent-l30);
+        $color2: var(--accent-l20);
 
         background: linear-gradient(var(--angle), $color1 50%, $color2 100%);
+        color: var(--fg);
 
         padding: 20px;
         margin-bottom: 20px;
@@ -86,12 +89,12 @@
         h2 {
             font-size: 36px;
             margin-top: -5px;
-            color: coral;
+            color: var(--accent);
         }
 
         a {
             text-decoration: none;
-            color: darken(coral, 30%);
+            color: var(--accent-d30);
             font-weight: 900;
             transition: all 0.1s;
         }

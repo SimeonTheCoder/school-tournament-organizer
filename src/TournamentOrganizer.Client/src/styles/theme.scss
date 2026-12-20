@@ -1,0 +1,43 @@
+@use 'sass:list';
+
+:root {
+	$accent-base: coral;
+
+	$black: color-mix(in oklab, $accent-base 20%, black 80%);
+	$white: white;
+
+	--fg: #{$black};
+	--fg-2: color-mix(in oklab, var(--fg) 90%, #{$white} 10%);
+
+	--bg: #{$white};
+	--bg-2: color-mix(in oklab, var(--bg) 90%, #{$black} 10%);
+
+	--accent: #{$accent-base};
+	--accent-l20: color-mix(in oklab, var(--accent) 40%, #{$white} 60%);
+	--accent-l30: color-mix(in oklab, var(--accent) 20%, #{$white} 80%);
+	--accent-d30: color-mix(in oklab, var(--accent) 70%, #{$black} 30%);
+
+	--gray: gray;
+	--gray-l: lightgray;
+
+	//Sizes
+	$size-1: 20px !global;
+	$size-2: 36px !global;
+
+	&.dark {
+		--fg: #{$white};
+		--fg-2: color-mix(in oklab, var(--fg) 90%, #{$black} 10%);
+
+		--bg: #{$black};
+		--bg-2: color-mix(in oklab, var(--bg) 90%, var(--accent) 10%);
+
+		--accent: #{$accent-base};
+
+		--accent-l20: color-mix(in oklab, var(--accent) 40%, #{$black} 60%);
+		--accent-l30: color-mix(in oklab, var(--accent) 10%, #{$black} 90%);
+		--accent-d30: color-mix(in oklab, var(--accent) 40%, #{$white} 60%);
+
+		--gray: gray;
+		--gray-l: var(--accent-l20);
+	}
+}

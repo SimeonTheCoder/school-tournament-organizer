@@ -49,7 +49,7 @@
     @import "../../styles/form.scss";
 
     .team {
-        border: 1px solid lightgray;
+        border: 1px solid var(--gray-l);
         padding: 20px;
         border-radius: 20px;
 
@@ -57,7 +57,7 @@
             margin-top: 0px;
         }
 
-        background-color: white;
+        background-color: var(--bg);
     }
 
     #team-container {

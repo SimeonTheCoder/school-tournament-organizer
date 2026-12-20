@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { user, validateSessionAndKill } from '#lib/shared.svelte.ts';
+	import { theme, user, validateSessionAndKill } from '#lib/shared.svelte.ts';
 
 	import favicon from '#lib/assets/favicon.svg';
 	import type { LayoutProps } from './$types';
@@ -7,8 +7,21 @@
 	import MainMenu from '../components/main-menu.svelte';
 	import Overlay from '../components/overlay.svelte';
 	import Notification from '../components/notification.svelte';
+	import { onMount } from 'svelte';
+	import { browser } from '$app/env';
 
 	let { children }: LayoutProps = $props();
+
+	theme.subscribe(() => {
+		if (!browser) return;
+
+		document.querySelector(':root')?.classList.remove('dark');
+		document.querySelector(':root')?.classList.add($theme);
+	})
+
+	onMount(() => {
+		document.querySelector(':root')?.classList.add($theme);
+	})
 </script>
 
 <svelte:head>
@@ -27,8 +40,14 @@
 <Notification></Notification>
 
 <style lang="scss">
+	@import "../styles/theme.scss";
 	@import "../styles/font.scss";
 	@import "../styles/form.scss";
+
+	:global(body) {
+		background-color: var(--bg);
+		color: var(--fg);
+	}
 
 	article {
 		margin-top: 20px;
@@ -40,5 +59,8 @@
         justify-content: center;
         flex-direction: column;
         align-items: center;
+
+		background-color: var(--bg);
+		color: var(--fg);
     }
 </style>

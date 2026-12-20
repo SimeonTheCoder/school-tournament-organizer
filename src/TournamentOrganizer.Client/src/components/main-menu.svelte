@@ -1,5 +1,5 @@
 <script lang="ts">
-    import { user } from "#lib/shared.svelte.ts";
+    import { theme, user } from "#lib/shared.svelte.ts";
 </script>
 
 <nav>
@@ -36,18 +36,21 @@
                 {/if}
             </li>
         </div>
+        <button style="background: transparent; border: none;" onclick={() => {
+            $theme = (($theme == 'light') ? 'dark' : 'light');
+        }}>
+        {#if $theme == 'dark'}
+            🌙
+        {:else if $theme == 'light'}
+            ☀️
+        {/if}
+        </button>
     </ul>
 </nav>
 
 <style lang="scss">
-    $bg: white;
-    $fg: black;
-    $accent: orange;
-
-    $size-1: 20px;
-    $size-2: 36px;
-
     @import "../styles/font.scss";
+    @import "../styles/theme.scss";
 
     nav {
         border-radius: $size-1;
@@ -57,8 +60,8 @@
         justify-content: center;
         align-items: center;
 
-        background-color: $fg;
-        color: $bg;
+        background-color: var(--bg-2);
+        color: var(--fg);
 
         ul {
             display: flex;
@@ -78,7 +81,7 @@
                 }
 
                 &:hover {
-                    color: $accent;
+                    color: var(--accent);
                     transition: all 0.2s;
                 }
 

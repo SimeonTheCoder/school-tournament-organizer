@@ -4,7 +4,7 @@
 .row {
 	display: grid;
 	align-items: center;
-	grid-template-columns: 25% 25% 20% 25% 5%;
+	grid-template-columns: 25% 25% 20% 30% 5% 5%;
 	row-gap: 5px;
 
 	border-radius: 20px;
@@ -19,14 +19,25 @@
 		background: var(--accent-l20);
 		color: var(--fg);
 
+		min-height: 3ch;
+		display: flex;
+		align-items: center;
+
 		&:nth-child(1 of .column-name) {
+			margin-left: -10px;
 			padding-left: 20px;
 			border-radius: 20px 0px 0px 20px;
 		}
 
 		&:nth-last-child(1 of .column-name) {
+			margin-left: -10px;
+			width: 100%;
 			padding-right: 20px;
 			border-radius: 0px 20px 20px 0px;
+
+			.roleButton {
+				width: 100%;
+			}
 		}
 	}
 
@@ -42,12 +53,25 @@
 	}
 }
 
+.iconButton {
+	background: none;
+	padding: 16px;
+	margin: 0;
+	width: fit-content;
+
+	transition: all 0.2s;
+
+	&:hover {
+		box-shadow: inset var(--gray-l) 0px 5px 5px 0px;
+		transition: all 0.2s;
+	}
+}
+
 .roleButton {
 	border: 0px;
 	padding: 10px;
 	padding-top: 5px;
 	padding-bottom: 5px;
-	margin-right: 10px;
 	border-radius: 10px;
 
 	background: var(--gray-l);

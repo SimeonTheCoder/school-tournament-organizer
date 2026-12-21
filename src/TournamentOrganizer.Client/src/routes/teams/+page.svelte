@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { overlay } from "#lib/overlay.ts";
+	import { killOverlay } from "#lib/overlay.ts";
     import { user } from "#lib/shared.svelte.ts";
 	import RequestOverlay from "../../components/requestOverlay.svelte";
 	import AddTeam from "./addTeam.svelte";
@@ -9,7 +9,7 @@
 
     function close() {
         addingTeam = false;
-        $overlay = {children: null};
+        killOverlay(0);
     }
 </script>
 
@@ -19,7 +19,7 @@
     <button onclick={() => {addingTeam = !addingTeam}}>Add Team</button>
 
     {#if (() => {console.log(addingTeam); return false})() || addingTeam}
-        <RequestOverlay>
+        <RequestOverlay layer={0}>
             <AddTeam close={close}></AddTeam>
         </RequestOverlay>
     {/if}

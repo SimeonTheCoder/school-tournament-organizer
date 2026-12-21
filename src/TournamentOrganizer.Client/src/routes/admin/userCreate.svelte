@@ -25,6 +25,11 @@
         for (let key in user)
             data.set(key, (user as any)[key]);
 
+        data.set('isStudent', user.roles.includes('Student'));
+        data.set('isTeacher', user.roles.includes('Teacher'));
+        data.set('isAdmin', user.roles.includes('Admin'));
+        data.set('isParent', user.roles.includes('Parent'));
+
         return data;
     })());
 

@@ -1,5 +1,8 @@
 <script lang="ts">
-    import { theme, user } from "#lib/shared.svelte.ts";
+    import { logOut, theme, user } from "#lib/shared.svelte.ts";
+	import Login from "../routes/login/login.svelte";
+
+    let logIn: boolean = $state(false);
 </script>
 
 <nav>
@@ -30,9 +33,9 @@
         <div>
             <li>
                 {#if !$user}
-                    <a href="/login">Log In</a>
+                    <a onclick={() => {logIn = true;}}>Log In</a>
                 {:else}
-                    <a href="/logout">Log Out</a>
+                    <a onclick={async () => {logOut();}}>Log Out</a>
                 {/if}
             </li>
         </div>
@@ -47,6 +50,10 @@
         </button>
     </ul>
 </nav>
+
+{#if logIn}
+<Login onClose={() => {logIn = false;}}></Login>
+{/if}
 
 <style lang="scss">
     @import "../styles/font.scss";

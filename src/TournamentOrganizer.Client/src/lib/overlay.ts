@@ -1,14 +1,24 @@
 import type { Snippet } from 'svelte';
-import { writable } from 'svelte/store';
+import { writable, get } from 'svelte/store';
 
-type OverlayType = {
+export type OverlayStore = {
+	overlays: Map<number, OverlayType>;
+};
+
+export type OverlayType = {
 	children: Snippet | null;
 };
 
-export let overlay = writable<OverlayType>({
-	children: null,
+export let overlays = writable<OverlayStore>({
+	overlays: new Map(),
 });
 
-export function killOverlay() {
-	overlay.set({ children: null });
+export function killOverlay(layer: number) {
+	get(overlays).overlays.set(layer, { children: null });
+	overlays.set(get(overlays));
+}
+
+export function registerOverlay(newOverlay: OverlayType, layer: number) {
+	get(overlays).overlays.set(layer, newOverlay);
+	overlays.set(get(overlays));
 }

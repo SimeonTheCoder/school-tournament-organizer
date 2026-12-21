@@ -1,9 +1,9 @@
 <script lang="ts">
-	import { overlay } from "#lib/overlay.ts";
+	import { registerOverlay } from "#lib/overlay.ts";
 
-    let { children } = $props();
+    let { children, layer } = $props();
     
     $effect(() => {
-        $overlay.children = children;
+        registerOverlay({children: children}, layer);
     })
 </script>

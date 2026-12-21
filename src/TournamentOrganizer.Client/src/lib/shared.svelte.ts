@@ -6,7 +6,7 @@ import { errorNotification } from './notification';
 export const BASE_URL: string = 'http://localhost:5173/proxy?endpoint=';
 export let user = writable<User | null>(null);
 
-export let theme = writable<string>('');
+export let theme = writable<string>('light');
 
 let interval: number = -1;
 
@@ -19,7 +19,7 @@ function readThemeFromLocalStorage() {
 	let val = localStorage.getItem('theme');
 
 	if (val) theme.set(val);
-	else localStorage.setItem('theme', '');
+	else localStorage.setItem('theme', 'light');
 }
 
 async function isValidSession(role: string = '') {
@@ -99,3 +99,9 @@ theme.subscribe(() => {
 	if (!browser) return;
 	localStorage.setItem('theme', get(theme));
 });
+
+export async function logOut() {
+	console.log('Hello!');
+	user.set(null);
+	killSession();
+}

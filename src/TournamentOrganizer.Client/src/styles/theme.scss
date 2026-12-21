@@ -2,8 +2,13 @@
 
 :root {
 	$accent-base: coral;
+	$accent-inverted: invert($accent-base);
 
-	$black: color-mix(in oklab, $accent-base 20%, black 80%);
+	$black: color-mix(
+		in oklab,
+		color-mix(in oklab, #{$accent-base} 70%, #{$accent-inverted} 30%) 40%,
+		black 60%
+	);
 	$white: white;
 
 	--fg: #{$black};
@@ -29,7 +34,7 @@
 		--fg-2: color-mix(in oklab, var(--fg) 90%, #{$black} 10%);
 
 		--bg: #{$black};
-		--bg-2: color-mix(in oklab, var(--bg) 90%, var(--accent) 10%);
+		--bg-2: color-mix(in oklab, var(--bg) 70%, var(--accent) 30%);
 
 		--accent: #{$accent-base};
 

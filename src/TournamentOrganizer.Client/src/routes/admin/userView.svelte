@@ -6,6 +6,8 @@
 	import RequestOverlay from "../../components/requestOverlay.svelte";
 	import Closable from "../../components/closable.svelte";
 	import { killOverlay } from "#lib/overlay.ts";
+	import { errorNotification, successNotification } from "#lib/notification.ts";
+	import { killPrompt, requestPrompt } from "#lib/prompt.ts";
 
     let users: User[] = $state([]);
     
@@ -33,14 +35,14 @@
         editMode = false;
         editId = '';
         
-        killOverlay();
+        killOverlay(0);
 
         await fetchUsers();
     }
 
     async function closeCreate() {
         createMode = false;
-        killOverlay();
+        killOverlay(0);
 
         await fetchUsers();
     }
@@ -49,14 +51,32 @@
         editMode = true;
         editId = id;
     }
+
+    async function changeUserStatus(id: string, newStatus: boolean) {
+        requestPrompt(`${newStatus ? 'Restore' : 'Disable'} user?`,
+            'Confirm', 'Cancel',
+            async () => {
+                const response = await fetch(
+                    BASE_URL + 'users/' + id + (newStatus? '/restore' : '/disable'),
+                    {method: 'POST'}
+                );
+
+                if (response.status == 200) {
+                    successNotification(`User ${newStatus ? 'restored' : 'disabled'}.`);
+                } else {
+                    errorNotification('Something went wrong.');
+                }
+
+                await fetchUsers();
+            }, () => {
+                killPrompt();
+            }
+        );        
+    }
 </script>
 
-<h1>Users</h1>
-
-<button onclick={() => {createMode = true}}>Create User</button>
-
 {#if createMode}
-    <RequestOverlay>
+    <RequestOverlay layer={0}>
         <Closable title="Create User" close={closeCreate}>
             <UserCreate isEditMode={false} userId={null} close={closeCreate}></UserCreate>
         </Closable>
@@ -71,7 +91,8 @@
         <span class="column-name">Email</span>
         <span class="column-name">Grade</span>
         <span class="column-name">Roles</span>
-        <span class="column-name">Edit</span>
+        <span class="column-name"></span>
+        <span class="column-name"><button style="background: none; padding-left: 16px" onclick={() => {createMode = true}}>➕</button></span>
     </div>
 
     {#each users as user, i}
@@ -84,14 +105,21 @@
                 <button class={{ roleButton: true, active: user.roles.includes(role) }}>{role}</button>
                 {/each}
             </span>
-            <button onclick={() => {requestUserEdit(user.id)}}>✏️</button>
+            <button class="iconButton" onclick={() => {requestUserEdit(user.id)}}>✏️</button>
             {#if editMode && editId == user.id}
-            <RequestOverlay>
+            <RequestOverlay layer={0}>
                 <Closable title="Edit User" close={closeEdit}>
                     <UserCreate isEditMode={true} userId={user.id} close={closeEdit}></UserCreate>
                 </Closable>
             </RequestOverlay>
             {/if}
+            <button class="iconButton" onclick={() => {changeUserStatus(user.id, !user.active)}}>
+            {#if user.active}
+                ❌
+            {:else}
+                🔄
+            {/if}
+            </button>
         </div>
     {/each}
 </div>

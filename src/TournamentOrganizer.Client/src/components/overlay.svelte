@@ -1,18 +1,29 @@
 <script lang="ts">
-	import { overlay } from "#lib/overlay.ts";
-	import type { Snippet } from "svelte";
+	import { overlays, type OverlayType } from "#lib/overlay.ts";
 	import { fade } from "svelte/transition";
 
-    let children: Snippet | null = $derived($overlay.children);
+    let screens: OverlayType[] = $derived((() => {
+        console.log('UPDATE!!!');
+        
+        const arr = [];
+
+        for(let [_, value] of $overlays.overlays) {
+            arr.push(value);
+        }
+
+        return arr;
+    })());
 </script>
 
-{#if children}
-    <div id="bg" in:fade={{duration: 200}} out:fade={{duration: 200}}></div>
+{#each screens as screen, i}
+    {#if screen.children}
+        <div id="bg" in:fade={{duration: 200}} out:fade={{duration: 200}}></div>
 
-    <div id="content" in:fade={{duration: 200}} out:fade={{duration: 200}}>
-        {@render children()}
-    </div>
-{/if}
+        <div id="content" in:fade={{duration: 200}} out:fade={{duration: 200}}>
+            {@render screen.children()}
+        </div>
+    {/if}
+{/each}
 
 <style lang="scss">
     @import "../styles/font.scss";

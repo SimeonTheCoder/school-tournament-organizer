@@ -2,10 +2,16 @@
 	import type { LoginDTO } from "#lib/dtos.ts";
     import * as fields from "#lib/formTypes.ts";
 	import { requestNotification } from "#lib/notification.ts";
+	import { killOverlay } from "#lib/overlay.ts";
     import { BASE_URL, user } from "#lib/shared.svelte.ts";
 	import type { User } from "#lib/types.ts";
-    import { goto } from "$app/navigation";
+	import Closable from "../../components/closable.svelte";
 	import Form from "../../components/form.svelte";
+	import RequestOverlay from "../../components/requestOverlay.svelte";
+
+    let { onClose } = $props();
+
+    let login: boolean = $state(true);
 
     async function submitForm(values: Map<string, any>) {
         const body: LoginDTO = {
@@ -30,15 +36,32 @@
         const responseUser: User = await response.json();
 
         $user = responseUser;
-        goto('/');
+        login = false;
+        killOverlay(0);
+        onClose();
+    }
+
+    function closeLogin() {
+        login = false;
+        killOverlay(0);
+        onClose();
     }
 </script>
 
-<h1>Login</h1>
-
-<vspacer></vspacer>
-
-<Form fields={[fields.email(), fields.password()]} order='lilis' submitName="Log In" onSubmit={submitForm}></Form>
+{#if login}
+<RequestOverlay layer={0}>
+    <Closable title="Login" close={closeLogin}>
+        <Form
+        fields={[fields.email(), fields.password()]}
+        order='lilis'
+        submitName="Log In"
+        onSubmit={submitForm}
+        editMode={false}
+        formData={null}>
+        </Form>
+    </Closable>
+</RequestOverlay>
+{/if}
 
 <style lang="scss">
     vspacer {

@@ -22,7 +22,9 @@ export const POST: RequestHandler = async ({ url, request }) => {
 	const endpoint = url.searchParams.get('endpoint');
 
 	const cookie: string | null = request.headers.get('Cookie');
-	const body = await request.json();
+	const body = await request.json().catch(() => {
+		return {};
+	});
 
 	const headers = new Headers();
 	headers.append('Content-Type', 'application/json');

@@ -3,17 +3,17 @@
 
 input,
 select {
-	font-size: 16px;
+	font-size: size(3);
 
-	padding-left: 20px;
-	padding-right: 20px;
+	padding-left: size(4);
+	padding-right: size(4);
 
 	padding-top: 10px;
 	padding-bottom: 10px;
 
-	border-radius: 20px;
+	border-radius: size(1);
 	border: 0px;
-	background-color: var(--bg-2);
+	background-color: var(--bg);
 	color: var(--fg);
 
 	&[type='submit'] {
@@ -21,7 +21,7 @@ select {
 
 		&:hover {
 			box-shadow: var(--gray-l 0px 5px 20px 0px);
-			background-color: var(--accent);
+			background-color: var(--accent-l30);
 			transition: all 0.2s;
 		}
 
@@ -29,8 +29,8 @@ select {
 	}
 
 	&[type='checkbox'] {
-		width: 20px;
-		height: 20px;
+		width: size(4);
+		height: size(4);
 	}
 }
 
@@ -42,11 +42,11 @@ button {
 	margin-right: 10px;
 	border-radius: 10px;
 
-	font-size: 16px;
+	font-size: size(3);
 	cursor: pointer;
 
 	&.active {
-		background: var(--fg-2);
-		color: var(--bg-2);
+		background: var(--fg);
+		color: var(--bg);
 	}
 }

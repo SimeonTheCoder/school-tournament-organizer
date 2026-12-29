@@ -78,16 +78,16 @@
         background: linear-gradient(var(--angle), $color1 50%, $color2 100%);
         color: var(--fg);
 
-        padding: 20px;
-        margin-bottom: 20px;
-        border-radius: 20px;
+        padding: size(4);
+        margin-bottom: size(4);
+        border-radius: size(4);
 
         transform: translateX(0px);
 
         cursor: pointer;
 
         h2 {
-            font-size: 36px;
+            font-size: size(6);
             margin-top: -5px;
             color: var(--accent);
         }

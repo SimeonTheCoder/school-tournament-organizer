@@ -50,8 +50,8 @@
 
     .team {
         border: 1px solid var(--gray-l);
-        padding: 20px;
-        border-radius: 20px;
+        padding: size(4);
+        border-radius: size(4);
 
         h1 {
             margin-top: 0px;
@@ -64,8 +64,8 @@
         display: grid;
 
         grid-template-columns: auto auto auto;
-        grid-gap: 20px;
+        grid-gap: size(4);
 
-        margin-top: 20px;
+        margin-top: size(4);
     }
 </style>

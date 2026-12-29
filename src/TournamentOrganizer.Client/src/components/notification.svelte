@@ -48,13 +48,13 @@
         position: fixed;
         transform: translateY(-100%) translateX(-100%);
 
-        top: calc(100% - 20px);
-        left: calc(100% - 20px);
+        top: calc(100% - size(4));
+        left: calc(100% - size(4));
 
         color: white;
         width: 20vw;
-        padding: 20px;
-        border-radius: 20px;
+        padding: size(4);
+        border-radius: size(4);
 
         h1 {
             margin-top: 0px;
@@ -81,7 +81,7 @@
             margin-bottom: 0;
         }
 
-        margin-bottom: 10px;
+        margin-bottom: size(2);
     }
 
     button {

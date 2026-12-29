@@ -1,48 +1,60 @@
 @use 'sass:list';
 
-:root {
-	$accent-base: coral;
-	$accent-inverted: invert($accent-base);
-
-	$black: color-mix(
-		in oklab,
-		color-mix(in oklab, #{$accent-base} 70%, #{$accent-inverted} 30%) 40%,
-		black 60%
+@function size($n) {
+	@return nth(
+		[10px,
+		12px,
+		16px,
+		20px,
+		24px,
+		30px,
+		40px,
+		60px,
+		72px,
+		96px],
+		$n
 	);
-	$white: white;
+}
 
-	--fg: #{$black};
-	--fg-2: color-mix(in oklab, var(--fg) 90%, #{$white} 10%);
+:root {
+	$accent-base: 30;
+	$accent-inverted: 360 - $accent-base;
 
-	--bg: #{$white};
-	--bg-2: color-mix(in oklab, var(--bg) 90%, #{$black} 10%);
+	--fg-dark: oklch(0.1 0 0);
+	--fg-mid-dark: oklch(0.15 0 0);
+	--fg: oklch(0.2 0 0);
 
-	--accent: #{$accent-base};
-	--accent-l20: color-mix(in oklab, var(--accent) 40%, #{$white} 60%);
-	--accent-l30: color-mix(in oklab, var(--accent) 20%, #{$white} 80%);
-	--accent-d30: color-mix(in oklab, var(--accent) 70%, #{$black} 30%);
+	--bg: oklch(0.9 0 0);
+	--bg-mid-dark: oklch(0.86 0 0);
+	--bg-dark: oklch(0.83 0 0);
+
+	--accent: oklch(1 0.2 #{$accent-base});
+	--accent-l20: oklch(0.9 0.2 #{$accent-base});
+	--accent-l30: oklch(1 0.1 #{$accent-base});
+	--accent-d30: oklch(0.2 0.5 #{$accent-base});
 
 	--gray: gray;
-	--gray-l: lightgray;
-
-	//Sizes
-	$size-1: 20px !global;
-	$size-2: 36px !global;
+	--gray-l: oklch(0.8 0 0);
 
 	&.dark {
-		--fg: #{$white};
-		--fg-2: color-mix(in oklab, var(--fg) 90%, #{$black} 10%);
+		--fg: oklch(0.9 0 0);
+		--fg-mid-dark: oklch(0.85 0 0);
+		--fg-dark: oklch(0.8 0 0);
 
-		--bg: #{$black};
-		--bg-2: color-mix(in oklab, var(--bg) 70%, var(--accent) 30%);
+		--bg-dark: oklch(0.1 0 0);
+		--bg-mid-dark: oklch(0.15 0 0);
+		--bg: oklch(0.2 0 0);
 
-		--accent: #{$accent-base};
-
-		--accent-l20: color-mix(in oklab, var(--accent) 40%, #{$black} 60%);
-		--accent-l30: color-mix(in oklab, var(--accent) 10%, #{$black} 90%);
-		--accent-d30: color-mix(in oklab, var(--accent) 40%, #{$white} 60%);
+		--accent: oklch(0.6 0.1 #{$accent-base});
+		--accent-l20: oklch(0.6 0.15 #{$accent-base});
+		--accent-l30: oklch(0.5 0.075 #{$accent-base});
+		--accent-d30: oklch(0.3 0.15 #{$accent-base});
 
 		--gray: gray;
-		--gray-l: var(--accent-l20);
+		--gray-l: oklch(0.2 0 0);
 	}
+}
+
+h1 {
+	font-size: size(6);
 }

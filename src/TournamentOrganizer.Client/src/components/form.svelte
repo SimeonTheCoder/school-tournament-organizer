@@ -102,22 +102,22 @@
         width: 50%;
         min-width: 800px;
 
-        grid-gap: 20px;
+        grid-gap: size(4);
 
         grid-template-columns: auto auto;
 
         border: 1px solid var(--gray-l);
-        padding: 20px;
-        border-radius: 20px;
+        padding: size(4);
+        border-radius: size(3);
         box-shadow: var(--gray-l) 0px 0px 100px 0px;
 
-        background-color: var(--bg);
+        background-color: var(--bg-mid-dark);
     }
 
     .seperator {
-        width: calc(200% + 20px);
+        width: calc(200% + size(4));
         border-top: 1px solid var(--gray-l);
         padding: unset;
-        margin-bottom: 20px;
+        margin-bottom: size(4);
     }
 </style>

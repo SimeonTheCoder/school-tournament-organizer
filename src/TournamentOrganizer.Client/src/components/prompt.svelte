@@ -38,8 +38,8 @@
             margin-top: 0;
         }
 
-        padding: 20px;
-        border-radius: 20px;
+        padding: size(4);
+        border-radius: size(4);
         box-shadow: var(--gray-l) 0px 0px 50px 0px;
 
         width: 20vw;
@@ -55,16 +55,16 @@
 
     #options {
         display: flex;
-        gap: 10px;
+        gap: size(2);
 
         button {
-            padding-left: 20px;
-            padding-right: 20px;
-            padding-top: 10px;
-            padding-bottom: 10px;
+            padding-left: size(4);
+            padding-right: size(4);
+            padding-top: size(2);
+            padding-bottom: size(2);
 
             color: white;
-            border-radius: 20px;
+            border-radius: size(4);
             border: none;
 
             cursor: pointer;
@@ -79,7 +79,7 @@
 
             &:hover {
                 transform: translateY(2px);
-                box-shadow: var(--gray) 0px 5px 10px 0px;
+                box-shadow: var(--gray-l) 0px 5px 10px 0px;
                 transition: all 0.2s;
                 filter: brightness(135%);
             }

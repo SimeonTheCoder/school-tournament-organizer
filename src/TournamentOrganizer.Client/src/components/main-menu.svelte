@@ -60,14 +60,14 @@
     @import "../styles/theme.scss";
 
     nav {
-        border-radius: $size-1;
+        border-radius: size(3);
 
         display: flex;
         flex-direction: row;
         justify-content: center;
         align-items: center;
 
-        background-color: var(--bg-2);
+        background-color: var(--bg);
         color: var(--fg);
 
         ul {
@@ -80,7 +80,7 @@
                 cursor: pointer;
                 list-style: none;
 
-                font-size: $size-1;
+                font-size: size(4);
 
                 a {
                     text-decoration: none;

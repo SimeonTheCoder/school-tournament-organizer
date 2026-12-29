@@ -50,7 +50,7 @@
 
     div {
         background-color: var(--accent-l20);
-        padding: 20px;
-        border-radius: 20px;
+        padding: size(4);
+        border-radius: size(4);
     }
 </style>

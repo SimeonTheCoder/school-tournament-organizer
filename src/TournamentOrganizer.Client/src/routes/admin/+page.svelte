@@ -32,11 +32,11 @@
     @import "../../styles/theme.scss";
 
     .tabButton {
-        padding: 20px;
+        padding: size(4);
         border: 0px;
         border-bottom: 1px solid var(--gray-l);
         background-color: transparent;
-        font-size: 20px;
+        font-size: size(4);
 
         color: var(--fg);
         background: var(--bg);

@@ -51,12 +51,12 @@
 	@import "../styles/form.scss";
 
 	:global(body) {
-		background-color: var(--bg);
-		color: var(--fg);
+		background-color: var(--bg-dark);
+		color: var(--fg-dark);
 	}
 
 	article {
-		margin-top: 20px;
+		margin-top: size(4);
 		width: 70%;
 	}
 
@@ -66,7 +66,7 @@
         flex-direction: column;
         align-items: center;
 
-		background-color: var(--bg);
-		color: var(--fg);
+		background-color: var(--bg-dark);
+		color: var(--fg-dark);
     }
 </style>
